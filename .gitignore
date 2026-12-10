@@ -1,0 +1,9 @@
+
+# Large datasets stored in Google Drive
+datasets/azure-billing/EA-Cost-Actual.csv
+datasets/azure-billing/EA-Cost-Amortized.csv
+datasets/azure-billing/EA-Cost-FOCUS_1.0.csv
+datasets/azure-billing/EA-Cost-FOCUS_1.0-preview.csv
+datasets/azure-billing/EA-Prices.csv
+datasets/FOCUS-1.0/focus_data_table.csv.gz
+datasets/FOCUS-1.0/focus_data_table.sql.gz
