@@ -1,0 +1,296 @@
+Dataset,Column,Data_Type,Missing_Values,Unique_Values
+FOCUS Sample,AvailabilityZone,object,9464,40
+FOCUS Sample,BilledCost,float64,0,3664
+FOCUS Sample,BillingAccountId,int64,0,1
+FOCUS Sample,BillingAccountName,object,0,1
+FOCUS Sample,BillingCurrency,object,0,1
+FOCUS Sample,BillingPeriodEnd,object,0,1
+FOCUS Sample,BillingPeriodStart,object,0,1
+FOCUS Sample,ChargeCategory,object,0,3
+FOCUS Sample,ChargeClass,float64,10000,0
+FOCUS Sample,ChargeDescription,object,0,609
+FOCUS Sample,ChargeFrequency,object,0,2
+FOCUS Sample,ChargePeriodEnd,object,0,720
+FOCUS Sample,ChargePeriodStart,object,0,720
+FOCUS Sample,CommitmentDiscountCategory,object,9971,1
+FOCUS Sample,CommitmentDiscountId,object,9971,2
+FOCUS Sample,CommitmentDiscountName,float64,10000,0
+FOCUS Sample,CommitmentDiscountStatus,object,9971,1
+FOCUS Sample,CommitmentDiscountType,object,9971,1
+FOCUS Sample,ConsumedQuantity,float64,26,5535
+FOCUS Sample,ConsumedUnit,object,26,41
+FOCUS Sample,ContractedCost,float64,0,13
+FOCUS Sample,ContractedUnitPrice,float64,1,14
+FOCUS Sample,EffectiveCost,float64,0,13
+FOCUS Sample,InvoiceIssuerName,object,0,3
+FOCUS Sample,ListCost,float64,0,3670
+FOCUS Sample,ListUnitPrice,float64,7,209
+FOCUS Sample,PricingCategory,object,0,4
+FOCUS Sample,PricingQuantity,float64,1,5535
+FOCUS Sample,PricingUnit,object,1,41
+FOCUS Sample,ProviderName,object,0,1
+FOCUS Sample,PublisherName,object,0,5
+FOCUS Sample,RegionId,object,1,21
+FOCUS Sample,RegionName,object,48,32
+FOCUS Sample,ResourceId,object,914,6289
+FOCUS Sample,ResourceName,float64,10000,0
+FOCUS Sample,ResourceType,object,8474,4
+FOCUS Sample,ServiceCategory,object,0,11
+FOCUS Sample,Id,int64,0,10000
+FOCUS Sample,ServiceName,object,0,38
+FOCUS Sample,SkuId,object,1,749
+FOCUS Sample,SkuPriceId,object,26,752
+FOCUS Sample,SubAccountId,int64,0,81
+FOCUS Sample,SubAccountName,object,0,81
+FOCUS Sample,Tags,object,3318,1809
+Azure Actual Cost,InvoiceSectionName,object,0,2
+Azure Actual Cost,AccountName,object,0,4
+Azure Actual Cost,AccountOwnerId,object,0,4
+Azure Actual Cost,SubscriptionId,object,0,12
+Azure Actual Cost,SubscriptionName,object,0,11
+Azure Actual Cost,ResourceGroup,object,19,227
+Azure Actual Cost,ResourceLocation,object,0,24
+Azure Actual Cost,Date,object,0,2
+Azure Actual Cost,ProductName,object,0,330
+Azure Actual Cost,MeterCategory,object,0,32
+Azure Actual Cost,MeterSubCategory,object,534,72
+Azure Actual Cost,MeterId,object,0,328
+Azure Actual Cost,MeterName,object,0,147
+Azure Actual Cost,MeterRegion,object,6008,24
+Azure Actual Cost,UnitOfMeasure,object,1,15
+Azure Actual Cost,Quantity,float64,0,1125
+Azure Actual Cost,EffectivePrice,float64,0,145
+Azure Actual Cost,CostInBillingCurrency,float64,0,1360
+Azure Actual Cost,CostCenter,object,0,6
+Azure Actual Cost,ConsumedService,object,0,32
+Azure Actual Cost,ResourceId,object,0,682
+Azure Actual Cost,Tags,object,131,238
+Azure Actual Cost,OfferId,object,0,2
+Azure Actual Cost,AdditionalInfo,object,5577,812
+Azure Actual Cost,ServiceInfo1,float64,10000,0
+Azure Actual Cost,ServiceInfo2,object,9813,2
+Azure Actual Cost,ResourceName,object,19,602
+Azure Actual Cost,ReservationId,float64,10000,0
+Azure Actual Cost,ReservationName,float64,10000,0
+Azure Actual Cost,UnitPrice,float64,0,145
+Azure Actual Cost,ProductOrderId,object,9996,1
+Azure Actual Cost,ProductOrderName,object,9996,1
+Azure Actual Cost,Term,float64,9996,1
+Azure Actual Cost,PublisherType,object,0,1
+Azure Actual Cost,PublisherName,object,0,1
+Azure Actual Cost,ChargeType,object,0,1
+Azure Actual Cost,Frequency,object,0,1
+Azure Actual Cost,PricingModel,object,0,3
+Azure Actual Cost,AvailabilityZone,float64,10000,0
+Azure Actual Cost,BillingAccountId,int64,0,1
+Azure Actual Cost,BillingAccountName,object,0,1
+Azure Actual Cost,BillingCurrencyCode,object,0,1
+Azure Actual Cost,BillingPeriodStartDate,object,0,1
+Azure Actual Cost,BillingPeriodEndDate,object,0,1
+Azure Actual Cost,BillingProfileId,int64,0,1
+Azure Actual Cost,BillingProfileName,object,0,1
+Azure Actual Cost,InvoiceSectionId,float64,10000,0
+Azure Actual Cost,IsAzureCreditEligible,bool,0,1
+Azure Actual Cost,PartNumber,object,0,330
+Azure Actual Cost,PayGPrice,float64,0,146
+Azure Actual Cost,PlanName,object,0,75
+Azure Actual Cost,ServiceFamily,object,0,1
+Azure Actual Cost,CostAllocationRuleName,object,3871,2
+Azure Actual Cost,benefitId,object,9996,1
+Azure Actual Cost,benefitName,object,9996,1
+Azure Amortized Cost,InvoiceSectionName,object,0,2
+Azure Amortized Cost,AccountName,object,0,4
+Azure Amortized Cost,AccountOwnerId,object,0,4
+Azure Amortized Cost,SubscriptionId,object,0,12
+Azure Amortized Cost,SubscriptionName,object,0,11
+Azure Amortized Cost,ResourceGroup,object,21,228
+Azure Amortized Cost,ResourceLocation,object,0,24
+Azure Amortized Cost,Date,object,0,2
+Azure Amortized Cost,ProductName,object,0,332
+Azure Amortized Cost,MeterCategory,object,0,33
+Azure Amortized Cost,MeterSubCategory,object,573,73
+Azure Amortized Cost,MeterId,object,0,330
+Azure Amortized Cost,MeterName,object,0,148
+Azure Amortized Cost,MeterRegion,object,5889,24
+Azure Amortized Cost,UnitOfMeasure,object,2,15
+Azure Amortized Cost,Quantity,float64,0,1188
+Azure Amortized Cost,EffectivePrice,float64,0,148
+Azure Amortized Cost,CostInBillingCurrency,float64,0,1416
+Azure Amortized Cost,CostCenter,object,0,6
+Azure Amortized Cost,ConsumedService,object,0,33
+Azure Amortized Cost,ResourceId,object,0,675
+Azure Amortized Cost,Tags,object,141,240
+Azure Amortized Cost,OfferId,object,0,2
+Azure Amortized Cost,AdditionalInfo,object,5833,850
+Azure Amortized Cost,ServiceInfo1,float64,10000,0
+Azure Amortized Cost,ServiceInfo2,object,9802,2
+Azure Amortized Cost,ResourceName,object,21,594
+Azure Amortized Cost,ReservationId,float64,10000,0
+Azure Amortized Cost,ReservationName,float64,10000,0
+Azure Amortized Cost,UnitPrice,float64,0,148
+Azure Amortized Cost,ProductOrderId,float64,10000,0
+Azure Amortized Cost,ProductOrderName,float64,10000,0
+Azure Amortized Cost,Term,float64,10000,0
+Azure Amortized Cost,PublisherType,object,0,1
+Azure Amortized Cost,PublisherName,object,0,1
+Azure Amortized Cost,ChargeType,object,0,1
+Azure Amortized Cost,Frequency,object,0,1
+Azure Amortized Cost,PricingModel,object,0,2
+Azure Amortized Cost,AvailabilityZone,float64,10000,0
+Azure Amortized Cost,BillingAccountId,int64,0,1
+Azure Amortized Cost,BillingAccountName,object,0,1
+Azure Amortized Cost,BillingCurrencyCode,object,0,1
+Azure Amortized Cost,BillingPeriodStartDate,object,0,1
+Azure Amortized Cost,BillingPeriodEndDate,object,0,1
+Azure Amortized Cost,BillingProfileId,int64,0,1
+Azure Amortized Cost,BillingProfileName,object,0,1
+Azure Amortized Cost,InvoiceSectionId,float64,10000,0
+Azure Amortized Cost,IsAzureCreditEligible,bool,0,1
+Azure Amortized Cost,PartNumber,object,0,332
+Azure Amortized Cost,PayGPrice,float64,0,149
+Azure Amortized Cost,PlanName,object,0,76
+Azure Amortized Cost,ServiceFamily,object,0,1
+Azure Amortized Cost,CostAllocationRuleName,object,3889,2
+Azure Amortized Cost,benefitId,float64,10000,0
+Azure Amortized Cost,benefitName,float64,10000,0
+Azure FOCUS,BilledCost,float64,0,1362
+Azure FOCUS,BillingAccountId,object,0,1
+Azure FOCUS,BillingAccountName,object,0,1
+Azure FOCUS,BillingAccountType,object,0,1
+Azure FOCUS,BillingCurrency,object,0,1
+Azure FOCUS,BillingPeriodEnd,object,0,1
+Azure FOCUS,BillingPeriodStart,object,0,1
+Azure FOCUS,ChargeCategory,object,0,1
+Azure FOCUS,ChargeClass,float64,10000,0
+Azure FOCUS,ChargeDescription,object,0,327
+Azure FOCUS,ChargeFrequency,object,0,1
+Azure FOCUS,ChargePeriodEnd,object,0,2
+Azure FOCUS,ChargePeriodStart,object,0,2
+Azure FOCUS,CommitmentDiscountCategory,float64,10000,0
+Azure FOCUS,CommitmentDiscountId,float64,10000,0
+Azure FOCUS,CommitmentDiscountName,float64,10000,0
+Azure FOCUS,CommitmentDiscountStatus,float64,10000,0
+Azure FOCUS,CommitmentDiscountType,float64,10000,0
+Azure FOCUS,ConsumedQuantity,float64,0,1108
+Azure FOCUS,ConsumedUnit,object,0,9
+Azure FOCUS,ContractedCost,float64,0,1375
+Azure FOCUS,ContractedUnitPrice,float64,0,143
+Azure FOCUS,EffectiveCost,float64,0,1362
+Azure FOCUS,InvoiceIssuerName,object,0,1
+Azure FOCUS,ListCost,float64,0,1366
+Azure FOCUS,ListUnitPrice,float64,0,144
+Azure FOCUS,PricingCategory,object,0,1
+Azure FOCUS,PricingQuantity,float64,0,1127
+Azure FOCUS,PricingUnit,object,0,9
+Azure FOCUS,ProviderName,object,0,1
+Azure FOCUS,PublisherName,object,0,1
+Azure FOCUS,RegionId,object,0,22
+Azure FOCUS,RegionName,object,0,22
+Azure FOCUS,ResourceId,object,0,619
+Azure FOCUS,ResourceName,object,0,622
+Azure FOCUS,ResourceType,object,0,46
+Azure FOCUS,ServiceCategory,object,0,12
+Azure FOCUS,ServiceName,object,0,33
+Azure FOCUS,SkuId,int64,0,327
+Azure FOCUS,SkuPriceId,int64,0,327
+Azure FOCUS,SubAccountId,object,0,12
+Azure FOCUS,SubAccountName,object,0,11
+Azure FOCUS,SubAccountType,object,0,1
+Azure FOCUS,Tags,object,123,242
+Azure FOCUS,x_AccountId,int64,0,4
+Azure FOCUS,x_AccountName,object,0,4
+Azure FOCUS,x_AccountOwnerId,object,0,4
+Azure FOCUS,x_BilledCostInUsd,float64,10000,0
+Azure FOCUS,x_BilledUnitPrice,float64,0,143
+Azure FOCUS,x_BillingAccountId,int64,0,1
+Azure FOCUS,x_BillingAccountName,object,0,1
+Azure FOCUS,x_BillingExchangeRate,int64,0,1
+Azure FOCUS,x_BillingExchangeRateDate,object,0,1
+Azure FOCUS,x_BillingProfileId,int64,0,1
+Azure FOCUS,x_BillingProfileName,object,0,1
+Azure FOCUS,x_ContractedCostInUsd,float64,10000,0
+Azure FOCUS,x_CostAllocationRuleName,object,3862,2
+Azure FOCUS,x_CostCenter,object,0,6
+Azure FOCUS,x_CustomerId,float64,10000,0
+Azure FOCUS,x_CustomerName,float64,10000,0
+Azure FOCUS,x_EffectiveCostInUsd,float64,10000,0
+Azure FOCUS,x_EffectiveUnitPrice,float64,0,143
+Azure FOCUS,x_InvoiceId,float64,10000,0
+Azure FOCUS,x_InvoiceIssuerId,float64,10000,0
+Azure FOCUS,x_InvoiceSectionId,int64,0,2
+Azure FOCUS,x_InvoiceSectionName,object,0,2
+Azure FOCUS,x_ListCostInUsd,float64,10000,0
+Azure FOCUS,x_PartnerCreditApplied,float64,10000,0
+Azure FOCUS,x_PartnerCreditRate,float64,10000,0
+Azure FOCUS,x_PricingBlockSize,int64,0,6
+Azure FOCUS,x_PricingCurrency,object,0,1
+Azure FOCUS,x_PricingSubcategory,object,0,1
+Azure FOCUS,x_PricingUnitDescription,object,2,15
+Azure FOCUS,x_PublisherCategory,object,0,1
+Azure FOCUS,x_PublisherId,object,0,1
+Azure FOCUS,x_ResellerId,float64,10000,0
+Azure FOCUS,x_ResellerName,float64,10000,0
+Azure FOCUS,x_ResourceGroupName,object,17,227
+Azure FOCUS,x_ResourceType,object,0,51
+Azure FOCUS,x_ServicePeriodEnd,float64,10000,0
+Azure FOCUS,x_ServicePeriodStart,float64,10000,0
+Azure FOCUS,x_SkuDescription,object,0,327
+Azure FOCUS,x_SkuDetails,object,5652,808
+Azure FOCUS,x_SkuIsCreditEligible,bool,0,1
+Azure FOCUS,x_SkuMeterCategory,object,0,32
+Azure FOCUS,x_SkuMeterId,object,0,325
+Azure FOCUS,x_SkuMeterName,object,0,145
+Azure FOCUS,x_SkuMeterSubcategory,object,535,72
+Azure FOCUS,x_SkuOfferId,object,0,2
+Azure FOCUS,x_SkuOrderId,float64,10000,0
+Azure FOCUS,x_SkuOrderName,float64,10000,0
+Azure FOCUS,x_SkuPartNumber,object,0,327
+Azure FOCUS,x_SkuRegion,object,5943,25
+Azure FOCUS,x_SkuServiceFamily,float64,10000,0
+Azure FOCUS,x_SkuTerm,float64,10000,0
+Azure FOCUS,x_SkuTier,float64,10000,0
+Azure Prices,EnrollmentNumber,int64,0,1
+Azure Prices,MeterID,object,0,7714
+Azure Prices,MeterName,object,0,2736
+Azure Prices,MeterType,object,0,312
+Azure Prices,MeterCategory,object,0,93
+Azure Prices,MeterSubCategory,object,306,573
+Azure Prices,ServiceFamily,object,0,21
+Azure Prices,Product,object,0,7771
+Azure Prices,SkuID,object,0,3055
+Azure Prices,ProductID,object,0,670
+Azure Prices,MeterRegion,object,165,76
+Azure Prices,UnitOfMeasure,object,10,89
+Azure Prices,PartNumber,object,0,7781
+Azure Prices,EffectiveStartDate,object,0,1
+Azure Prices,EffectiveEndDate,object,0,1
+Azure Prices,UnitPrice,float64,0,3820
+Azure Prices,BasePrice,float64,2106,3173
+Azure Prices,MarketPrice,float64,0,4674
+Azure Prices,CurrencyCode,object,0,1
+Azure Prices,IncludedQuantity,int64,0,1
+Azure Prices,OfferID,object,0,2
+Azure Prices,Term,object,7894,2
+Azure Prices,PriceType,object,0,2
+Cloud Usage,date,object,0,90
+Cloud Usage,team,object,0,5
+Cloud Usage,service,object,0,8
+Cloud Usage,region,object,0,4
+Cloud Usage,resource_id,object,0,116
+Cloud Usage,environment,object,0,3
+Cloud Usage,instance_type,object,6769,7
+Cloud Usage,usage_amount,float64,0,9716
+Cloud Usage,unit_cost,float64,0,99
+Cloud Usage,cost,float64,0,9649
+Cloud Usage,month,object,0,3
+Synthetic Billing,project_id,object,0,30
+Synthetic Billing,usage_start_time,object,0,334
+Synthetic Billing,service,object,0,5
+Synthetic Billing,sku,object,0,30
+Synthetic Billing,region,object,0,3
+Synthetic Billing,cost,float64,0,4124
+Synthetic Billing,credits,float64,0,81
+Synthetic Billing,instance,object,0,4
+Application Usage,EventDate,object,0,112
+Application Usage,UserID,object,0,930
+Application Usage,Product,object,0,4

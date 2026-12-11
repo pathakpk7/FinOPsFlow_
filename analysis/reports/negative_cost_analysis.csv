@@ -1,0 +1,88 @@
+Dataset,Column,Negative_Values,Minimum_Value,Maximum_Value
+FOCUS Sample,BilledCost,25,-12.032,7.2288
+FOCUS Sample,BillingAccountId,0,1234567890123.0,1234567890123.0
+FOCUS Sample,BillingAccountName,0,,
+FOCUS Sample,BillingCurrency,0,,
+FOCUS Sample,BillingPeriodEnd,0,,
+FOCUS Sample,BillingPeriodStart,0,,
+FOCUS Sample,ChargeCategory,0,,
+FOCUS Sample,ChargeClass,0,,
+FOCUS Sample,ChargeDescription,0,,
+FOCUS Sample,ChargeFrequency,0,,
+FOCUS Sample,ChargePeriodEnd,0,,
+FOCUS Sample,ChargePeriodStart,0,,
+FOCUS Sample,ContractedCost,9,-12.0,7.2
+FOCUS Sample,ContractedUnitPrice,9,-12.0,41.0
+FOCUS Sample,EffectiveCost,9,-12.0,7.2
+FOCUS Sample,ListCost,25,-12.032,7.2288
+FOCUS Sample,ListUnitPrice,20,-0.9000072,49.152
+FOCUS Sample,SkuPriceId,0,,
+Azure Actual Cost,EffectivePrice,0,0.0,157.67
+Azure Actual Cost,CostInBillingCurrency,2985,-34.296,1105.8435
+Azure Actual Cost,CostCenter,0,,
+Azure Actual Cost,UnitPrice,0,0.0,157.67
+Azure Actual Cost,ChargeType,0,,
+Azure Actual Cost,BillingAccountId,0,8611537.0,8611537.0
+Azure Actual Cost,BillingAccountName,0,,
+Azure Actual Cost,BillingCurrencyCode,0,,
+Azure Actual Cost,BillingPeriodStartDate,0,,
+Azure Actual Cost,BillingPeriodEndDate,0,,
+Azure Actual Cost,BillingProfileId,0,8611537.0,8611537.0
+Azure Actual Cost,BillingProfileName,0,,
+Azure Actual Cost,PayGPrice,0,0.0,157.67
+Azure Actual Cost,CostAllocationRuleName,0,,
+Azure Amortized Cost,EffectivePrice,0,0.0,157.67
+Azure Amortized Cost,CostInBillingCurrency,2965,-34.296,1105.8118463541668
+Azure Amortized Cost,CostCenter,0,,
+Azure Amortized Cost,UnitPrice,0,0.0,157.67
+Azure Amortized Cost,ChargeType,0,,
+Azure Amortized Cost,BillingAccountId,0,8611537.0,8611537.0
+Azure Amortized Cost,BillingAccountName,0,,
+Azure Amortized Cost,BillingCurrencyCode,0,,
+Azure Amortized Cost,BillingPeriodStartDate,0,,
+Azure Amortized Cost,BillingPeriodEndDate,0,,
+Azure Amortized Cost,BillingProfileId,0,8611537.0,8611537.0
+Azure Amortized Cost,BillingProfileName,0,,
+Azure Amortized Cost,PayGPrice,0,0.0,157.67
+Azure Amortized Cost,CostAllocationRuleName,0,,
+Azure FOCUS,BilledCost,2971,-34.296,1105.8435
+Azure FOCUS,BillingAccountId,0,,
+Azure FOCUS,BillingAccountName,0,,
+Azure FOCUS,BillingAccountType,0,,
+Azure FOCUS,BillingCurrency,0,,
+Azure FOCUS,BillingPeriodEnd,0,,
+Azure FOCUS,BillingPeriodStart,0,,
+Azure FOCUS,ChargeCategory,0,,
+Azure FOCUS,ChargeClass,0,,
+Azure FOCUS,ChargeDescription,0,,
+Azure FOCUS,ChargeFrequency,0,,
+Azure FOCUS,ChargePeriodEnd,0,,
+Azure FOCUS,ChargePeriodStart,0,,
+Azure FOCUS,ContractedCost,2971,-34.296,1105.8434999999995
+Azure FOCUS,ContractedUnitPrice,0,0.0,157.67
+Azure FOCUS,EffectiveCost,2971,-34.296,1105.8435
+Azure FOCUS,ListCost,2971,-34.296,1105.8434999999995
+Azure FOCUS,ListUnitPrice,0,0.0,157.67
+Azure FOCUS,SkuPriceId,0,1001874.0,616679558.0
+Azure FOCUS,x_BilledCostInUsd,0,,
+Azure FOCUS,x_BilledUnitPrice,0,0.0,157.67
+Azure FOCUS,x_BillingAccountId,0,8611537.0,8611537.0
+Azure FOCUS,x_BillingAccountName,0,,
+Azure FOCUS,x_BillingExchangeRate,0,1.0,1.0
+Azure FOCUS,x_BillingExchangeRateDate,0,,
+Azure FOCUS,x_BillingProfileId,0,8611537.0,8611537.0
+Azure FOCUS,x_BillingProfileName,0,,
+Azure FOCUS,x_ContractedCostInUsd,0,,
+Azure FOCUS,x_CostAllocationRuleName,0,,
+Azure FOCUS,x_CostCenter,0,,
+Azure FOCUS,x_EffectiveCostInUsd,0,,
+Azure FOCUS,x_EffectiveUnitPrice,0,0.0,157.67
+Azure FOCUS,x_ListCostInUsd,0,,
+Azure Prices,UnitPrice,0,0.0,547200.0
+Azure Prices,BasePrice,0,0.0,638400.0
+Azure Prices,MarketPrice,0,0.0,547200.0
+Azure Prices,PriceType,0,,
+Cloud Usage,usage_amount,0,0.624,57696.528
+Cloud Usage,unit_cost,0,1.7e-05,6.485751
+Cloud Usage,cost,0,0.0168,183.5519
+Synthetic Billing,cost,0,2.39,1340.93

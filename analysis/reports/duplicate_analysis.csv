@@ -1,0 +1,9 @@
+Dataset,Total_Rows,Duplicate_Rows_Within_Chunks
+FOCUS Sample,100000,0
+Azure Actual Cost,135253,0
+Azure Amortized Cost,135271,0
+Azure FOCUS,135272,0
+Azure Prices,753716,0
+Cloud Usage,66427,0
+Synthetic Billing,10950,0
+Application Usage,51000,8800

@@ -1,0 +1,9 @@
+Dataset,Total_Rows,Total_Columns,Average_Missing_Percentage,Maximum_Missing_Percentage,Completeness_Percentage
+Application Usage,51000,3,0.0,0.0,100.0
+Azure Actual Cost,135253,55,22.85,100.0,77.15
+Azure Amortized Cost,135271,55,22.85,100.0,77.15
+Azure FOCUS,135272,96,27.69,100.0,72.31
+Azure Prices,753716,23,6.04,72.77,93.96
+Cloud Usage,66427,11,6.38,70.13,93.62
+FOCUS Sample,100000,44,20.65,100.0,79.35
+Synthetic Billing,10950,8,0.0,0.0,100.0

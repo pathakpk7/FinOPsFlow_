@@ -1,0 +1,22 @@
+Dataset,Column,Data_Type,Missing_Values,Unique_Values
+FOCUS Sample,ChargeCategory,object,0,3
+FOCUS Sample,ChargeDescription,object,0,609
+FOCUS Sample,ChargeFrequency,object,0,2
+FOCUS Sample,ChargePeriodEnd,object,0,720
+FOCUS Sample,ChargePeriodStart,object,0,720
+FOCUS Sample,SkuPriceId,object,26,752
+Azure Actual Cost,CostCenter,object,0,6
+Azure Actual Cost,ChargeType,object,0,1
+Azure Actual Cost,CostAllocationRuleName,object,3871,2
+Azure Amortized Cost,CostCenter,object,0,6
+Azure Amortized Cost,ChargeType,object,0,1
+Azure Amortized Cost,CostAllocationRuleName,object,3889,2
+Azure FOCUS,ChargeCategory,object,0,1
+Azure FOCUS,ChargeDescription,object,0,327
+Azure FOCUS,ChargeFrequency,object,0,1
+Azure FOCUS,ChargePeriodEnd,object,0,2
+Azure FOCUS,ChargePeriodStart,object,0,2
+Azure FOCUS,x_CostAllocationRuleName,object,3862,2
+Azure FOCUS,x_CostCenter,object,0,6
+Azure Prices,PriceType,object,0,2
+Synthetic Billing,usage_start_time,object,0,334

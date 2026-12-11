@@ -1,0 +1,5 @@
+Dataset,Start_Column,End_Column,Invalid_Periods,Checked_Records
+FOCUS Sample,BillingPeriodStart,BillingPeriodEnd,0,10000
+Azure Actual Cost,BillingPeriodStartDate,BillingPeriodEndDate,0,10000
+Azure Amortized Cost,BillingPeriodStartDate,BillingPeriodEndDate,0,10000
+Azure FOCUS,BillingPeriodStart,BillingPeriodEnd,0,10000
