@@ -1,0 +1,4 @@
+Analysis,Total Records,Unique Groups,Repeated Records,Percentage,Assessment
+Exact Duplicate Analysis,135253,135253,0,0.0,No exact duplicates detected
+Resource-Level Candidate Key,135253,47877,87376,64.60189422785446,Repeated keys; not confirmed duplicates
+Composite Billing Candidate Key,135253,47968,87285,64.53461291061936,Repeated keys; not confirmed duplicates

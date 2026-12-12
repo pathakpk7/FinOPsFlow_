@@ -1,0 +1,3 @@
+Dataset,Total_Records,Exact_Duplicate_Candidates,Unique_Resource_Keys,Repeated_Resource_Groups,Repeated_Resource_Occurrences,Resource_Repetition_Rate_Percent,Unique_Composite_Keys,Repeated_Composite_Groups,Repeated_Composite_Occurrences,Composite_Repetition_Rate_Percent
+EA-Cost-Actual.csv,135253,0,47877,31678,87376,64.6,47968,31726,87285,64.53
+EA-Cost-Amortized.csv,135271,0,47895,31678,87376,64.59,47986,31726,87285,64.53

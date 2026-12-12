@@ -1,0 +1,2 @@
+Dataset,Total_Records,Unique_Records,Exact_Duplicates,Duplicate_Percentage,Duplicate_Severity
+application_usage_events.csv,51000,42199,8801,17.26,High
