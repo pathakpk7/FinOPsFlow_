@@ -1,0 +1,12 @@
+Dataset,Total_Records,Unique_Records,Exact_Duplicates,Duplicate_Percentage,Duplicate_Severity
+cloud_cost_usage.csv,66427,66427,0,0.0,No Duplicates
+synthetic_billing.csv,10950,10950,0,0.0,No Duplicates
+EA-Reservations-Details.csv,300,300,0,0.0,No Duplicates
+EA-Reservations-Recommendations.csv,23,23,0,0.0,No Duplicates
+EA-Reservations-Transactions.csv,1,1,0,0.0,No Duplicates
+MCA-Reservations-Details.csv,173,173,0,0.0,No Duplicates
+MCA-Reservations-Recommendations.csv,23,23,0,0.0,No Duplicates
+MCA-Reservations-Transactions.csv,4,4,0,0.0,No Duplicates
+focus_sample.csv,1000,1000,0,0.0,No Duplicates
+focus_sample_10000.csv,10000,10000,0,0.0,No Duplicates
+focus_sample_100000.csv.gz,100000,100000,0,0.0,No Duplicates
