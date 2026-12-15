@@ -31,7 +31,7 @@ queries = list(zip(blocks[0::2], blocks[1::2]))
 
 con = duckdb.connect(args.db, read_only=True)
 for name, sql in queries:
-    sql = sql.strip().rstrip(";").replace("{table}", args.table)
+    sql = sql.strip().rstrip(";").replace("target_table", args.table)
     print("=" * 70)
     print(f"QUERY: {name}  (table: {args.table})")
     try:
