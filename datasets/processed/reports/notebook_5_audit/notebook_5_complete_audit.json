@@ -1,0 +1,97 @@
+{
+    "Project": "FinOpsFlow",
+    "Notebook": "Notebook 5 \u2013 AWS CUR & Cloud Cost Usage",
+    "Member": "Prasoon Pathak",
+    "Audit_Date": "2026-12-15T14:59:57.725617",
+    "Datasets": [
+        {
+            "Dataset": "AWS_CUR",
+            "File_Exists": true,
+            "Rows": 163,
+            "Columns": 116,
+            "File_Size_MB": 0.0895,
+            "Memory_Usage_MB": 0.6156
+        },
+        {
+            "Dataset": "CLOUD_COST_USAGE",
+            "File_Exists": true,
+            "Rows": 66427,
+            "Columns": 11,
+            "File_Size_MB": 0.9136,
+            "Memory_Usage_MB": 27.3167
+        }
+    ],
+    "Quality_Summary": [
+        {
+            "Dataset": "AWS_CUR",
+            "Missing_Values": 8326,
+            "Missing_Percentage": 44.03,
+            "Duplicate_Rows": 0,
+            "Duplicate_Percentage": 0.0
+        },
+        {
+            "Dataset": "CLOUD_COST_USAGE",
+            "Missing_Values": 46584,
+            "Missing_Percentage": 6.38,
+            "Duplicate_Rows": 0,
+            "Duplicate_Percentage": 0.0
+        }
+    ],
+    "Report_Inventory": [
+        {
+            "Report": "combined_schema_report.csv",
+            "Exists": true,
+            "Rows": 127,
+            "Columns": 5,
+            "File_Size_KB": 6.21
+        },
+        {
+            "Report": "missing_value_report.csv",
+            "Exists": true,
+            "Rows": 127,
+            "Columns": 5,
+            "File_Size_KB": 6.2
+        },
+        {
+            "Report": "duplicate_analysis_report.csv",
+            "Exists": true,
+            "Rows": 2,
+            "Columns": 5,
+            "File_Size_KB": 0.12
+        },
+        {
+            "Report": "numerical_summary_report.csv",
+            "Exists": true,
+            "Rows": 38,
+            "Columns": 7,
+            "File_Size_KB": 2.64
+        },
+        {
+            "Report": "cost_validation_report.csv",
+            "Exists": true,
+            "Rows": 15,
+            "Columns": 9,
+            "File_Size_KB": 1.16
+        },
+        {
+            "Report": "date_validation_report.csv",
+            "Exists": true,
+            "Rows": 10,
+            "Columns": 6,
+            "File_Size_KB": 0.72
+        },
+        {
+            "Report": "aws_identity_interval_report.csv",
+            "Exists": true,
+            "Rows": 163,
+            "Columns": 5,
+            "File_Size_KB": 16.78
+        }
+    ],
+    "AWS_Identity_Interval_Analysis": {
+        "Total_Intervals": 163,
+        "Valid_Intervals": 163,
+        "Invalid_Intervals": 0,
+        "Average_Duration_Hours": 24.0
+    }
+}

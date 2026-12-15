@@ -1,0 +1,5 @@
+FOCUS_Field,AWS_Source_Field,Validation_Status,Reason
+BilledCost,line_item_unblended_cost,VALIDATED_FOR_CURRENT_DATASET,All records populated; category-level reconciliation passed; negative credits preserved.
+BillingCurrency,line_item_currency_code,VALIDATED,All 163 records use USD.
+ListUnitPrice,pricing_public_on_demand_rate,PENDING_VALIDATION,"Requires completeness, category, non-negative rate, currency and pricing-unit checks."
+ListCost,pricing_public_on_demand_cost,PENDING_VALIDATION,Requires pricing quantity relationship and FOCUS category-specific validation.

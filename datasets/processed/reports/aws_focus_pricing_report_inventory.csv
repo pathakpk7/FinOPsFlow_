@@ -1,0 +1,9 @@
+Report_Name,Exists,File_Size_KB
+aws_focus_pricing_field_inventory.csv,True,0.56
+aws_focus_listunitprice_category_validation.csv,True,0.23
+aws_focus_pricing_unit_summary.csv,True,0.31
+aws_focus_pricing_currency_validation.csv,True,2.24
+aws_focus_listcost_category_validation.csv,True,0.25
+aws_focus_pricing_quantity_reconciliation.csv,True,159.84
+aws_focus_pricing_reconciliation_mismatches.csv,True,3.3
+aws_focus_financial_mapping_assessment.csv,True,0.56

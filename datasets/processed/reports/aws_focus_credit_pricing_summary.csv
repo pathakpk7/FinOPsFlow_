@@ -1,0 +1,4 @@
+line_item_line_item_type,Records,Usage_Quantity_Non_Null,Usage_Quantity_Unique,Rate_Non_Null,Rate_Unique,Rate_Min,Rate_Max,ListCost_Non_Null,ListCost_Total
+Credit,27,27,1,27,5,4e-07,0.086,27,0.0
+Tax,23,23,1,0,0,,,23,0.0
+Usage,113,113,32,113,11,0.0,0.1093,113,0.0012171022000000001

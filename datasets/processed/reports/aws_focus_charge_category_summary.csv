@@ -1,0 +1,4 @@
+line_item_line_item_type,Record_Count,Total_Usage,Total_Unblended_Cost,Negative_Cost_Count,Zero_Cost_Count,Positive_Cost_Count
+Credit,27,0.0,-0.0011796111000000001,27,0,0
+Tax,23,23.0,0.0,0,23,0
+Usage,113,132.0073599868,0.0011796109,0,50,63
