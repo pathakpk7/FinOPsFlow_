@@ -1,0 +1,6 @@
+FOCUS_Field,AWS_Source_Field,Validation_Status,Coverage,Decision,Limitation
+BilledCost,line_item_unblended_cost,VALIDATED_FOR_CURRENT_DATASET,163/163,Direct mapping; preserve negative Credit values.,Dataset-level validation only.
+BillingCurrency,line_item_currency_code,VALIDATED,163/163,Direct mapping; all records use USD.,Only USD is represented in this dataset.
+ListUnitPrice,pricing_public_on_demand_rate,CONDITIONALLY_VALIDATED,140/163,Use as candidate for Usage; investigate Credit separately.,Tax records have no rate; Credit semantics require review.
+ListCost,pricing_public_on_demand_cost,VALIDATED_FOR_CURRENT_DATASET,163/163,Direct candidate mapping; retain source zero values.,Numerical reconciliation does not prove universal semantic equivalence.
+PricingCurrency,pricing_currency,CONDITIONALLY_VALIDATED,140/163,Use populated source values; preserve missing values.,23 Tax records have missing pricing currency.

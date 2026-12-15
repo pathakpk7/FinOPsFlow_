@@ -1,0 +1,4 @@
+ChargeCategory,Record_Count,Missing_ListCost,Negative_ListCost,Zero_ListCost,Positive_ListCost,Total_ListCost,Minimum_ListCost,Maximum_ListCost
+Credit,27,0,0,27,0,0.0,0.0,0.0
+Tax,23,0,0,23,0,0.0,0.0,0.0
+Usage,113,0,0,19,94,0.0012171022000000004,0.0,0.0002

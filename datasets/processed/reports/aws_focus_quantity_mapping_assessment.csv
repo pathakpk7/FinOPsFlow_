@@ -1,0 +1,3 @@
+FOCUS_Field,AWS_Source_Field,Current_Evidence,Assessment,Decision
+ConsumedQuantity,line_item_usage_amount,Quantity populated for all 163 records,CANDIDATE_FOR_DATASET,Retain as source candidate; validate units and category semantics
+PricingQuantity,line_item_usage_amount,Rate multiplied by usage amount reconciles with ListCost for comparable records,PENDING_SEMANTIC_VALIDATION,Do not finalize until pricing quantity semantics are confirmed

@@ -1,0 +1,3 @@
+Dataset,File_Exists,Rows,Columns,File_Size_MB,Memory_Usage_MB
+AWS_CUR,True,163,116,0.0895,0.6156
+CLOUD_COST_USAGE,True,66427,11,0.9136,27.3167

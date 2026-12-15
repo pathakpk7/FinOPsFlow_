@@ -1,0 +1,11 @@
+Column,Data_Type,Total_Records,Non_Null,Missing,Completeness_Percent,Unique_Values
+pricing_public_on_demand_rate,object,163,140,23,85.89,11
+pricing_public_on_demand_cost,float64,163,163,0,100.0,28
+pricing_unit,object,163,140,23,85.89,6
+pricing_currency,object,163,140,23,85.89,1
+line_item_currency_code,object,163,163,0,100.0,1
+line_item_usage_amount,float64,163,163,0,100.0,33
+line_item_line_item_type,object,163,163,0,100.0,3
+line_item_product_code,object,163,163,0,100.0,8
+product_servicecode,object,163,140,23,85.89,8
+product_sku,object,163,140,23,85.89,23

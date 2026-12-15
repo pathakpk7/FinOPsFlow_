@@ -1,0 +1,49 @@
+line_item_type_clean,usage_type_clean,pricing_unit_clean,Record_Count,Missing_Quantity,Zero_Quantity,Positive_Quantity,Unique_Quantities,Total_Quantity,Minimum_Quantity,Maximum_Quantity
+Credit,APS3-AWSSecretsManagerAPIRequest,API Requests,2,0,2,0,1,0.0,0.0,0.0
+Credit,APS3-Requests,Requests,3,0,3,0,1,0.0,0.0,0.0
+Credit,APS3-Requests-Annotation-Tier1,Requests,1,0,1,0,1,0.0,0.0,0.0
+Credit,APS3-Requests-Tier1,Requests,6,0,6,0,1,0.0,0.0,0.0
+Credit,APS3-Requests-Tier2,Requests,2,0,2,0,1,0.0,0.0,0.0
+Credit,APS3-TimedStorage-ByteHrs,GB-Mo,3,0,3,0,1,0.0,0.0,0.0
+Credit,APS3-USE1-AWS-Out-Bytes,GB,5,0,5,0,1,0.0,0.0,0.0
+Credit,EUN1-AWSSecretsManagerAPIRequest,API Requests,2,0,2,0,1,0.0,0.0,0.0
+Credit,EUN1-Requests-Tier1,Requests,2,0,2,0,1,0.0,0.0,0.0
+Credit,Requests-Tier1,Requests,1,0,1,0,1,0.0,0.0,0.0
+Tax,APS3-AWSSecretsManagerAPIRequest,,1,0,0,1,1,1.0,1.0,1.0
+Tax,APS3-Catalog-Request,,1,0,0,1,1,1.0,1.0,1.0
+Tax,APS3-DataTransfer-In-Bytes,,1,0,0,1,1,1.0,1.0,1.0
+Tax,APS3-DataTransfer-Out-Bytes,,1,0,0,1,1,1.0,1.0,1.0
+Tax,APS3-Requests,,1,0,0,1,1,1.0,1.0,1.0
+Tax,APS3-Requests-Annotation-Tier1,,1,0,0,1,1,1.0,1.0,1.0
+Tax,APS3-Requests-Tier1,,3,0,0,3,1,3.0,1.0,1.0
+Tax,APS3-Requests-Tier2,,1,0,0,1,1,1.0,1.0,1.0
+Tax,APS3-TimedStorage-ByteHrs,,1,0,0,1,1,1.0,1.0,1.0
+Tax,APS3-USE1-AWS-In-Bytes,,1,0,0,1,1,1.0,1.0,1.0
+Tax,APS3-USE1-AWS-Out-Bytes,,1,0,0,1,1,1.0,1.0,1.0
+Tax,DataTransfer-Out-Bytes,,1,0,0,1,1,1.0,1.0,1.0
+Tax,EUN1-AWSSecretsManagerAPIRequest,,1,0,0,1,1,1.0,1.0,1.0
+Tax,EUN1-Catalog-Request,,1,0,0,1,1,1.0,1.0,1.0
+Tax,EUN1-Requests-Tier1,,3,0,0,3,1,3.0,1.0,1.0
+Tax,Global-Bucket-Hrs-FreeTier,,1,0,0,1,1,1.0,1.0,1.0
+Tax,Requests-Tier1,,1,0,0,1,1,1.0,1.0,1.0
+Tax,ap-south-1-KMS-Requests,,1,0,0,1,1,1.0,1.0,1.0
+Tax,eu-north-1-KMS-Requests,,1,0,0,1,1,1.0,1.0,1.0
+Usage,APS3-AWSSecretsManagerAPIRequest,API Requests,2,0,0,2,1,2.0,1.0,1.0
+Usage,APS3-Catalog-Request,Request,4,0,0,4,1,8.0,2.0,2.0
+Usage,APS3-DataTransfer-In-Bytes,GB,3,0,0,3,2,1.8235e-06,1.788e-07,1.4659e-06
+Usage,APS3-DataTransfer-Out-Bytes,GB,8,0,0,8,8,6.903500000000001e-06,1.071e-07,3.9963e-06
+Usage,APS3-Requests,Requests,4,0,0,4,1,4.0,1.0,1.0
+Usage,APS3-Requests-Annotation-Tier1,Requests,1,0,0,1,1,1.0,1.0,1.0
+Usage,APS3-Requests-Tier1,Requests,29,0,0,29,4,60.0,1.0,6.0
+Usage,APS3-Requests-Tier2,Requests,12,0,0,12,4,23.0,1.0,5.0
+Usage,APS3-TimedStorage-ByteHrs,GB-Mo,3,0,0,3,3,5.4654e-06,1.79e-06,1.8454e-06
+Usage,APS3-USE1-AWS-In-Bytes,GB,11,0,0,11,9,0.0006206542,4e-08,0.0001519089
+Usage,APS3-USE1-AWS-Out-Bytes,GB,5,0,0,5,2,3.1903e-06,2.9e-07,8.701e-07
+Usage,DataTransfer-Out-Bytes,GB,1,0,0,1,1,1.5199e-06,1.5199e-06,1.5199e-06
+Usage,EUN1-AWSSecretsManagerAPIRequest,API Requests,2,0,0,2,1,2.0,1.0,1.0
+Usage,EUN1-Catalog-Request,Request,5,0,0,5,3,10.0,1.0,3.0
+Usage,EUN1-Requests-Tier1,Requests,12,0,0,12,2,13.0,1.0,2.0
+Usage,Global-Bucket-Hrs-FreeTier,Bucket-Mo,5,0,0,5,1,0.0067204299999999995,0.001344086,0.001344086
+Usage,Requests-Tier1,Requests,1,0,0,1,1,4.0,4.0,4.0
+Usage,ap-south-1-KMS-Requests,Requests,3,0,0,3,1,3.0,1.0,1.0
+Usage,eu-north-1-KMS-Requests,Requests,2,0,0,2,1,2.0,1.0,1.0

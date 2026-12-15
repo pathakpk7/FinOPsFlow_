@@ -1,0 +1,12 @@
+line_item_line_item_type,pricing_unit,Records,Unique_Usage_Quantities,Average_Usage_Quantity,Unique_Rates
+Credit,API Requests,4,1,0.0,1
+Credit,GB,5,1,0.0,1
+Credit,GB-Mo,3,1,0.0,1
+Credit,Requests,15,1,0.0,3
+Tax,,23,1,1.0,0
+Usage,API Requests,4,1,1.0,1
+Usage,Bucket-Mo,5,1,0.001344086,1
+Usage,GB,28,22,2.2646121428571428e-05,4
+Usage,GB-Mo,3,3,1.8218e-06,1
+Usage,Request,9,3,2.0,1
+Usage,Requests,64,6,1.71875,5
