@@ -1,0 +1,23 @@
+Dataset,Column,Sample_Size,Valid_Dates,Invalid_Dates,Invalid_Percentage
+FOCUS Sample,BillingPeriodEnd,10000,10000,0,0.0
+FOCUS Sample,BillingPeriodStart,10000,10000,0,0.0
+FOCUS Sample,ChargePeriodEnd,10000,10000,0,0.0
+FOCUS Sample,ChargePeriodStart,10000,10000,0,0.0
+Azure Actual Cost,Date,10000,10000,0,0.0
+Azure Actual Cost,BillingPeriodStartDate,10000,10000,0,0.0
+Azure Actual Cost,BillingPeriodEndDate,10000,10000,0,0.0
+Azure Amortized Cost,Date,10000,10000,0,0.0
+Azure Amortized Cost,BillingPeriodStartDate,10000,10000,0,0.0
+Azure Amortized Cost,BillingPeriodEndDate,10000,10000,0,0.0
+Azure FOCUS,BillingPeriodEnd,10000,10000,0,0.0
+Azure FOCUS,BillingPeriodStart,10000,10000,0,0.0
+Azure FOCUS,ChargePeriodEnd,10000,10000,0,0.0
+Azure FOCUS,ChargePeriodStart,10000,10000,0,0.0
+Azure FOCUS,x_BillingExchangeRateDate,10000,10000,0,0.0
+Azure FOCUS,x_ServicePeriodEnd,10000,0,0,0.0
+Azure FOCUS,x_ServicePeriodStart,10000,0,0,0.0
+Azure Prices,EffectiveStartDate,10000,10000,0,0.0
+Azure Prices,EffectiveEndDate,10000,10000,0,0.0
+Cloud Usage,date,10000,10000,0,0.0
+Synthetic Billing,usage_start_time,10000,10000,0,0.0
+Application Usage,EventDate,10000,10000,0,0.0

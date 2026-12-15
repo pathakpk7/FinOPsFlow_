@@ -1,0 +1,32 @@
+Dataset,Column,Invalid_Numeric_Values,Sample_Size
+FOCUS Sample,BillingAccountName,10000,10000
+FOCUS Sample,CommitmentDiscountCategory,29,10000
+FOCUS Sample,CommitmentDiscountId,29,10000
+FOCUS Sample,CommitmentDiscountStatus,29,10000
+FOCUS Sample,CommitmentDiscountType,29,10000
+FOCUS Sample,SkuPriceId,9974,10000
+FOCUS Sample,SubAccountName,10000,10000
+Azure Actual Cost,AccountName,10000,10000
+Azure Actual Cost,AccountOwnerId,10000,10000
+Azure Actual Cost,CostCenter,10000,10000
+Azure Actual Cost,BillingAccountName,10000,10000
+Azure Actual Cost,CostAllocationRuleName,6129,10000
+Azure Amortized Cost,AccountName,10000,10000
+Azure Amortized Cost,AccountOwnerId,10000,10000
+Azure Amortized Cost,CostCenter,10000,10000
+Azure Amortized Cost,BillingAccountName,10000,10000
+Azure Amortized Cost,CostAllocationRuleName,6111,10000
+Azure FOCUS,BillingAccountId,10000,10000
+Azure FOCUS,BillingAccountName,10000,10000
+Azure FOCUS,BillingAccountType,10000,10000
+Azure FOCUS,SubAccountId,10000,10000
+Azure FOCUS,SubAccountName,10000,10000
+Azure FOCUS,SubAccountType,10000,10000
+Azure FOCUS,x_AccountName,10000,10000
+Azure FOCUS,x_AccountOwnerId,10000,10000
+Azure FOCUS,x_BillingAccountName,10000,10000
+Azure FOCUS,x_BillingExchangeRateDate,10000,10000
+Azure FOCUS,x_CostAllocationRuleName,6138,10000
+Azure FOCUS,x_CostCenter,10000,10000
+Azure Prices,PriceType,10000,10000
+Synthetic Billing,usage_start_time,10000,10000

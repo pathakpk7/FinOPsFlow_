@@ -1,0 +1,151 @@
+Dataset,Column,Total_Rows,Missing_Count,Missing_Percentage
+Azure FOCUS,x_ListCostInUsd,135272,135272,100.0
+Azure FOCUS,x_SkuServiceFamily,135272,135272,100.0
+Azure FOCUS,x_ServicePeriodStart,135272,135272,100.0
+Azure FOCUS,x_ServicePeriodEnd,135272,135272,100.0
+Azure Amortized Cost,ServiceInfo1,135271,135271,100.0
+Azure Actual Cost,ServiceInfo1,135253,135253,100.0
+Azure FOCUS,x_ContractedCostInUsd,135272,135272,100.0
+Azure FOCUS,x_BilledCostInUsd,135272,135272,100.0
+Azure FOCUS,x_EffectiveCostInUsd,135272,135272,100.0
+Azure Amortized Cost,ServiceInfo2,135271,131895,97.5
+Azure Actual Cost,ServiceInfo2,135253,131877,97.5
+FOCUS Sample,ResourceName,100000,95036,95.04
+FOCUS Sample,ResourceType,100000,79858,79.86
+Azure FOCUS,x_SkuRegion,135272,79159,58.52
+Azure Actual Cost,MeterRegion,135253,79140,58.51
+Azure Amortized Cost,MeterRegion,135271,79140,58.5
+Azure FOCUS,x_CostAllocationRuleName,135272,52928,39.13
+Azure Amortized Cost,CostAllocationRuleName,135271,52927,39.13
+Azure Actual Cost,CostAllocationRuleName,135253,52909,39.12
+Azure Prices,BasePrice,753716,205239,27.23
+Azure Prices,EffectiveEndDate,753716,84043,11.15
+FOCUS Sample,ResourceId,100000,8455,8.46
+Azure Prices,MeterRegion,753716,9530,1.26
+FOCUS Sample,SkuPriceId,100000,971,0.97
+FOCUS Sample,ContractedUnitPrice,100000,689,0.69
+FOCUS Sample,BillingAccountName,100000,685,0.69
+FOCUS Sample,RegionId,100000,689,0.69
+FOCUS Sample,ContractedCost,100000,683,0.68
+FOCUS Sample,RegionName,100000,400,0.4
+FOCUS Sample,ConsumedQuantity,100000,291,0.29
+Azure FOCUS,x_ResourceGroupName,135272,267,0.2
+Azure Amortized Cost,ResourceGroup,135271,266,0.2
+Azure Actual Cost,ResourceGroup,135253,248,0.18
+Azure Actual Cost,ResourceName,135253,248,0.18
+Azure Amortized Cost,ResourceName,135271,247,0.18
+FOCUS Sample,ListUnitPrice,100000,108,0.11
+FOCUS Sample,ServiceCategory,100000,27,0.03
+FOCUS Sample,PricingQuantity,100000,6,0.01
+Azure FOCUS,SubAccountId,135272,19,0.01
+FOCUS Sample,ListCost,100000,6,0.01
+Azure FOCUS,x_CostCenter,135272,19,0.01
+Azure FOCUS,SubAccountType,135272,19,0.01
+Azure Amortized Cost,CostCenter,135271,19,0.01
+FOCUS Sample,ServiceName,100000,0,0.0
+FOCUS Sample,BillingPeriodEnd,100000,0,0.0
+FOCUS Sample,BillingPeriodStart,100000,0,0.0
+FOCUS Sample,BilledCost,100000,0,0.0
+FOCUS Sample,ChargePeriodStart,100000,0,0.0
+FOCUS Sample,ChargePeriodEnd,100000,0,0.0
+FOCUS Sample,EffectiveCost,100000,0,0.0
+FOCUS Sample,BillingAccountId,100000,0,0.0
+FOCUS Sample,BillingCurrency,100000,4,0.0
+Azure Actual Cost,Date,135253,0,0.0
+Azure Actual Cost,ResourceLocation,135253,0,0.0
+Azure Amortized Cost,AccountOwnerId,135271,0,0.0
+Azure Amortized Cost,AccountName,135271,0,0.0
+Azure Actual Cost,PayGPrice,135253,0,0.0
+Azure Actual Cost,ServiceFamily,135253,0,0.0
+Azure Actual Cost,BillingProfileName,135253,0,0.0
+Azure Actual Cost,BillingProfileId,135253,0,0.0
+Azure Amortized Cost,Date,135271,0,0.0
+Azure Amortized Cost,Quantity,135271,0,0.0
+Azure Amortized Cost,ConsumedService,135271,0,0.0
+Azure Amortized Cost,CostInBillingCurrency,135271,0,0.0
+Azure Amortized Cost,EffectivePrice,135271,0,0.0
+Azure Amortized Cost,ResourceId,135271,0,0.0
+Azure Amortized Cost,UnitPrice,135271,0,0.0
+Azure Amortized Cost,BillingAccountId,135271,0,0.0
+Azure Amortized Cost,BillingAccountName,135271,0,0.0
+Azure Amortized Cost,ResourceLocation,135271,0,0.0
+Azure Actual Cost,ResourceId,135253,0,0.0
+Azure Actual Cost,ConsumedService,135253,0,0.0
+Azure Actual Cost,CostCenter,135253,0,0.0
+Azure Actual Cost,CostInBillingCurrency,135253,0,0.0
+Azure Actual Cost,BillingAccountName,135253,0,0.0
+Azure Actual Cost,BillingCurrencyCode,135253,0,0.0
+Azure Actual Cost,UnitPrice,135253,0,0.0
+Azure Actual Cost,BillingAccountId,135253,0,0.0
+Azure Actual Cost,BillingPeriodEndDate,135253,0,0.0
+Azure Actual Cost,BillingPeriodStartDate,135253,0,0.0
+Azure Actual Cost,EffectivePrice,135253,0,0.0
+Azure Actual Cost,Quantity,135253,0,0.0
+Azure Actual Cost,AccountName,135253,0,0.0
+Azure Actual Cost,AccountOwnerId,135253,0,0.0
+FOCUS Sample,SubAccountName,100000,2,0.0
+FOCUS Sample,SubAccountId,100000,1,0.0
+Azure FOCUS,ChargePeriodStart,135272,0,0.0
+Azure FOCUS,ChargePeriodEnd,135272,0,0.0
+Azure FOCUS,BillingPeriodStart,135272,0,0.0
+Azure FOCUS,BillingPeriodEnd,135272,0,0.0
+Azure FOCUS,BillingCurrency,135272,0,0.0
+Azure FOCUS,BillingAccountType,135272,0,0.0
+Azure FOCUS,BillingAccountName,135272,0,0.0
+Azure FOCUS,BillingAccountId,135272,0,0.0
+Azure FOCUS,BilledCost,135272,0,0.0
+Azure Amortized Cost,ServiceFamily,135271,0,0.0
+Azure Amortized Cost,PayGPrice,135271,0,0.0
+Azure Amortized Cost,BillingProfileName,135271,0,0.0
+Azure Amortized Cost,BillingPeriodEndDate,135271,0,0.0
+Azure Amortized Cost,BillingProfileId,135271,0,0.0
+Azure Amortized Cost,BillingPeriodStartDate,135271,0,0.0
+Azure Amortized Cost,BillingCurrencyCode,135271,0,0.0
+Azure FOCUS,SkuPriceId,135272,0,0.0
+Azure FOCUS,ServiceName,135272,0,0.0
+Azure FOCUS,ServiceCategory,135272,0,0.0
+Azure FOCUS,ResourceType,135272,0,0.0
+Azure FOCUS,ResourceId,135272,0,0.0
+Azure FOCUS,x_AccountName,135272,0,0.0
+Azure FOCUS,ContractedUnitPrice,135272,0,0.0
+Azure FOCUS,ConsumedQuantity,135272,1,0.0
+Azure FOCUS,RegionId,135272,0,0.0
+Azure FOCUS,RegionName,135272,0,0.0
+Azure FOCUS,ResourceName,135272,0,0.0
+Azure FOCUS,ContractedCost,135272,0,0.0
+Azure FOCUS,ListCost,135272,0,0.0
+Azure FOCUS,ListUnitPrice,135272,0,0.0
+Azure FOCUS,PricingQuantity,135272,0,0.0
+Azure FOCUS,EffectiveCost,135272,0,0.0
+Azure FOCUS,x_BillingProfileName,135272,0,0.0
+Azure FOCUS,x_BillingExchangeRate,135272,0,0.0
+Azure FOCUS,x_BillingExchangeRateDate,135272,0,0.0
+Azure FOCUS,x_BillingProfileId,135272,0,0.0
+Azure FOCUS,x_BillingAccountName,135272,0,0.0
+Azure FOCUS,x_AccountOwnerId,135272,0,0.0
+Azure FOCUS,x_BilledUnitPrice,135272,0,0.0
+Azure FOCUS,x_BillingAccountId,135272,0,0.0
+Azure FOCUS,SubAccountName,135272,0,0.0
+Azure FOCUS,x_AccountId,135272,0,0.0
+Azure FOCUS,x_EffectiveUnitPrice,135272,0,0.0
+Azure FOCUS,x_PricingCurrency,135272,0,0.0
+Azure FOCUS,x_ResourceType,135272,0,0.0
+Azure Prices,ServiceFamily,753716,0,0.0
+Azure Prices,EffectiveStartDate,753716,0,0.0
+Azure Prices,UnitPrice,753716,0,0.0
+Azure Prices,MarketPrice,753716,0,0.0
+Azure Prices,CurrencyCode,753716,0,0.0
+Azure Prices,IncludedQuantity,753716,0,0.0
+Azure Prices,PriceType,753716,0,0.0
+Cloud Usage,date,66427,0,0.0
+Cloud Usage,service,66427,0,0.0
+Cloud Usage,region,66427,0,0.0
+Cloud Usage,resource_id,66427,0,0.0
+Cloud Usage,usage_amount,66427,0,0.0
+Cloud Usage,unit_cost,66427,0,0.0
+Cloud Usage,cost,66427,0,0.0
+Synthetic Billing,usage_start_time,10950,0,0.0
+Synthetic Billing,service,10950,0,0.0
+Synthetic Billing,region,10950,0,0.0
+Synthetic Billing,cost,10950,0,0.0
+Application Usage,EventDate,51000,0,0.0
