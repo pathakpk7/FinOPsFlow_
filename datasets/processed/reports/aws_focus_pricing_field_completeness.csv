@@ -1,0 +1,6 @@
+Source_Field,Populated_Records,Missing_Records,Completeness_Percent
+line_item_usage_amount,163,0,100.0
+pricing_unit,140,23,85.89
+pricing_public_on_demand_rate,140,23,85.89
+pricing_public_on_demand_cost,163,0,100.0
+line_item_unblended_cost,163,0,100.0

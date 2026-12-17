@@ -1,0 +1,4 @@
+line_item_line_item_type,Total_Records,BilledCost_Populated,ListCost_Populated,ListRate_Populated,PricingUnit_Populated
+Credit,27,27,27,27,27
+Tax,23,23,23,0,0
+Usage,113,113,113,113,113

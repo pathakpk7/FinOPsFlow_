@@ -1,0 +1,5 @@
+Source_Field,Data_Type,Total_Records,Populated_Records,Missing_Records,Completeness_Percent,Unique_Values
+line_item_line_item_description,object,163,163,0,100.0,40
+product_sku,object,163,140,23,85.89,23
+product_usagetype,object,163,140,23,85.89,19
+product_product_family,object,163,135,28,82.82,4

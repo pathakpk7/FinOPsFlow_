@@ -1,0 +1,32 @@
+Check,Category,Total_Records,Passed_Records,Failed_Records,Status,Details
+Record_Count_Consistency,Structural,1,1,0,PASS,AWS source and FOCUS output record counts must match.
+Mandatory_BilledCost,Mandatory Field,163,163,0,PASS,Mandatory field completeness.
+Mandatory_BillingAccountId,Mandatory Field,163,163,0,PASS,Mandatory field completeness.
+Mandatory_BillingCurrency,Mandatory Field,163,163,0,PASS,Mandatory field completeness.
+Mandatory_BillingPeriodEnd,Mandatory Field,163,163,0,PASS,Mandatory field completeness.
+Mandatory_BillingPeriodStart,Mandatory Field,163,163,0,PASS,Mandatory field completeness.
+Mandatory_ChargeCategory,Mandatory Field,163,163,0,PASS,Mandatory field completeness.
+Mandatory_ChargePeriodEnd,Mandatory Field,163,163,0,PASS,Mandatory field completeness.
+Mandatory_ChargePeriodStart,Mandatory Field,163,163,0,PASS,Mandatory field completeness.
+Mandatory_EffectiveCost,Mandatory Field,163,163,0,PASS,Mandatory field completeness.
+Mandatory_InvoiceIssuerName,Mandatory Field,163,163,0,PASS,Mandatory field completeness.
+Mandatory_ProviderName,Mandatory Field,163,163,0,PASS,Mandatory field completeness.
+Mandatory_PublisherName,Mandatory Field,163,0,163,FAIL,Mandatory field completeness.
+Mandatory_ServiceCategory,Mandatory Field,163,135,28,FAIL,Mandatory field completeness.
+Mandatory_ServiceName,Mandatory Field,163,163,0,PASS,Mandatory field completeness.
+BilledCost_Source_Reconciliation,Financial,163,163,0,PASS,Compare FOCUS BilledCost with AWS line_item_unblended_cost.
+EffectiveCost_Source_Value_Consistency,Financial,163,163,0,REVIEW,Numerical comparison with line_item_unblended_cost.
+ChargeCategory_Allowed_Values,Category,163,163,0,PASS,"Allowed values: Usage, Credit and Tax."
+Credit_Tax_ConsumedQuantity_Null,Quantity,163,163,0,PASS,ConsumedQuantity should be null for Credit and Tax.
+Credit_Tax_ConsumedUnit_Null,Quantity,163,163,0,PASS,ConsumedUnit should be null for Credit and Tax.
+Tax_PricingQuantity_Null,Quantity,163,163,0,PASS,PricingQuantity should be null for Tax.
+Tax_PricingUnit_Null,Quantity,163,163,0,PASS,PricingUnit should be null for Tax.
+Usage_ConsumedQuantity_Present,Quantity,113,113,0,PASS,Usage records require ConsumedQuantity.
+Usage_ConsumedUnit_Present,Quantity,113,113,0,PASS,Usage records require ConsumedUnit.
+BillingPeriodStart_Valid_Dates,Date,163,163,0,PASS,Date values must be parseable.
+BillingPeriodEnd_Valid_Dates,Date,163,163,0,PASS,Date values must be parseable.
+ChargePeriodStart_Valid_Dates,Date,163,163,0,PASS,Date values must be parseable.
+ChargePeriodEnd_Valid_Dates,Date,163,163,0,PASS,Date values must be parseable.
+BillingCurrency_Completeness,Currency,163,163,0,PASS,Currency field completeness.
+PricingCurrency_Completeness,Currency,163,140,23,FAIL,Currency field completeness.
+Negative_Cost_Preservation,Financial,1,1,0,PASS,AWS negative costs: 27; FOCUS negative costs: 27.

@@ -1,0 +1,4 @@
+Issue_ID,FOCUS_Field,Issue,Affected_Records,Status,Action
+FOCUS-001,PublisherName,No publisher source field identified.,163,UNRESOLVED,Retain NULL values. Investigate alternative source data if publisher information becomes available.
+FOCUS-002,ServiceCategory,product_product_family is missing for 28 records.,28,PARTIALLY_RESOLVED,Preserve available source categories. Do not invent categories for missing records.
+FOCUS-003,EffectiveCost,"Numerical mapping is consistent, but semantic equivalence has not been independently established.",163,REVIEW_REQUIRED,Retain project mapping candidate and complete semantic review before claiming full compliance.

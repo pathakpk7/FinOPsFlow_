@@ -1,0 +1,10 @@
+Field_Category,Field_Count,Average_Completeness,Average_Unique_Values
+Account_and_Billing,2,100.0,1.0
+Commitment_and_Discount,44,47.41,0.64
+Date_and_Time,3,100.0,2.67
+Financial_Classification,1,14.11,1.0
+Financial_and_Pricing,9,65.99,10.33
+Other,15,51.29,3.13
+Product_and_Service,20,33.13,5.7
+Resource_and_Infrastructure,2,50.0,0.5
+Usage_and_Quantity,4,71.47,9.75

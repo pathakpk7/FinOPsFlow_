@@ -1,0 +1,6 @@
+Source_Field,Data_Type,Non_Null_Records,Missing_Records,Completeness_Percent,Unique_Values
+Extracted_product_name,object,163,0,100.0,8
+Extracted_servicename,object,140,23,85.89,8
+line_item_product_code,object,163,0,100.0,8
+product_servicecode,object,140,23,85.89,8
+Extracted_group,object,89,74,54.6,7
