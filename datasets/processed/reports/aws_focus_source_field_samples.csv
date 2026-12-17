@@ -1,0 +1,32 @@
+AWS_Source_Field,Sample_Values
+bill_bill_type,'Anniversary' | 'Anniversary' | 'Anniversary'
+bill_billing_entity,'AWS' | 'AWS' | 'AWS'
+bill_billing_period_start_date,Timestamp('2026-12-01 00:00:00') | Timestamp('2026-12-01 00:00:00') | Timestamp('2026-12-01 00:00:00')
+bill_billing_period_end_date,Timestamp('2027-01-01 00:00:00') | Timestamp('2027-01-01 00:00:00') | Timestamp('2027-01-01 00:00:00')
+bill_payer_account_id,'704502241911' | '704502241911' | '704502241911'
+identity_line_item_id,'vuteqjuph6tmctxvzkodlqnznu3affwwzbl4xm6v5hagmx5udbcq' | '5cv2s7o6outac72f2rmr522liiktb4zg4uetmuygep4q2wraqu7q' | 'iafya2ifnuh55n5rfnupqau2aqrsr5ptgfkxxkwwrnoigyymgrqa'
+identity_time_interval,'2026-12-09T00:00:00Z/2026-12-10T00:00:00Z' | '2026-12-09T00:00:00Z/2026-12-10T00:00:00Z' | '2026-12-09T00:00:00Z/2026-12-10T00:00:00Z'
+line_item_usage_account_id,'704502241911' | '704502241911' | '704502241911'
+line_item_line_item_type,'Tax' | 'Tax' | 'Tax'
+line_item_usage_start_date,Timestamp('2026-12-09 15:16:26') | Timestamp('2026-12-09 15:16:26') | Timestamp('2026-12-09 15:16:26')
+line_item_usage_end_date,Timestamp('2027-01-01 00:00:00') | Timestamp('2027-01-01 00:00:00') | Timestamp('2027-01-01 00:00:00')
+line_item_product_code,'AWSDataTransfer' | 'AWSDataTransfer' | 'AWSDataTransfer'
+line_item_resource_id,'*' | 'finopsflow-aws-cur-data' | 'finopsflow-aws-cur-data'
+line_item_usage_type,'APS3-DataTransfer-In-Bytes' | 'APS3-DataTransfer-Out-Bytes' | 'APS3-USE1-AWS-In-Bytes'
+line_item_operation,'Request' | 'Request' | 'GeneralPurposeBuckets'
+line_item_availability_zone,
+line_item_currency_code,'USD' | 'USD' | 'USD'
+line_item_usage_amount,1.0 | 1.0 | 1.0
+line_item_unblended_cost,0.0 | 0.0 | 0.0
+line_item_blended_cost,0.0 | 0.0 | 0.0
+product_servicecode,'AWSGlue' | 'AWSGlue' | 'AWSGlue'
+product_sku,'ANYPRZ3SPMBFB9XR' | 'ANYPRZ3SPMBFB9XR' | 'ANYPRZ3SPMBFB9XR'
+pricing_unit,'Request' | 'Request' | 'Request'
+pricing_currency,'USD' | 'USD' | 'USD'
+pricing_public_on_demand_cost,0.0 | 0.0 | 0.0
+pricing_public_on_demand_rate,'0.0000010000' | '0.0000010000' | '0.0000010000'
+reservation_effective_cost,0.0 | 0.0 | 0.0
+reservation_amortized_upfront_cost_for_usage,0.0 | 0.0 | 0.0
+savings_plan_savings_plan_effective_cost,0.0 | 0.0 | 0.0
+savings_plan_total_commitment_to_date,0.0 | 0.0 | 0.0
+savings_plan_used_commitment,0.0 | 0.0 | 0.0

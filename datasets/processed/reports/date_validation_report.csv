@@ -1,0 +1,11 @@
+Dataset,Column,Valid_Dates,Invalid_or_Missing,Minimum_Date,Maximum_Date
+AWS_CUR,bill_billing_period_end_date,163,0,2027-01-01 00:00:00+00:00,2027-01-01 00:00:00+00:00
+AWS_CUR,bill_billing_period_start_date,163,0,2026-12-01 00:00:00+00:00,2026-12-01 00:00:00+00:00
+AWS_CUR,identity_time_interval,0,163,,
+AWS_CUR,line_item_usage_end_date,163,0,2026-12-09 16:00:00+00:00,2027-01-01 00:00:00+00:00
+AWS_CUR,line_item_usage_start_date,163,0,2026-12-09 15:00:00+00:00,2026-12-14 03:00:00+00:00
+AWS_CUR,reservation_end_time,0,163,,
+AWS_CUR,reservation_start_time,0,163,,
+AWS_CUR,savings_plan_end_time,0,163,,
+AWS_CUR,savings_plan_start_time,0,163,,
+CLOUD_COST_USAGE,date,66427,0,2023-01-01 00:00:00+00:00,2024-06-30 00:00:00+00:00

@@ -1,0 +1,3 @@
+Dataset,Missing_Values,Missing_Percentage,Duplicate_Rows,Duplicate_Percentage
+AWS_CUR,8326,44.03,0,0.0
+CLOUD_COST_USAGE,46584,6.38,0,0.0

@@ -1,0 +1,14 @@
+AWS_Source_Field,FOCUS_Target_Field,Mapping_Type,Transformation,Null_Handling,Source_Available,Source_Completeness_Percent
+bill_payer_account_id,BillingAccountId,Direct,Copy payer account identifier,Preserve nulls,True,100.0
+line_item_usage_account_id,SubAccountId,Direct,Copy usage account identifier,Preserve nulls,True,100.0
+identity_line_item_id,ChargeId,Candidate,Copy unique line item identifier,Validate uniqueness,True,100.0
+line_item_line_item_type,ChargeCategory,Derived,Classify AWS line item types,Preserve unmapped categories,True,100.0
+line_item_product_code,ServiceName,Candidate,Use AWS product code as service identifier,Preserve nulls,True,100.0
+line_item_resource_id,ResourceId,Conditional,Copy resource identifier,Preserve nulls and wildcard values,True,36.81
+line_item_usage_start_date,ChargePeriodStart,Direct,Convert to standardized datetime,Validate timestamp,True,100.0
+line_item_usage_end_date,ChargePeriodEnd,Direct,Convert to standardized datetime,Validate timestamp,True,100.0
+line_item_currency_code,BillingCurrency,Direct,Copy ISO currency code,Required field,True,100.0
+line_item_unblended_cost,BilledCost,Candidate,Validate credit and tax treatment before mapping,Preserve nulls,True,100.0
+line_item_usage_amount,ConsumedQuantity,Candidate,Map usage quantity with corresponding unit,Preserve nulls,True,100.0
+pricing_unit,ConsumedUnit,Candidate,Map pricing unit after semantic validation,Preserve nulls,True,85.89
+pricing_public_on_demand_rate,ListUnitPrice,Candidate,Convert rate to numeric and validate unit,Preserve nulls,True,85.89
