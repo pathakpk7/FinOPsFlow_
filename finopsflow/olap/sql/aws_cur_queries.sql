@@ -70,8 +70,8 @@ LIMIT 10;
 
 -- name: data_quality_zero_and_negative_cost
 SELECT
-    COUNT(*) FILTER (WHERE line_item_unblended_cost = 0) AS zero_cost_rows,
-    COUNT(*) FILTER (WHERE line_item_unblended_cost < 0) AS negative_cost_rows,
-    COUNT(*) FILTER (WHERE line_item_unblended_cost IS NULL) AS null_cost_rows,
-    COUNT(*)                                             AS total_rows
+    SUM(CASE WHEN line_item_unblended_cost = 0   THEN 1 ELSE 0 END) AS zero_cost_rows,
+    SUM(CASE WHEN line_item_unblended_cost < 0   THEN 1 ELSE 0 END) AS negative_cost_rows,
+    SUM(CASE WHEN line_item_unblended_cost IS NULL THEN 1 ELSE 0 END) AS null_cost_rows,
+    COUNT(*)                                                        AS total_rows
 FROM target_table;
