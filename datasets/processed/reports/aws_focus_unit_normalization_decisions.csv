@@ -1,0 +1,7 @@
+Source_Unit,Proposed_Standard_Unit,Assessment,Reason,Action
+Request,Requests,PENDING_SEMANTIC_CONFIRMATION,Possible singular/plural naming variation,Preserve source value; do not normalize yet
+Requests,Requests,RETAIN,Existing source unit,Preserve
+API Requests,API Requests,RETAIN,Distinct source measurement label,Preserve
+GB,GB,RETAIN,Data volume measurement,Preserve
+GB-Mo,GB-Mo,RETAIN,Storage volume over time,Do not merge with GB
+Bucket-Mo,Bucket-Mo,RETAIN,Bucket-based measurement over time,Do not merge with GB or GB-Mo

@@ -1,0 +1,4 @@
+pricing_unit_clean,line_item_line_item_type,Records,Usage_Types,Unique_Quantities,Total_Quantity,Unique_Rates,Total_ListCost
+Request,Usage,9,"APS3-Catalog-Request, EUN1-Catalog-Request",3,18.0,1,1.8e-05
+Requests,Credit,15,"APS3-Requests, APS3-Requests-Annotation-Tier1, APS3-Requests-Tier1, APS3-Requests-Tier2, EUN1-Requests-Tier1, Requests-Tier1",1,0.0,3,0.0
+Requests,Usage,64,"APS3-Requests, APS3-Requests-Annotation-Tier1, APS3-Requests-Tier1, APS3-Requests-Tier2, EUN1-Requests-Tier1, Requests-Tier1, ap-south-1-KMS-Requests, eu-north-1-KMS-Requests",6,110.0,5,0.0011778000000000001

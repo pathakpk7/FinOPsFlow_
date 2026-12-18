@@ -1,0 +1,12 @@
+line_item_line_item_type,pricing_unit,Record_Count
+Usage,Requests,64
+Usage,GB,28
+Tax,<NULL>,23
+Credit,Requests,15
+Usage,Request,9
+Credit,GB,5
+Usage,Bucket-Mo,5
+Usage,API Requests,4
+Credit,API Requests,4
+Credit,GB-Mo,3
+Usage,GB-Mo,3

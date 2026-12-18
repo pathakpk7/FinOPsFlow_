@@ -1,0 +1,5 @@
+Investigation_Priority,Field_Count,Average_Completeness,Average_Unique_Values
+HIGH,4,100.0,22.5
+MEDIUM,13,76.88,14.54
+LOW,45,80.27,1.2
+DEFERRED,38,0.0,0.0

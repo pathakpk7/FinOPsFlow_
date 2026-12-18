@@ -1,0 +1,94 @@
+AWS_Source_Field,Value,Record_Count
+identity_time_interval,2026-12-09T00:00:00Z/2026-12-10T00:00:00Z,81
+identity_time_interval,2026-12-11T00:00:00Z/2026-12-12T00:00:00Z,38
+identity_time_interval,2026-12-12T00:00:00Z/2026-12-13T00:00:00Z,14
+identity_time_interval,2026-12-13T00:00:00Z/2026-12-14T00:00:00Z,12
+identity_time_interval,2026-12-10T00:00:00Z/2026-12-11T00:00:00Z,10
+identity_time_interval,2026-12-14T00:00:00Z/2026-12-15T00:00:00Z,8
+line_item_blended_cost,0.0,73
+line_item_blended_cost,5e-06,26
+line_item_blended_cost,4e-07,8
+line_item_blended_cost,-5e-06,5
+line_item_blended_cost,0.0002,4
+line_item_blended_cost,1.5e-05,4
+line_item_blended_cost,1e-05,4
+line_item_blended_cost,3e-05,4
+line_item_blended_cost,-7.48e-08,3
+line_item_blended_cost,7.48e-08,3
+line_item_blended_cost,1.2e-06,2
+line_item_blended_cost,-2e-05,2
+line_item_blended_cost,-0.0002,2
+line_item_blended_cost,2.49e-08,2
+line_item_blended_cost,-2.49e-08,2
+line_item_blended_cost,-1.5e-05,2
+line_item_blended_cost,-0.0004,1
+line_item_blended_cost,-5e-05,1
+line_item_blended_cost,-6.5e-05,1
+line_item_blended_cost,-9e-05,1
+line_item_blended_cost,-1.2e-06,1
+line_item_blended_cost,-4.63e-08,1
+line_item_blended_cost,-8e-06,1
+line_item_blended_cost,-4.58e-08,1
+line_item_blended_cost,-4.48e-08,1
+line_item_blended_cost,2e-06,1
+line_item_blended_cost,1.6e-06,1
+line_item_blended_cost,-2.5e-05,1
+line_item_blended_cost,-4.5e-05,1
+line_item_blended_cost,2e-05,1
+line_item_blended_cost,4.48e-08,1
+line_item_blended_cost,4.58e-08,1
+line_item_blended_cost,4.61e-08,1
+line_item_usage_type,APS3-Requests-Tier1,38
+line_item_usage_type,EUN1-Requests-Tier1,17
+line_item_usage_type,APS3-Requests-Tier2,15
+line_item_usage_type,APS3-USE1-AWS-In-Bytes,12
+line_item_usage_type,APS3-USE1-AWS-Out-Bytes,11
+line_item_usage_type,APS3-DataTransfer-Out-Bytes,9
+line_item_usage_type,APS3-Requests,8
+line_item_usage_type,APS3-TimedStorage-ByteHrs,7
+line_item_usage_type,Global-Bucket-Hrs-FreeTier,6
+line_item_usage_type,EUN1-Catalog-Request,6
+line_item_usage_type,APS3-Catalog-Request,5
+line_item_usage_type,APS3-AWSSecretsManagerAPIRequest,5
+line_item_usage_type,EUN1-AWSSecretsManagerAPIRequest,5
+line_item_usage_type,APS3-DataTransfer-In-Bytes,4
+line_item_usage_type,ap-south-1-KMS-Requests,4
+line_item_usage_type,Requests-Tier1,3
+line_item_usage_type,APS3-Requests-Annotation-Tier1,3
+line_item_usage_type,eu-north-1-KMS-Requests,3
+line_item_usage_type,DataTransfer-Out-Bytes,2
+product,"[array(['product_name', 'Amazon Simple Storage Service'], dtype=object), array(['group', 'S3-API-Tier1'], dtype=object), array(['group_description', 'PUT/COPY/POST or LIST requests'],
+      dtype=object), array(['region', 'ap-south-1'], dtype=object), array(['servicename', 'Amazon Simple Storage Service'], dtype=object)]",31
+product,"[array(['product_name', 'Amazon Simple Storage Service'], dtype=object), array(['group', 'S3-API-Tier2'], dtype=object), array(['group_description', 'GET and all other requests'], dtype=object), array(['region', 'ap-south-1'], dtype=object), array(['servicename', 'Amazon Simple Storage Service'], dtype=object)]",14
+product,"[array(['product_name', 'Amazon Simple Storage Service'], dtype=object), array(['region', 'ap-south-1'], dtype=object), array(['servicename', 'AWS Data Transfer'], dtype=object), array(['transfer_type', 'InterRegion Inbound'], dtype=object)]",11
+product,"[array(['product_name', 'Amazon Simple Storage Service'], dtype=object), array(['group', 'S3-API-Tier1'], dtype=object), array(['group_description', 'PUT/COPY/POST or LIST requests'],
+      dtype=object), array(['region', 'eu-north-1'], dtype=object), array(['servicename', 'Amazon Simple Storage Service'], dtype=object)]",10
+product,"[array(['product_name', 'Amazon Simple Storage Service'], dtype=object), array(['region', 'ap-south-1'], dtype=object), array(['servicename', 'AWS Data Transfer'], dtype=object), array(['transfer_type', 'AWS Outbound'], dtype=object)]",8
+product,"[array(['product_name', 'Amazon Simple Storage Service'], dtype=object)]",7
+product,"[array(['product_name', 'AWS Payment Cryptography'], dtype=object), array(['apitype', 'All'], dtype=object), array(['region', 'ap-south-1'], dtype=object), array(['servicename', 'AWS Payment Cryptography'], dtype=object)]",7
+product,"[array(['product_name', 'Amazon Simple Storage Service'], dtype=object), array(['availability', '99.99%'], dtype=object), array(['durability', '99.999999999%'], dtype=object), array(['region', 'ap-south-1'], dtype=object), array(['servicename', 'Amazon Simple Storage Service'], dtype=object), array(['storage_class', 'General Purpose'], dtype=object), array(['volume_type', 'Standard'], dtype=object)]",6
+product,"[array(['product_name', 'AWS Glue'], dtype=object), array(['group', 'Data catalog requests'], dtype=object), array(['region', 'eu-north-1'], dtype=object), array(['servicename', 'AWS Glue'], dtype=object)]",5
+product,"[array(['product_name', 'Amazon Simple Storage Service'], dtype=object), array(['region', 'global'], dtype=object), array(['servicename', 'Amazon Simple Storage Service'], dtype=object)]",5
+product,"[array(['product_name', 'Amazon Simple Storage Service'], dtype=object), array(['region', 'ap-south-1'], dtype=object), array(['servicename', 'AWS Data Transfer'], dtype=object), array(['transfer_type', 'InterRegion Outbound'], dtype=object)]",5
+product,"[array(['product_name', 'AWS Data Transfer'], dtype=object)]",5
+product,"[array(['product_name', 'AWS Data Transfer'], dtype=object), array(['region', 'ap-south-1'], dtype=object), array(['servicename', 'AWS Data Transfer'], dtype=object), array(['transfer_type', 'InterRegion Outbound'], dtype=object)]",5
+product,"[array(['product_name', 'AWS Secrets Manager'], dtype=object), array(['group', 'AWSSecretsManager-APIRequest'], dtype=object), array(['region', 'eu-north-1'], dtype=object), array(['servicename', 'AWS Secrets Manager'], dtype=object)]",4
+product,"[array(['product_name', 'AWS Glue'], dtype=object), array(['group', 'Data catalog requests'], dtype=object), array(['region', 'ap-south-1'], dtype=object), array(['servicename', 'AWS Glue'], dtype=object)]",4
+product,"[array(['product_name', 'AWS Secrets Manager'], dtype=object), array(['group', 'AWSSecretsManager-APIRequest'], dtype=object), array(['region', 'ap-south-1'], dtype=object), array(['servicename', 'AWS Secrets Manager'], dtype=object)]",4
+product,"[array(['product_name', 'AWS Key Management Service'], dtype=object), array(['group', 'awskms-APIRequest-All'], dtype=object), array(['group_description', 'All AWS KMS API requests'], dtype=object), array(['region', 'ap-south-1'], dtype=object), array(['servicename', 'AWS Key Management Service'], dtype=object)]",3
+product,"[array(['product_name', 'Amazon Simple Storage Service'], dtype=object), array(['region', 'ap-south-1'], dtype=object), array(['servicename', 'AWS Data Transfer'], dtype=object), array(['transfer_type', 'AWS Inbound'], dtype=object)]",3
+product,"[array(['product_name', 'Amazon Simple Queue Service'], dtype=object)]",2
+product,"[array(['product_name', 'AWS Key Management Service'], dtype=object), array(['group', 'awskms-APIRequest-All'], dtype=object), array(['group_description', 'All AWS KMS API requests'], dtype=object), array(['region', 'eu-north-1'], dtype=object), array(['servicename', 'AWS Key Management Service'], dtype=object)]",2
+product,"[array(['product_name', 'AWS Secrets Manager'], dtype=object)]",2
+product,"[array(['product_name', 'AWS Glue'], dtype=object)]",2
+product,"[array(['product_name', 'AWS Key Management Service'], dtype=object)]",2
+product,"[array(['product_name', 'Amazon Simple Notification Service'], dtype=object)]",2
+product,"[array(['product_name', 'Amazon Simple Notification Service'], dtype=object), array(['group', 'SNS-Requests-Tier1'], dtype=object), array(['group_description', 'Amazon SNS API Requests'], dtype=object), array(['region', 'ap-south-1'], dtype=object), array(['servicename', 'Amazon Simple Notification Service'], dtype=object)]",2
+product,"[array(['product_name', 'Amazon Simple Storage Service'], dtype=object), array(['group', 'S3-API-Tier1'], dtype=object), array(['group_description', 'Tier1 Annotation Requests'], dtype=object), array(['region', 'ap-south-1'], dtype=object), array(['servicename', 'Amazon Simple Storage Service'], dtype=object)]",2
+product,"[array(['product_name', 'Amazon Simple Queue Service'], dtype=object), array(['group', 'SQS-APIRequest-Tier1'], dtype=object), array(['group_description', 'Amazon SQS Requests'], dtype=object), array(['message_delivery_frequency', 'At Least Once'], dtype=object), array(['message_delivery_order', 'Not Guaranteed'], dtype=object), array(['queue_type', 'Standard'], dtype=object), array(['region', 'ap-south-1'], dtype=object), array(['servicename', 'Amazon Simple Queue Service'], dtype=object)]",2
+product,"[array(['product_name', 'Amazon Simple Queue Service'], dtype=object), array(['group', 'SQS-APIRequest-Tier1'], dtype=object), array(['group_description', 'Amazon SQS Requests'], dtype=object), array(['message_delivery_frequency', 'At Least Once'], dtype=object), array(['message_delivery_order', 'Not Guaranteed'], dtype=object), array(['queue_type', 'Standard'], dtype=object), array(['region', 'eu-north-1'], dtype=object), array(['servicename', 'Amazon Simple Queue Service'], dtype=object)]",2
+product,"[array(['product_name', 'Amazon Simple Notification Service'], dtype=object), array(['group', 'SNS-Requests-Tier1'], dtype=object), array(['group_description', 'Amazon SNS API Requests'], dtype=object), array(['region', 'eu-north-1'], dtype=object), array(['servicename', 'Amazon Simple Notification Service'], dtype=object)]",2
+product,"[array(['product_name', 'Amazon Simple Storage Service'], dtype=object), array(['group', 'S3-API-Tier1'], dtype=object), array(['group_description', 'PUT/COPY/POST or LIST requests'],
+      dtype=object), array(['region', 'us-east-1'], dtype=object), array(['servicename', 'Amazon Simple Storage Service'], dtype=object)]",2
+product,"[array(['product_name', 'AWS Payment Cryptography'], dtype=object)]",1
+product,"[array(['product_name', 'Amazon Simple Storage Service'], dtype=object), array(['region', 'us-east-1'], dtype=object), array(['servicename', 'AWS Data Transfer'], dtype=object), array(['transfer_type', 'AWS Outbound'], dtype=object)]",1

@@ -1,0 +1,15 @@
+FOCUS_Field,Column_Exists,Total_Records,Populated_Records,Missing_Records,Completeness_Percent,Status,Remarks
+BilledCost,True,163,163,0,100.0,PASS,All records populated.
+BillingAccountId,True,163,163,0,100.0,PASS,All records populated.
+BillingCurrency,True,163,163,0,100.0,PASS,All records populated.
+BillingPeriodEnd,True,163,163,0,100.0,PASS,All records populated.
+BillingPeriodStart,True,163,163,0,100.0,PASS,All records populated.
+ChargeCategory,True,163,163,0,100.0,PASS,All records populated.
+ChargePeriodEnd,True,163,163,0,100.0,PASS,All records populated.
+ChargePeriodStart,True,163,163,0,100.0,PASS,All records populated.
+EffectiveCost,True,163,163,0,100.0,PASS,All records populated.
+InvoiceIssuerName,True,163,163,0,100.0,PASS,All records populated.
+ProviderName,True,163,163,0,100.0,PASS,All records populated.
+PublisherName,True,163,0,163,0.0,FAIL,Mandatory field contains missing values.
+ServiceCategory,True,163,0,163,0.0,FAIL,Mandatory field contains missing values.
+ServiceName,True,163,140,23,85.89,FAIL,Mandatory field contains missing values.
