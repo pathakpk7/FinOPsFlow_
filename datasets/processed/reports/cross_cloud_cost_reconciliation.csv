@@ -1,0 +1,7 @@
+Provider,Cost_Field,Source_Total,Aligned_Total,Difference,Absolute_Difference,Reconciliation_Status
+AWS,BilledCost,-2.0000000002076733e-10,-2.0000000002076733e-10,0.0,0.0,PASS
+AWS,EffectiveCost,-2.0000000002076733e-10,-2.0000000002076733e-10,0.0,0.0,PASS
+AWS,Record_Count,163.0,163.0,0.0,0.0,PASS
+Azure,BilledCost,35445.85903000457,35445.85903000457,0.0,0.0,PASS
+Azure,EffectiveCost,35445.85903000457,35445.85903000457,0.0,0.0,PASS
+Azure,Record_Count,135253.0,135253.0,0.0,0.0,PASS
