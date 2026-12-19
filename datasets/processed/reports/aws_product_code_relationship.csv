@@ -1,0 +1,9 @@
+Extracted_product_name,line_item_product_code,Record_Count
+AWS Data Transfer,AWSDataTransfer,10
+AWS Glue,AWSGlue,11
+AWS Key Management Service,awskms,7
+AWS Payment Cryptography,PaymentCryptography,8
+AWS Secrets Manager,AWSSecretsManager,10
+Amazon Simple Notification Service,AmazonSNS,6
+Amazon Simple Queue Service,AWSQueueService,6
+Amazon Simple Storage Service,AmazonS3,105

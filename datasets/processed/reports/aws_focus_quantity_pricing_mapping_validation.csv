@@ -1,0 +1,4 @@
+line_item_line_item_type,Total_Records,Quantity_Populated,Unit_Populated,ListRate_Populated,ListCost_Populated,BilledCost_Populated,ConsumedQuantity_Rule,ConsumedUnit_Rule,PricingQuantity_Rule,PricingUnit_Rule,Dataset_Total_Records
+Credit,27,27,27,27,27,27,NULL,NULL,MAP,MAP,163
+Tax,23,23,0,0,23,23,NULL,NULL,NULL,NULL,163
+Usage,113,113,113,113,113,113,MAP,MAP,MAP,MAP,163

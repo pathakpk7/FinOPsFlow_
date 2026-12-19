@@ -1,0 +1,103 @@
+AWS_Source_Field,Data_Type,Total_Records,Populated_Records,Missing_Records,Completeness_Percent,Unique_Values,Mapping_Priority,Mapping_Status
+identity_time_interval,object,163,163,0,100.0,6,HIGH,NOT_YET_MAPPED
+line_item_blended_cost,float64,163,163,0,100.0,33,HIGH,NOT_YET_MAPPED
+line_item_usage_type,object,163,163,0,100.0,19,HIGH,NOT_YET_MAPPED
+line_item_blended_rate,object,163,113,50,69.33,6,HIGH,NOT_YET_MAPPED
+bill_bill_type,object,163,163,0,100.0,1,MEDIUM,NOT_YET_MAPPED
+bill_billing_entity,object,163,163,0,100.0,1,MEDIUM,NOT_YET_MAPPED
+bill_billing_period_end_date,datetime64[ns],163,163,0,100.0,1,MEDIUM,NOT_YET_MAPPED
+bill_billing_period_start_date,datetime64[ns],163,163,0,100.0,1,MEDIUM,NOT_YET_MAPPED
+reservation_amortized_upfront_cost_for_usage,float64,163,163,0,100.0,1,MEDIUM,NOT_YET_MAPPED
+reservation_effective_cost,float64,163,163,0,100.0,1,MEDIUM,NOT_YET_MAPPED
+savings_plan_savings_plan_effective_cost,float64,163,163,0,100.0,1,MEDIUM,NOT_YET_MAPPED
+savings_plan_savings_plan_rate,float64,163,163,0,100.0,1,MEDIUM,NOT_YET_MAPPED
+pricing_rate_id,object,163,140,23,85.89,23,MEDIUM,NOT_YET_MAPPED
+product_sku,object,163,140,23,85.89,23,MEDIUM,NOT_YET_MAPPED
+line_item_operation,object,163,116,47,71.17,28,MEDIUM,NOT_YET_MAPPED
+pricing_rate_code,object,163,113,50,69.33,23,MEDIUM,NOT_YET_MAPPED
+bill_invoicing_entity,object,163,163,0,100.0,1,LOW / DEFERRED,NOT_YET_MAPPED
+bill_payer_account_name,object,163,163,0,100.0,1,LOW / DEFERRED,NOT_YET_MAPPED
+cost_category,object,163,163,0,100.0,1,LOW / DEFERRED,NOT_YET_MAPPED
+discount,object,163,163,0,100.0,1,LOW / DEFERRED,NOT_YET_MAPPED
+line_item_legal_entity,object,163,163,0,100.0,1,LOW / DEFERRED,NOT_YET_MAPPED
+line_item_line_item_description,object,163,163,0,100.0,40,LOW / DEFERRED,NOT_YET_MAPPED
+line_item_normalization_factor,float64,163,163,0,100.0,1,LOW / DEFERRED,NOT_YET_MAPPED
+line_item_normalized_usage_amount,float64,163,163,0,100.0,1,LOW / DEFERRED,NOT_YET_MAPPED
+line_item_product_code,object,163,163,0,100.0,8,LOW / DEFERRED,NOT_YET_MAPPED
+line_item_usage_account_name,object,163,163,0,100.0,1,LOW / DEFERRED,NOT_YET_MAPPED
+product,object,163,163,0,100.0,32,LOW / DEFERRED,NOT_YET_MAPPED
+reservation_amortized_upfront_fee_for_billing_period,float64,163,163,0,100.0,1,LOW / DEFERRED,NOT_YET_MAPPED
+reservation_normalized_units_per_reservation,object,163,163,0,100.0,1,LOW / DEFERRED,NOT_YET_MAPPED
+reservation_number_of_reservations,object,163,163,0,100.0,1,LOW / DEFERRED,NOT_YET_MAPPED
+reservation_recurring_fee_for_usage,float64,163,163,0,100.0,1,LOW / DEFERRED,NOT_YET_MAPPED
+reservation_total_reserved_normalized_units,object,163,163,0,100.0,1,LOW / DEFERRED,NOT_YET_MAPPED
+reservation_total_reserved_units,object,163,163,0,100.0,1,LOW / DEFERRED,NOT_YET_MAPPED
+reservation_units_per_reservation,object,163,163,0,100.0,1,LOW / DEFERRED,NOT_YET_MAPPED
+reservation_unused_amortized_upfront_fee_for_billing_period,float64,163,163,0,100.0,1,LOW / DEFERRED,NOT_YET_MAPPED
+reservation_unused_normalized_unit_quantity,float64,163,163,0,100.0,1,LOW / DEFERRED,NOT_YET_MAPPED
+reservation_unused_quantity,float64,163,163,0,100.0,1,LOW / DEFERRED,NOT_YET_MAPPED
+reservation_unused_recurring_fee,float64,163,163,0,100.0,1,LOW / DEFERRED,NOT_YET_MAPPED
+reservation_upfront_value,float64,163,163,0,100.0,1,LOW / DEFERRED,NOT_YET_MAPPED
+resource_tags,object,163,163,0,100.0,1,LOW / DEFERRED,NOT_YET_MAPPED
+savings_plan_amortized_upfront_commitment_for_billing_period,float64,163,163,0,100.0,1,LOW / DEFERRED,NOT_YET_MAPPED
+savings_plan_recurring_commitment_for_billing_period,float64,163,163,0,100.0,1,LOW / DEFERRED,NOT_YET_MAPPED
+savings_plan_total_commitment_to_date,float64,163,163,0,100.0,1,LOW / DEFERRED,NOT_YET_MAPPED
+savings_plan_used_commitment,float64,163,163,0,100.0,1,LOW / DEFERRED,NOT_YET_MAPPED
+tags,object,163,163,0,100.0,1,LOW / DEFERRED,NOT_YET_MAPPED
+product_servicecode,object,163,140,23,85.89,8,LOW / DEFERRED,NOT_YET_MAPPED
+product_usagetype,object,163,140,23,85.89,19,LOW / DEFERRED,NOT_YET_MAPPED
+reservation_subscription_id,object,163,140,23,85.89,8,LOW / DEFERRED,NOT_YET_MAPPED
+product_product_family,object,163,135,28,82.82,4,LOW / DEFERRED,NOT_YET_MAPPED
+line_item_unblended_rate,float64,163,113,50,69.33,6,LOW / DEFERRED,NOT_YET_MAPPED
+pricing_term,object,163,113,50,69.33,1,LOW / DEFERRED,NOT_YET_MAPPED
+product_location,object,163,107,56,65.64,4,LOW / DEFERRED,NOT_YET_MAPPED
+product_location_type,object,163,107,56,65.64,2,LOW / DEFERRED,NOT_YET_MAPPED
+product_region_code,object,163,102,61,62.58,3,LOW / DEFERRED,NOT_YET_MAPPED
+product_from_location,object,163,33,130,20.25,3,LOW / DEFERRED,NOT_YET_MAPPED
+product_from_location_type,object,163,33,130,20.25,2,LOW / DEFERRED,NOT_YET_MAPPED
+product_to_location,object,163,33,130,20.25,3,LOW / DEFERRED,NOT_YET_MAPPED
+product_to_location_type,object,163,33,130,20.25,2,LOW / DEFERRED,NOT_YET_MAPPED
+product_from_region_code,object,163,30,133,18.4,2,LOW / DEFERRED,NOT_YET_MAPPED
+product_to_region_code,object,163,24,139,14.72,2,LOW / DEFERRED,NOT_YET_MAPPED
+line_item_tax_type,object,163,23,140,14.11,1,LOW / DEFERRED,NOT_YET_MAPPED
+product_operation,object,163,14,149,8.59,2,LOW / DEFERRED,NOT_YET_MAPPED
+product_fee_code,object,163,5,158,3.07,1,LOW / DEFERRED,NOT_YET_MAPPED
+product_fee_description,object,163,5,158,3.07,1,LOW / DEFERRED,NOT_YET_MAPPED
+bill_invoice_id,object,163,0,163,0.0,0,LOW / DEFERRED,NOT_YET_MAPPED
+discount_bundled_discount,float64,163,0,163,0.0,0,LOW / DEFERRED,NOT_YET_MAPPED
+discount_total_discount,float64,163,0,163,0.0,0,LOW / DEFERRED,NOT_YET_MAPPED
+line_item_availability_zone,object,163,0,163,0.0,0,LOW / DEFERRED,NOT_YET_MAPPED
+line_item_net_unblended_cost,float64,163,0,163,0.0,0,LOW / DEFERRED,NOT_YET_MAPPED
+line_item_net_unblended_rate,object,163,0,163,0.0,0,LOW / DEFERRED,NOT_YET_MAPPED
+line_item_user_identifier,object,163,0,163,0.0,0,LOW / DEFERRED,NOT_YET_MAPPED
+pricing_lease_contract_length,object,163,0,163,0.0,0,LOW / DEFERRED,NOT_YET_MAPPED
+pricing_offering_class,object,163,0,163,0.0,0,LOW / DEFERRED,NOT_YET_MAPPED
+pricing_purchase_option,object,163,0,163,0.0,0,LOW / DEFERRED,NOT_YET_MAPPED
+product_comment,object,163,0,163,0.0,0,LOW / DEFERRED,NOT_YET_MAPPED
+product_instance_family,object,163,0,163,0.0,0,LOW / DEFERRED,NOT_YET_MAPPED
+product_instance_type,object,163,0,163,0.0,0,LOW / DEFERRED,NOT_YET_MAPPED
+product_instancesku,object,163,0,163,0.0,0,LOW / DEFERRED,NOT_YET_MAPPED
+product_pricing_unit,object,163,0,163,0.0,0,LOW / DEFERRED,NOT_YET_MAPPED
+reservation_availability_zone,object,163,0,163,0.0,0,LOW / DEFERRED,NOT_YET_MAPPED
+reservation_end_time,datetime64[ns],163,0,163,0.0,0,LOW / DEFERRED,NOT_YET_MAPPED
+reservation_modification_status,object,163,0,163,0.0,0,LOW / DEFERRED,NOT_YET_MAPPED
+reservation_net_amortized_upfront_cost_for_usage,float64,163,0,163,0.0,0,LOW / DEFERRED,NOT_YET_MAPPED
+reservation_net_amortized_upfront_fee_for_billing_period,float64,163,0,163,0.0,0,LOW / DEFERRED,NOT_YET_MAPPED
+reservation_net_effective_cost,float64,163,0,163,0.0,0,LOW / DEFERRED,NOT_YET_MAPPED
+reservation_net_recurring_fee_for_usage,float64,163,0,163,0.0,0,LOW / DEFERRED,NOT_YET_MAPPED
+reservation_net_unused_amortized_upfront_fee_for_billing_period,float64,163,0,163,0.0,0,LOW / DEFERRED,NOT_YET_MAPPED
+reservation_net_unused_recurring_fee,float64,163,0,163,0.0,0,LOW / DEFERRED,NOT_YET_MAPPED
+reservation_net_upfront_value,float64,163,0,163,0.0,0,LOW / DEFERRED,NOT_YET_MAPPED
+reservation_reservation_a_r_n,object,163,0,163,0.0,0,LOW / DEFERRED,NOT_YET_MAPPED
+reservation_start_time,datetime64[ns],163,0,163,0.0,0,LOW / DEFERRED,NOT_YET_MAPPED
+savings_plan_end_time,datetime64[ns],163,0,163,0.0,0,LOW / DEFERRED,NOT_YET_MAPPED
+savings_plan_instance_type_family,object,163,0,163,0.0,0,LOW / DEFERRED,NOT_YET_MAPPED
+savings_plan_net_amortized_upfront_commitment_for_billing_period,float64,163,0,163,0.0,0,LOW / DEFERRED,NOT_YET_MAPPED
+savings_plan_net_recurring_commitment_for_billing_period,float64,163,0,163,0.0,0,LOW / DEFERRED,NOT_YET_MAPPED
+savings_plan_net_savings_plan_effective_cost,float64,163,0,163,0.0,0,LOW / DEFERRED,NOT_YET_MAPPED
+savings_plan_offering_type,object,163,0,163,0.0,0,LOW / DEFERRED,NOT_YET_MAPPED
+savings_plan_payment_option,object,163,0,163,0.0,0,LOW / DEFERRED,NOT_YET_MAPPED
+savings_plan_purchase_term,object,163,0,163,0.0,0,LOW / DEFERRED,NOT_YET_MAPPED
+savings_plan_region,object,163,0,163,0.0,0,LOW / DEFERRED,NOT_YET_MAPPED
+savings_plan_savings_plan_a_r_n,object,163,0,163,0.0,0,LOW / DEFERRED,NOT_YET_MAPPED
+savings_plan_start_time,datetime64[ns],163,0,163,0.0,0,LOW / DEFERRED,NOT_YET_MAPPED

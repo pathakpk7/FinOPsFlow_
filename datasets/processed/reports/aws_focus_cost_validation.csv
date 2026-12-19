@@ -1,0 +1,4 @@
+Validation,Source_Total,FOCUS_Total,Difference,Matching_Records,Total_Records,Status
+BilledCost source reconciliation,-2.0000000002076733e-10,-2.0000000002076733e-10,0.0,163,163,PASS
+EffectiveCost completeness,,-2.0000000002076733e-10,,163,163,PASS
+Negative cost preservation,27.0,27.0,0.0,27,27,PASS

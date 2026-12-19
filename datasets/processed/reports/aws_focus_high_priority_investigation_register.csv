@@ -1,0 +1,5 @@
+AWS_Source_Field,Investigation_Area,Potential_FOCUS_Relevance,Finding,Recommendation,Mapping_Status
+identity_time_interval,Billing interval,ChargePeriodStart / ChargePeriodEnd,Contains billing interval start and end information. Existing usage start/end fields are already mapped.,Retain as supporting validation metadata. Do not create duplicate period mappings.,SUPPORTING_FIELD
+line_item_blended_cost,Financial cost,BilledCost,Compare against line_item_unblended_cost at record level.,Do not add as a separate BilledCost mapping. Investigate only if meaningful differences exist.,CONDITIONAL_REVIEW
+line_item_usage_type,Usage classification,Usage-related dimensions,Contains AWS usage classification information that may provide additional analytical context.,Investigate its relationship with product_usagetype and possible FOCUS dimensions.,PENDING_SEMANTIC_VALIDATION
+product,Product identification,ServiceName / Service-related dimensions,Contains product-level information. Compare with product code and service code.,Investigate product naming and source-field precedence before selecting a mapping.,PENDING_SEMANTIC_VALIDATION

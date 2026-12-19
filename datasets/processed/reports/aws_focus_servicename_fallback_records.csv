@@ -1,0 +1,24 @@
+Extracted_product_name,Extracted_servicename,line_item_product_code,product_servicecode,ServiceName_Candidate,ServiceName_Source,Fallback_Used,Product_ServiceName_Difference
+AWS Data Transfer,,AWSDataTransfer,,AWS Data Transfer,Extracted_product_name,True,False
+AWS Data Transfer,,AWSDataTransfer,,AWS Data Transfer,Extracted_product_name,True,False
+AWS Data Transfer,,AWSDataTransfer,,AWS Data Transfer,Extracted_product_name,True,False
+AWS Data Transfer,,AWSDataTransfer,,AWS Data Transfer,Extracted_product_name,True,False
+AWS Data Transfer,,AWSDataTransfer,,AWS Data Transfer,Extracted_product_name,True,False
+AWS Glue,,AWSGlue,,AWS Glue,Extracted_product_name,True,False
+AWS Glue,,AWSGlue,,AWS Glue,Extracted_product_name,True,False
+Amazon Simple Queue Service,,AWSQueueService,,Amazon Simple Queue Service,Extracted_product_name,True,False
+Amazon Simple Queue Service,,AWSQueueService,,Amazon Simple Queue Service,Extracted_product_name,True,False
+AWS Secrets Manager,,AWSSecretsManager,,AWS Secrets Manager,Extracted_product_name,True,False
+AWS Secrets Manager,,AWSSecretsManager,,AWS Secrets Manager,Extracted_product_name,True,False
+Amazon Simple Storage Service,,AmazonS3,,Amazon Simple Storage Service,Extracted_product_name,True,False
+Amazon Simple Storage Service,,AmazonS3,,Amazon Simple Storage Service,Extracted_product_name,True,False
+Amazon Simple Storage Service,,AmazonS3,,Amazon Simple Storage Service,Extracted_product_name,True,False
+Amazon Simple Storage Service,,AmazonS3,,Amazon Simple Storage Service,Extracted_product_name,True,False
+Amazon Simple Storage Service,,AmazonS3,,Amazon Simple Storage Service,Extracted_product_name,True,False
+Amazon Simple Storage Service,,AmazonS3,,Amazon Simple Storage Service,Extracted_product_name,True,False
+Amazon Simple Storage Service,,AmazonS3,,Amazon Simple Storage Service,Extracted_product_name,True,False
+Amazon Simple Notification Service,,AmazonSNS,,Amazon Simple Notification Service,Extracted_product_name,True,False
+Amazon Simple Notification Service,,AmazonSNS,,Amazon Simple Notification Service,Extracted_product_name,True,False
+AWS Payment Cryptography,,PaymentCryptography,,AWS Payment Cryptography,Extracted_product_name,True,False
+AWS Key Management Service,,awskms,,AWS Key Management Service,Extracted_product_name,True,False
+AWS Key Management Service,,awskms,,AWS Key Management Service,Extracted_product_name,True,False

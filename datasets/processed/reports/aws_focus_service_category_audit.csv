@@ -1,0 +1,164 @@
+AWS_ProductCode,AWS_ProductServiceCode,AWS_ProductFamily,FOCUS_ServiceName,FOCUS_ServiceCategory,Category_Status
+AWSDataTransfer,,,AWS Data Transfer,,UNRESOLVED_SOURCE_VALUE
+AWSDataTransfer,,,AWS Data Transfer,,UNRESOLVED_SOURCE_VALUE
+AWSDataTransfer,,,AWS Data Transfer,,UNRESOLVED_SOURCE_VALUE
+AWSDataTransfer,,,AWS Data Transfer,,UNRESOLVED_SOURCE_VALUE
+AWSDataTransfer,,,AWS Data Transfer,,UNRESOLVED_SOURCE_VALUE
+AWSGlue,,,AWS Glue,,UNRESOLVED_SOURCE_VALUE
+AWSGlue,,,AWS Glue,,UNRESOLVED_SOURCE_VALUE
+AWSQueueService,,,Amazon Simple Queue Service,,UNRESOLVED_SOURCE_VALUE
+AWSQueueService,,,Amazon Simple Queue Service,,UNRESOLVED_SOURCE_VALUE
+AWSSecretsManager,,,AWS Secrets Manager,,UNRESOLVED_SOURCE_VALUE
+AWSSecretsManager,,,AWS Secrets Manager,,UNRESOLVED_SOURCE_VALUE
+AmazonS3,,,Amazon Simple Storage Service,,UNRESOLVED_SOURCE_VALUE
+AmazonS3,,,Amazon Simple Storage Service,,UNRESOLVED_SOURCE_VALUE
+AmazonS3,,,Amazon Simple Storage Service,,UNRESOLVED_SOURCE_VALUE
+AmazonS3,,,Amazon Simple Storage Service,,UNRESOLVED_SOURCE_VALUE
+AmazonS3,,,Amazon Simple Storage Service,,UNRESOLVED_SOURCE_VALUE
+AmazonS3,,,Amazon Simple Storage Service,,UNRESOLVED_SOURCE_VALUE
+AmazonS3,,,Amazon Simple Storage Service,,UNRESOLVED_SOURCE_VALUE
+AmazonSNS,,,Amazon Simple Notification Service,,UNRESOLVED_SOURCE_VALUE
+AmazonSNS,,,Amazon Simple Notification Service,,UNRESOLVED_SOURCE_VALUE
+PaymentCryptography,,,AWS Payment Cryptography,,UNRESOLVED_SOURCE_VALUE
+awskms,,,AWS Key Management Service,,UNRESOLVED_SOURCE_VALUE
+awskms,,,AWS Key Management Service,,UNRESOLVED_SOURCE_VALUE
+AWSGlue,AWSGlue,AWS Glue,AWS Glue,AWS Glue,SOURCE_MAPPED
+AWSGlue,AWSGlue,AWS Glue,AWS Glue,AWS Glue,SOURCE_MAPPED
+AWSGlue,AWSGlue,AWS Glue,AWS Glue,AWS Glue,SOURCE_MAPPED
+AWSGlue,AWSGlue,AWS Glue,AWS Glue,AWS Glue,SOURCE_MAPPED
+AWSGlue,AWSGlue,AWS Glue,AWS Glue,AWS Glue,SOURCE_MAPPED
+AWSGlue,AWSGlue,AWS Glue,AWS Glue,AWS Glue,SOURCE_MAPPED
+AWSGlue,AWSGlue,AWS Glue,AWS Glue,AWS Glue,SOURCE_MAPPED
+AWSGlue,AWSGlue,AWS Glue,AWS Glue,AWS Glue,SOURCE_MAPPED
+AWSGlue,AWSGlue,AWS Glue,AWS Glue,AWS Glue,SOURCE_MAPPED
+PaymentCryptography,PaymentCryptography,API Request,AWS Payment Cryptography,API Request,SOURCE_MAPPED
+PaymentCryptography,PaymentCryptography,API Request,AWS Payment Cryptography,API Request,SOURCE_MAPPED
+PaymentCryptography,PaymentCryptography,API Request,AWS Payment Cryptography,API Request,SOURCE_MAPPED
+PaymentCryptography,PaymentCryptography,API Request,AWS Payment Cryptography,API Request,SOURCE_MAPPED
+PaymentCryptography,PaymentCryptography,API Request,AWS Payment Cryptography,API Request,SOURCE_MAPPED
+PaymentCryptography,PaymentCryptography,API Request,AWS Payment Cryptography,API Request,SOURCE_MAPPED
+PaymentCryptography,PaymentCryptography,API Request,AWS Payment Cryptography,API Request,SOURCE_MAPPED
+awskms,awskms,API Request,AWS Key Management Service,API Request,SOURCE_MAPPED
+awskms,awskms,API Request,AWS Key Management Service,API Request,SOURCE_MAPPED
+awskms,awskms,API Request,AWS Key Management Service,API Request,SOURCE_MAPPED
+awskms,awskms,API Request,AWS Key Management Service,API Request,SOURCE_MAPPED
+awskms,awskms,API Request,AWS Key Management Service,API Request,SOURCE_MAPPED
+AWSDataTransfer,AWSDataTransfer,Data Transfer,AWS Data Transfer,Data Transfer,SOURCE_MAPPED
+AWSDataTransfer,AWSDataTransfer,Data Transfer,AWS Data Transfer,Data Transfer,SOURCE_MAPPED
+AWSDataTransfer,AWSDataTransfer,Data Transfer,AWS Data Transfer,Data Transfer,SOURCE_MAPPED
+AWSDataTransfer,AWSDataTransfer,Data Transfer,AWS Data Transfer,Data Transfer,SOURCE_MAPPED
+AWSDataTransfer,AWSDataTransfer,Data Transfer,AWS Data Transfer,Data Transfer,SOURCE_MAPPED
+AmazonS3,AWSDataTransfer,Data Transfer,Amazon Simple Storage Service,Data Transfer,SOURCE_MAPPED
+AmazonS3,AWSDataTransfer,Data Transfer,Amazon Simple Storage Service,Data Transfer,SOURCE_MAPPED
+AmazonS3,AWSDataTransfer,Data Transfer,Amazon Simple Storage Service,Data Transfer,SOURCE_MAPPED
+AmazonS3,AWSDataTransfer,Data Transfer,Amazon Simple Storage Service,Data Transfer,SOURCE_MAPPED
+AmazonS3,AWSDataTransfer,Data Transfer,Amazon Simple Storage Service,Data Transfer,SOURCE_MAPPED
+AmazonS3,AWSDataTransfer,Data Transfer,Amazon Simple Storage Service,Data Transfer,SOURCE_MAPPED
+AmazonS3,AWSDataTransfer,Data Transfer,Amazon Simple Storage Service,Data Transfer,SOURCE_MAPPED
+AmazonS3,AWSDataTransfer,Data Transfer,Amazon Simple Storage Service,Data Transfer,SOURCE_MAPPED
+AmazonS3,AWSDataTransfer,Data Transfer,Amazon Simple Storage Service,Data Transfer,SOURCE_MAPPED
+AmazonS3,AWSDataTransfer,Data Transfer,Amazon Simple Storage Service,Data Transfer,SOURCE_MAPPED
+AmazonS3,AWSDataTransfer,Data Transfer,Amazon Simple Storage Service,Data Transfer,SOURCE_MAPPED
+AmazonS3,AWSDataTransfer,Data Transfer,Amazon Simple Storage Service,Data Transfer,SOURCE_MAPPED
+AmazonS3,AWSDataTransfer,Data Transfer,Amazon Simple Storage Service,Data Transfer,SOURCE_MAPPED
+AmazonS3,AWSDataTransfer,Data Transfer,Amazon Simple Storage Service,Data Transfer,SOURCE_MAPPED
+AmazonS3,AWSDataTransfer,Data Transfer,Amazon Simple Storage Service,Data Transfer,SOURCE_MAPPED
+AmazonS3,AWSDataTransfer,Data Transfer,Amazon Simple Storage Service,Data Transfer,SOURCE_MAPPED
+AmazonS3,AWSDataTransfer,Data Transfer,Amazon Simple Storage Service,Data Transfer,SOURCE_MAPPED
+AmazonS3,AWSDataTransfer,Data Transfer,Amazon Simple Storage Service,Data Transfer,SOURCE_MAPPED
+AmazonS3,AWSDataTransfer,Data Transfer,Amazon Simple Storage Service,Data Transfer,SOURCE_MAPPED
+AmazonS3,AWSDataTransfer,Data Transfer,Amazon Simple Storage Service,Data Transfer,SOURCE_MAPPED
+AmazonS3,AWSDataTransfer,Data Transfer,Amazon Simple Storage Service,Data Transfer,SOURCE_MAPPED
+AmazonS3,AWSDataTransfer,Data Transfer,Amazon Simple Storage Service,Data Transfer,SOURCE_MAPPED
+AmazonS3,AWSDataTransfer,Data Transfer,Amazon Simple Storage Service,Data Transfer,SOURCE_MAPPED
+AmazonS3,AWSDataTransfer,Data Transfer,Amazon Simple Storage Service,Data Transfer,SOURCE_MAPPED
+AmazonS3,AWSDataTransfer,Data Transfer,Amazon Simple Storage Service,Data Transfer,SOURCE_MAPPED
+AmazonS3,AWSDataTransfer,Data Transfer,Amazon Simple Storage Service,Data Transfer,SOURCE_MAPPED
+AmazonS3,AWSDataTransfer,Data Transfer,Amazon Simple Storage Service,Data Transfer,SOURCE_MAPPED
+AmazonS3,AWSDataTransfer,Data Transfer,Amazon Simple Storage Service,Data Transfer,SOURCE_MAPPED
+AWSQueueService,AWSQueueService,API Request,Amazon Simple Queue Service,API Request,SOURCE_MAPPED
+AWSQueueService,AWSQueueService,API Request,Amazon Simple Queue Service,API Request,SOURCE_MAPPED
+AWSQueueService,AWSQueueService,API Request,Amazon Simple Queue Service,API Request,SOURCE_MAPPED
+AWSQueueService,AWSQueueService,API Request,Amazon Simple Queue Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,Storage,Amazon Simple Storage Service,Storage,SOURCE_MAPPED
+AmazonS3,AmazonS3,Storage,Amazon Simple Storage Service,Storage,SOURCE_MAPPED
+AmazonS3,AmazonS3,Storage,Amazon Simple Storage Service,Storage,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,,Amazon Simple Storage Service,,UNRESOLVED_SOURCE_VALUE
+AmazonS3,AmazonS3,,Amazon Simple Storage Service,,UNRESOLVED_SOURCE_VALUE
+AmazonS3,AmazonS3,,Amazon Simple Storage Service,,UNRESOLVED_SOURCE_VALUE
+AmazonS3,AmazonS3,,Amazon Simple Storage Service,,UNRESOLVED_SOURCE_VALUE
+AmazonS3,AmazonS3,,Amazon Simple Storage Service,,UNRESOLVED_SOURCE_VALUE
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,API Request,Amazon Simple Storage Service,API Request,SOURCE_MAPPED
+AmazonS3,AmazonS3,Storage,Amazon Simple Storage Service,Storage,SOURCE_MAPPED
+AmazonS3,AmazonS3,Storage,Amazon Simple Storage Service,Storage,SOURCE_MAPPED
+AmazonS3,AmazonS3,Storage,Amazon Simple Storage Service,Storage,SOURCE_MAPPED
+AWSSecretsManager,AWSSecretsManager,API Request,AWS Secrets Manager,API Request,SOURCE_MAPPED
+AWSSecretsManager,AWSSecretsManager,API Request,AWS Secrets Manager,API Request,SOURCE_MAPPED
+AWSSecretsManager,AWSSecretsManager,API Request,AWS Secrets Manager,API Request,SOURCE_MAPPED
+AWSSecretsManager,AWSSecretsManager,API Request,AWS Secrets Manager,API Request,SOURCE_MAPPED
+AWSSecretsManager,AWSSecretsManager,API Request,AWS Secrets Manager,API Request,SOURCE_MAPPED
+AWSSecretsManager,AWSSecretsManager,API Request,AWS Secrets Manager,API Request,SOURCE_MAPPED
+AWSSecretsManager,AWSSecretsManager,API Request,AWS Secrets Manager,API Request,SOURCE_MAPPED
+AWSSecretsManager,AWSSecretsManager,API Request,AWS Secrets Manager,API Request,SOURCE_MAPPED
+AmazonSNS,AmazonSNS,API Request,Amazon Simple Notification Service,API Request,SOURCE_MAPPED
+AmazonSNS,AmazonSNS,API Request,Amazon Simple Notification Service,API Request,SOURCE_MAPPED
+AmazonSNS,AmazonSNS,API Request,Amazon Simple Notification Service,API Request,SOURCE_MAPPED
+AmazonSNS,AmazonSNS,API Request,Amazon Simple Notification Service,API Request,SOURCE_MAPPED
