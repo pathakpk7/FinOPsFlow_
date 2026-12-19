@@ -1,0 +1,2 @@
+AWS_File,Azure_File,AWS_Records,Azure_Records,AWS_Columns,Azure_Columns,Common_Columns,Missing_In_AWS,Missing_In_Azure,Column_Order_Match,Exact_Schema_Match
+aws_focus_transformed.parquet,azure_focus_actual_schema_aligned.parquet,163,135253,45,96,22,74,23,False,False

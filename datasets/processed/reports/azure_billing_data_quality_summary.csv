@@ -1,0 +1,3 @@
+Dataset,Total_Records,Exact_Duplicates_Within_Chunks,Negative_Cost_Records,Zero_Cost_Records,Positive_Cost_Records,Total_Cost,Cost_Column,Date_Min,Date_Max,BillingPeriodStartDate_Min,BillingPeriodStartDate_Max,BillingPeriodEndDate_Min,BillingPeriodEndDate_Max
+Azure_Actual,135253,0,40143,4270,90840,35445.85903000457,CostInBillingCurrency,2024-06-01,2024-06-19,2024-06-01,2024-06-01,2024-06-30,2024-06-30
+Azure_Amortized,135271,0,40143,3647,91481,36040.59612470483,CostInBillingCurrency,2024-06-01,2024-06-19,2024-06-01,2024-06-01,2024-06-30,2024-06-30

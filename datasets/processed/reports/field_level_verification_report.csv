@@ -1,0 +1,7 @@
+Provider,FOCUS_Field,Source_Field,Matches,Mismatches,Missing,Status
+AWS,EffectiveCost,lineItem/UnblendedCost,0,,,FIELD NOT FOUND
+AWS,BilledCost,lineItem/UnblendedCost,0,,,FIELD NOT FOUND
+Azure,EffectiveCost,CostInBillingCurrency,135253,0.0,0.0,PASS
+Azure,BilledCost,CostInBillingCurrency,135253,0.0,0.0,PASS
+Azure,BillingCurrency,BillingCurrency,0,,,FIELD NOT FOUND
+Azure,ServiceName,ConsumedService,135253,0.0,0.0,PASS

@@ -1,0 +1,23 @@
+Column,AWS_Dtype,Azure_Dtype,Dtype_Match
+BilledCost,float64,float64,True
+BillingAccountId,string,string,True
+BillingCurrency,string,object,False
+BillingPeriodEnd,"datetime64[ns, UTC]",datetime64[ns],False
+BillingPeriodStart,"datetime64[ns, UTC]",datetime64[ns],False
+ChargeCategory,object,object,True
+ChargePeriodEnd,"datetime64[ns, UTC]",datetime64[ns],False
+ChargePeriodStart,"datetime64[ns, UTC]",datetime64[ns],False
+ConsumedQuantity,float64,float64,True
+ConsumedUnit,string,object,False
+EffectiveCost,float64,float64,True
+InvoiceIssuerName,string,float64,False
+ListCost,float64,float64,True
+ListUnitPrice,float64,float64,True
+PricingQuantity,float64,float64,True
+PricingUnit,string,object,False
+ProviderName,object,object,True
+PublisherName,object,object,True
+ResourceId,string,object,False
+ServiceCategory,object,object,True
+ServiceName,object,object,True
+SubAccountId,string,object,False
