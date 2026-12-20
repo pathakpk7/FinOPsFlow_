@@ -6,9 +6,10 @@ Benchmark of the FinOpsFlow cost analysis queries on a 10,000,000-row FOCUS tabl
 
 | Item | Value |
 |---|---|
-| Date | 2026-12-19 19:42 |
-| OS | Windows 10 (10.0.26300) |
-| CPU | Intel64 Family 6 Model 140 Stepping 1, GenuineIntel |
+| Date | 2026-12-20 09:45 |
+| OS | Windows 11 Home Single Language (build 26300) |
+| CPU | 11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz |
+| Physical CPU cores | 4 |
 | Logical CPU cores | 8 |
 | RAM (GB) | 7.7 |
 | Python | 3.11.4 |
@@ -21,7 +22,7 @@ Benchmark of the FinOpsFlow cost analysis queries on a 10,000,000-row FOCUS tabl
 
 ## Method
 
-- Table `focus_bench` built from `focus_full` (built in 72.4 s).
+- Table `focus_bench` built from `focus_full` (reused from an earlier run).
 - Only the columns the queries use were copied: ProviderName, ServiceName, ServiceCategory, ResourceId, ResourceName, ResourceType, RegionName, ChargePeriodStart, EffectiveCost, BilledCost, ListCost, ContractedCost.
 - If the source had fewer rows than the target, the source was repeated in full as many times as fits and the remainder was filled with a random sample of the source (fixed seed 42), so the provider, month, service and region mix matches the source. Distinct values per column are therefore the same as in the source data.
 - Distinct values: providers 4 (source 4), months 2 (source 2), services 117 (source 117), regions 72 (source 72), resources 563,846 (source 563,846).
@@ -32,15 +33,15 @@ Benchmark of the FinOpsFlow cost analysis queries on a 10,000,000-row FOCUS tabl
 
 | Query | Result rows | Min (s) | Median (s) | Mean (s) | Max (s) | Median under 1 s |
 |---|---:|---:|---:|---:|---:|:---:|
-| total_cloud_expenditure | 1 | 0.025 | 0.025 | 0.025 | 0.028 | Yes |
-| monthly_cost_aggregation | 2 | 0.116 | 0.121 | 0.119 | 0.121 | Yes |
-| service_wise_cost_top15 | 15 | 0.102 | 0.107 | 0.106 | 0.109 | Yes |
-| resource_wise_cost_top15 | 15 | 1.022 | 1.202 | 1.177 | 1.300 | No |
-| region_wise_cost_top15 | 15 | 0.131 | 0.136 | 0.138 | 0.147 | Yes |
-| provider_comparison | 4 | 0.038 | 0.043 | 0.042 | 0.045 | Yes |
-| monthly_cost_by_provider | 4 | 0.144 | 0.155 | 0.153 | 0.157 | Yes |
+| total_cloud_expenditure | 1 | 0.021 | 0.022 | 0.023 | 0.025 | Yes |
+| monthly_cost_aggregation | 2 | 0.113 | 0.116 | 0.116 | 0.119 | Yes |
+| service_wise_cost_top15 | 15 | 0.101 | 0.108 | 0.107 | 0.114 | Yes |
+| resource_wise_cost_top15 | 15 | 0.646 | 0.723 | 0.714 | 0.762 | Yes |
+| region_wise_cost_top15 | 15 | 0.113 | 0.121 | 0.118 | 0.121 | Yes |
+| provider_comparison | 4 | 0.032 | 0.035 | 0.036 | 0.044 | Yes |
+| monthly_cost_by_provider | 4 | 0.135 | 0.136 | 0.136 | 0.137 | Yes |
 
-**Summary:** 6 of 7 queries had a median under 1 s (fastest 0.025 s, slowest 1.202 s, total of medians 1.788 s).
+**Summary:** 7 of 7 queries had a median under 1 s (fastest 0.022 s, slowest 0.723 s, total of medians 1.260 s).
 
 ## Query details
 
@@ -65,7 +66,7 @@ SELECT ServiceName, ServiceCategory, COUNT(*) AS line_items, ROUND(SUM(Effective
 **resource_wise_cost_top15**
 
 ```sql
-SELECT ResourceId, ResourceName, ResourceType, ProviderName, ROUND(SUM(EffectiveCost), 2) AS effective_cost FROM focus_bench WHERE ResourceId IS NOT NULL GROUP BY ResourceId, ResourceName, ResourceType, ProviderName ORDER BY effective_cost DESC LIMIT 15
+WITH top_resources AS ( SELECT ResourceId, SUM(EffectiveCost) AS cost FROM focus_bench WHERE ResourceId IS NOT NULL GROUP BY ResourceId ORDER BY cost DESC, ResourceId LIMIT 15 ) SELECT t.ResourceId, ANY_VALUE(t.ResourceName) AS ResourceName, ANY_VALUE(t.ResourceType) AS ResourceType, ANY_VALUE(t.ProviderName) AS ProviderName, ROUND(ANY_VALUE(top_resources.cost), 2) AS effective_cost FROM focus_bench t JOIN top_resources ON t.ResourceId = top_resources.ResourceId GROUP BY t.ResourceId ORDER BY effective_cost DESC, t.ResourceId
 ```
 
 **region_wise_cost_top15**
