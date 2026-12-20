@@ -1,0 +1,16 @@
+Deliverable,Available,File_Size_KB
+azure_focus_mapping_register.csv,True,3.79
+azure_focus_mapping_summary.csv,True,0.33
+azure_focus_unmapped_source_fields.csv,True,1.04
+azure_focus_actual_transformation_audit.csv,True,0.25
+azure_focus_amortized_transformation_audit.csv,True,0.31
+cross_cloud_alignment_audit.csv,True,0.23
+cross_cloud_data_validation_report.csv,True,2.97
+cross_cloud_cost_reconciliation.csv,True,0.48
+final_cross_cloud_validation_audit.csv,True,0.61
+FINAL_CROSS_CLOUD_VALIDATION_SUMMARY.md,True,0.56
+NOTEBOOK_6_COMPLETION_REPORT.md,True,1.52
+azure_effective_cost_final_decision.csv,True,0.35
+azure_effective_cost_final_decision.md,True,1.35
+consolidated_aws_azure_focus_compliance_audit.csv,True,1.07
+CONSOLIDATED_AWS_AZURE_FOCUS_COMPLIANCE_REPORT.md,True,2.61

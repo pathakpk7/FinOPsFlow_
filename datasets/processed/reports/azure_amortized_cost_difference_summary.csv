@@ -1,0 +1,16 @@
+Summary_Type,PricingCategory,Mismatch_Records,Source_Cost_Total,Reference_Cost_Total,Difference_Total,Average_Absolute_Difference,ServiceCategory,Field,Non_Null_Records,Minimum,Maximum,Total
+PricingCategory,Standard,380.0,26.77072201768314,65.70507351829342,-38.934351500610305,0.4507662848327476,,,,,,
+ServiceCategory,,248.0,,,-0.6714930196868851,0.010331587300350342,Storage,,,,,
+ServiceCategory,,68.0,,,26.219208817846948,0.703135833142299,Compute,,,,,
+ServiceCategory,,23.0,,,8.876773130507239,0.629862221652378,Networking,,,,,
+ServiceCategory,,14.0,,,0.016337,0.0011762142857142859,Security,,,,,
+ServiceCategory,,9.0,,,-55.2000059,6.133348233333333,Integration,,,,,
+ServiceCategory,,6.0,,,-2.638777713,0.9442083255,Web,,,,,
+ServiceCategory,,5.0,,,7.908225806451612,2.3558387096774203,Databases,,,,,
+ServiceCategory,,3.0,,,-4.264621602226867,4.849280081111044,Management and Governance,,,,,
+ServiceCategory,,2.0,,,-19.19999801547318,9.600000992263409,Analytics,,,,,
+ServiceCategory,,2.0,,,0.019999994970858002,0.010000002514571,AI and Machine Learning,,,,,
+PricingFields,,,,,,,,Quantity,380.0,-48.0,240.0,787.9144679528214
+PricingFields,,,,,,,,EffectivePrice,380.0,0.0,157.67,419.58834376000004
+PricingFields,,,,,,,,UnitPrice,380.0,0.0,157.67,419.58834376000004
+PricingFields,,,,,,,,CostInBillingCurrency,380.0,-9.6,8.208,26.77072201768314
