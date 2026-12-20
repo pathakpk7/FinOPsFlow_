@@ -1,0 +1,3 @@
+Provider,Source_Records,Aligned_Records,Missing_Source_Columns,Status
+AWS,5000000,5000000,2,PASS
+AZURE,5000000,5000000,0,PASS

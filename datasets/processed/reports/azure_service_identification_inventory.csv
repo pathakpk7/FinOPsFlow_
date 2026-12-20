@@ -1,0 +1,63 @@
+ServiceName,ServiceCategory,Record_Count
+Microsoft.Storage,Storage,65262
+Microsoft.Storage,Microsoft Defender for Cloud,19531
+Microsoft.MachineLearningServices,Bandwidth,6678
+Microsoft.Compute,Storage,5918
+Microsoft.MachineLearningServices,Load Balancer,5412
+Microsoft.MachineLearningServices,Storage,5346
+Microsoft.MachineLearningServices,Virtual Network,4011
+microsoft.compute,Bandwidth,3943
+microsoft.network,Virtual Network,2413
+Microsoft.Compute,Virtual Machines,2087
+MICROSOFT.DATAFACTORY,Azure Data Factory v2,1376
+Microsoft.MachineLearningServices,Virtual Machines,1341
+MICROSOFT.KEYVAULT,Microsoft Defender for Cloud,1108
+microsoft.web,Azure App Service,988
+Microsoft.Storage,Bandwidth,965
+microsoft.network,Load Balancer,931
+Microsoft.Sql,SQL Database,899
+Microsoft.Compute,Microsoft Defender for Cloud,798
+Microsoft.ClassicStorage,Storage,361
+Microsoft.ContainerService,Microsoft Defender for Cloud,342
+Microsoft.Web,Microsoft Defender for Cloud,342
+Microsoft.Synapse,Load Balancer,342
+Microsoft.Sql,Microsoft Defender for Cloud,323
+Microsoft.Network,Azure DNS,312
+Microsoft.Sql,SQL Managed Instance,300
+microsoft.operationalinsights,Insight and Analytics,270
+Microsoft.Synapse,Azure Synapse Analytics,267
+Microsoft.EventGrid,Event Grid,258
+Microsoft.DBforMySQL,Azure Database for MySQL,249
+Microsoft.Security,Microsoft Defender for Cloud,247
+Microsoft.ContainerService,Azure Kubernetes Service,228
+Microsoft.RecoveryServices,Backup,209
+Microsoft.KeyVault,Key Vault,196
+microsoft.operationalinsights,Log Analytics,184
+microsoft.compute,Virtual Network,171
+microsoft.network,Bandwidth,123
+Microsoft.DBforMySQL,Microsoft Defender for Cloud,117
+microsoft.web,Functions,116
+MICROSOFT.SYNAPSE,Azure Synapse Analytics,114
+Microsoft.ContainerRegistry,Container Registry,114
+Microsoft.ContainerInstance,Container Instances,114
+Microsoft.Fabric,Microsoft Fabric,114
+Microsoft.Synapse,Virtual Network,114
+microsoft.network,Application Gateway,114
+Microsoft.KeyVault,Microsoft Defender for Cloud,82
+microsoft.classicnetwork,Virtual Network,76
+Virtual Network,VPN Gateway,76
+Microsoft.ServiceBus,Service Bus,57
+Microsoft.StorageSync,Storage,57
+MICROSOFT.LOGIC,Logic Apps,54
+Microsoft.Compute,Virtual Machines Licenses,39
+Microsoft.ClassicStorage,Bandwidth,38
+microsoft.web,Bandwidth,28
+API Management,API Management,19
+microsoft.network,ExpressRoute,19
+Microsoft.Search,Azure Cognitive Search,19
+Microsoft.AppConfiguration,App Configuration,19
+microsoft.insights,Azure Monitor,14
+microsoft.loadtestservice,Azure Load Testing,3
+Microsoft.Compute,Bandwidth,3
+Microsoft.Capacity,Virtual Machines,1
+microsoft.insights,Log Analytics,1

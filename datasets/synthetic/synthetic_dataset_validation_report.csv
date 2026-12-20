@@ -1,0 +1,3 @@
+Dataset,Records,Columns,Missing_Values,Duplicate_Records,Total_Cost_USD,Negative_Costs,Negative_Usage,Status
+AWS_EC2,5000000,24,0,0,7084261.06,0,0,PASS
+AZURE_VM,5000000,19,0,0,9382398.81,0,0,PASS

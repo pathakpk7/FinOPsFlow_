@@ -1,0 +1,23 @@
+{
+    "project": "FinOPsFlow",
+    "dataset_type": "SYNTHETIC",
+    "generation_date": "2026-12-20T13:29:05.513938",
+    "random_seed": 42,
+    "batch_size": 250000,
+    "total_records": 10000000,
+    "aws_ec2": {
+        "Provider": "AWS EC2",
+        "Records": 5000000,
+        "File": "C:\\Users\\patha\\OneDrive\\Desktop\\FinOPsFlow_\\datasets\\synthetic\\aws_ec2_billing_5m.parquet",
+        "Size_MB": 188.46,
+        "Generation_Time_Seconds": 48.24
+    },
+    "azure_vm": {
+        "Provider": "AZURE VM",
+        "Records": 5000000,
+        "File": "C:\\Users\\patha\\OneDrive\\Desktop\\FinOPsFlow_\\datasets\\synthetic\\azure_vm_billing_5m.parquet",
+        "Size_MB": 154.61,
+        "Generation_Time_Seconds": 34.98
+    },
+    "warning": "All generated billing values and resource identifiers are synthetic and must not be represented as actual AWS or Azure invoices."
+}

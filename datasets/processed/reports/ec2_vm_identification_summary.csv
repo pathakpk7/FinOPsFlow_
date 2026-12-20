@@ -1,0 +1,3 @@
+Provider,Target_Service,Matched_Records
+AWS,EC2,0
+Microsoft Azure,Virtual Machine,14358

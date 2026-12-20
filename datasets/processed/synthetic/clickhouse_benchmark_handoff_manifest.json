@@ -1,0 +1,29 @@
+{
+    "project": "FinOpsFlow",
+    "workstream": "Synthetic AWS-Azure FOCUS Dataset",
+    "prepared_by": "Member 2 - Prasoon",
+    "benchmark_owner": "Member 4 - Bhanu",
+    "dataset_type": "Synthetic",
+    "dataset_file": "C:\\Users\\patha\\OneDrive\\Desktop\\FinOPsFlow_\\datasets\\processed\\synthetic\\aws_azure_focus_aligned_10m.parquet",
+    "format": "Parquet",
+    "compression": "Snappy",
+    "total_records": 10000000,
+    "aws_ec2_records": 5000000,
+    "azure_vm_records": 5000000,
+    "unified_columns": 24,
+    "file_size_mb": 398.5,
+    "billing_currency": "USD",
+    "monthly_effective_cost": [
+        {
+            "BillingMonth": "2026-12",
+            "TotalEffectiveCost": 16466659.87
+        }
+    ],
+    "validation_status": "PASS",
+    "benchmark_requirement": {
+        "database": "ClickHouse",
+        "operation": "SUM(EffectiveCost) GROUP BY month",
+        "target_execution_time": "< 1 second",
+        "benchmark_status": "PENDING"
+    }
+}

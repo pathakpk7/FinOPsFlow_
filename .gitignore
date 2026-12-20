@@ -10,3 +10,11 @@ datasets/FOCUS-1.0/focus_data_table.sql.gz
 *.duckdb
 datasets/processed/cleaned/azure_focus_actual_transformed.csv
 datasets/processed/cleaned/azure_focus_amortized_transformed.csv
+
+# Large synthetic Parquet datasets - shared through Google Drive
+datasets/synthetic/*.parquet
+datasets/processed/synthetic/*.parquet
+
+# Local editor settings
+.vscode/
+

@@ -1,0 +1,10 @@
+Area,Provider,Finding,Status
+Cross-cloud schema,AWS and Azure,Both aligned datasets use the same 96-column schema.,PASS
+Mandatory technical fields,AWS and Azure,Previously completed cross-cloud validation passed.,PASS
+AWS BilledCost,AWS,Source-to-output BilledCost reconciliation passed.,SUPPORTED
+AWS EffectiveCost,AWS,UnblendedCost mapping requires further semantic evidence; value equality alone is insufficient.,REVIEW_REQUIRED
+AWS PublisherName,AWS,PublisherName is unavailable in the inspected source fields.,UNRESOLVED
+AWS ServiceCategory,AWS,28 of 163 records remain without ServiceCategory; no unsupported fallback was applied.,PARTIALLY_POPULATED
+Azure BilledCost,Azure,Actual CostInBillingCurrency reconciles with reference BilledCost across matched aggregate key groups.,SUPPORTED
+Azure EffectiveCost,Azure,Amortized CostInBillingCurrency reconciles with reference EffectiveCost across 615 matched aggregate key groups.,SUPPORTED_AT_AGGREGATE_LEVEL
+Azure record-level reconciliation,Azure,43 source-only and 44 reference-only composite keys remain.,PARTIALLY_RECONCILED

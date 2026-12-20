@@ -1,0 +1,25 @@
+FOCUS_Field,AWS_DataType,Azure_DataType,Unified_DataType,AWS_Available,Azure_Available
+BillingAccountId,string,string,string,True,True
+SubAccountId,string,string,string,True,True
+BillingPeriodStart,timestamp[ms],timestamp[ms],timestamp[ns],True,True
+BillingPeriodEnd,timestamp[ms],timestamp[ms],timestamp[ns],True,True
+ChargePeriodStart,timestamp[ms],timestamp[ms],timestamp[ns],True,True
+ChargePeriodEnd,timestamp[ns],timestamp[ms],timestamp[ns],True,True
+BillingCurrency,string,string,string,True,True
+ChargeCategory,string,string,string,True,True
+BilledCost,double,double,double,True,True
+EffectiveCost,double,double,double,True,True
+ProviderName,string,string,string,True,True
+PublisherName,string,string,string,True,True
+InvoiceIssuerName,string,string,string,True,True
+ServiceName,string,string,string,True,True
+ServiceCategory,string,string,string,True,True
+ResourceId,string,string,string,True,True
+ResourceName,NOT AVAILABLE,string,string,False,True
+RegionId,string,string,string,True,True
+ResourceType,string,string,string,True,True
+PricingQuantity,double,double,double,True,True
+PricingUnit,string,string,string,True,True
+ListUnitPrice,NOT AVAILABLE,double,double,False,True
+SyntheticRecord,bool,bool,bool,True,True
+DataSource,string,string,string,True,True
