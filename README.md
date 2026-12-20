@@ -75,16 +75,23 @@ python finopsflow/ingest/aws_ingestion.py
 python finopsflow/ingest/azure_ingestion.py
 ```
 
-### Run Data Validation
-```bash
-python finopsflow/ingest/validate_ingestion.py
-```
-
 ### Run CSV to Parquet Conversion
 ```bash
 python finopsflow/ingest/csv_to_parquet.py
 ```
 
+### Run Data Validation
+```bash
+python finopsflow/ingest/validate_ingestion.py
+```
+
+## Validation Results
+- AWS ingestion: 163 rows processed.
+- Azure ingestion: 6 CSV files processed.
+- Azure Parquet conversion: 6 files converted successfully.
+- Total files validated: 13.
+- Successful files: 13.
+- Failed files: 0.
+
 ## Expected Outcome
 A system that organizes cloud billing information, analyses cloud expenditure, calculates unit economics, and helps monitor unusual cost changes.
-
