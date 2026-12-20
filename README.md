@@ -72,12 +72,12 @@ python finopsflow/ingest/aws_ingestion.py
 
 ### Run Azure Ingestion
 ```bash
-python ingest/azure_ingestion.py
+python finopsflow/ingest/azure_ingestion.py
 ```
 
 ### Run Data Validation
 ```bash
-python ingest/validate_ingestion.py
+python finopsflow/ingest/validate_ingestion.py
 ```
 
 ### Run CSV to Parquet Conversion
@@ -88,39 +88,3 @@ python finopsflow/ingest/csv_to_parquet.py
 ## Expected Outcome
 A system that organizes cloud billing information, analyses cloud expenditure, calculates unit economics, and helps monitor unusual cost changes.
 
-### Azure DuckDB Integration
-
-The Azure DuckDB loader integrates Azure reservation Parquet datasets into DuckDB.
-
-**Features**
-- Loads Azure reservation details.
-- Loads Azure reservation recommendations.
-- Loads Azure reservation transactions.
-- Creates three separate DuckDB tables.
-- Checks whether required Parquet files exist.
-- Displays row counts after loading.
-
-**Generated Tables**
-| Table Name | Rows |
-|---|---:|
-| azure_reservation_details | 473 |
-| azure_reservation_recommendations | 46 |
-| azure_reservation_transactions | 5 |
-
-**Execution**
-
-Run from the project root directory:
-
-```bash
-python finopsflow/ingest/azure_duckdb_loader.py
-```
-
-**Expected Output**
-
-```text
-azure_reservation_details: 473 rows
-azure_reservation_recommendations: 46 rows
-azure_reservation_transactions: 5 rows
-
-Azure DuckDB loading completed successfully!
-```
