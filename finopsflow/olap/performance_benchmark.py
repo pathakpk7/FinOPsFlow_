@@ -64,6 +64,50 @@ def total_ram_gb():
         return "n/a"
 
 
+def os_description():
+    """OS name. Python's platform module reports Windows 11 as 'Windows 10', so read the build number."""
+    if platform.system() == "Windows":
+        try:
+            import winreg
+            key = winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\Microsoft\Windows NT\CurrentVersion")
+            product = str(winreg.QueryValueEx(key, "ProductName")[0])
+            build = int(winreg.QueryValueEx(key, "CurrentBuildNumber")[0])
+            if build >= 22000:
+                product = product.replace("Windows 10", "Windows 11")
+            return f"{product} (build {build})"
+        except Exception:
+            pass
+    return f"{platform.system()} {platform.release()} ({platform.version()})"
+
+
+def cpu_description():
+    """CPU model name (platform.processor() only gives a family/model number on Windows)."""
+    if platform.system() == "Windows":
+        try:
+            import winreg
+            key = winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r"HARDWARE\DESCRIPTION\System\CentralProcessor\0")
+            return str(winreg.QueryValueEx(key, "ProcessorNameString")[0]).strip()
+        except Exception:
+            pass
+    else:
+        try:
+            with open("/proc/cpuinfo", encoding="utf-8") as f:
+                for line in f:
+                    if line.lower().startswith("model name"):
+                        return line.split(":", 1)[1].strip()
+        except Exception:
+            pass
+    return platform.processor() or platform.machine()
+
+
+def physical_cores():
+    try:
+        import psutil
+        return psutil.cpu_count(logical=False) or "n/a"
+    except Exception:
+        return "n/a"
+
+
 def load_queries(sql_path: Path):
     text = sql_path.read_text(encoding="utf-8")
     parts = re.split(r"^-- name:\s*(\S+)\s*$", text, flags=re.MULTILINE)[1:]
@@ -141,8 +185,9 @@ def main():
     # ---- 2. Environment ----
     env = {
         "Date": datetime.now().strftime("%Y-%m-%d %H:%M"),
-        "OS": f"{platform.system()} {platform.release()} ({platform.version()})",
-        "CPU": platform.processor() or platform.machine(),
+        "OS": os_description(),
+        "CPU": cpu_description(),
+        "Physical CPU cores": physical_cores(),
         "Logical CPU cores": os.cpu_count(),
         "RAM (GB)": total_ram_gb(),
         "Python": platform.python_version(),
