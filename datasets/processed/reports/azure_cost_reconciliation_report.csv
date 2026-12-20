@@ -1,0 +1,3 @@
+Dataset,Total_Records,Cost_Non_Null,Quantity_Non_Null,EffectivePrice_Non_Null,UnitPrice_Non_Null,Quantity_EffectivePrice_Matches,Quantity_EffectivePrice_Mismatches,Quantity_UnitPrice_Matches,Quantity_UnitPrice_Mismatches
+Azure_Actual,135253,135253,135253,135253,135253,135253,0,135186,67
+Azure_Amortized,135271,135271,135271,135271,135271,135271,0,134629,642

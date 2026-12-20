@@ -1,0 +1,7 @@
+Dataset,ChargeType,Records_With_Cost,Total_Cost,Negative_Costs,Zero_Costs,Positive_Costs
+Azure_Actual,Usage,100000,26052.759880078225,29631,3226,67143
+Azure_Actual,Purchase,1,20.64,0,0,1
+Azure_Actual,Usage,35252,9372.459149926352,10512,1044,23696
+Azure_Amortized,UnusedSavingsPlan,19,0.0009999999999999,0,18,1
+Azure_Amortized,Usage,99981,26500.057190252825,29644,2688,67649
+Azure_Amortized,Usage,35271,9540.53793445201,10499,941,23831

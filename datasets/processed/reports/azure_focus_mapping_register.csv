@@ -1,0 +1,28 @@
+FOCUS_Field,Azure_Source_Field,Source_Field_Exists,FOCUS_Field_In_Reference,Mapping_Type,Mapping_Status,Reason
+BillingAccountId,BillingAccountId,True,True,DIRECT,DIRECT_MAPPING_CANDIDATE,Azure provides a billing account identifier.
+BillingAccountName,BillingAccountName,True,True,DIRECT,DIRECT_MAPPING_CANDIDATE,Azure provides a billing account name.
+BillingCurrency,BillingCurrencyCode,True,True,DIRECT,DIRECT_MAPPING_CANDIDATE,BillingCurrencyCode identifies the billing currency.
+BillingPeriodStart,BillingPeriodStartDate,True,True,DIRECT,DIRECT_MAPPING_CANDIDATE,Azure provides the billing period start date.
+BillingPeriodEnd,BillingPeriodEndDate,True,True,DIRECT,DIRECT_MAPPING_CANDIDATE,Azure provides the billing period end date.
+ChargeCategory,ChargeType,True,True,CONDITIONAL,REQUIRES_SEMANTIC_VALIDATION,ChargeType requires category-value validation against FOCUS.
+ChargePeriodStart,Date,True,True,CONDITIONAL,REQUIRES_SEMANTIC_VALIDATION,Date represents daily usage; timestamp and interval semantics require validation.
+ChargePeriodEnd,Date,True,True,DERIVED,REQUIRES_SEMANTIC_VALIDATION,Potential daily interval end derived from Date; validate FOCUS interval semantics.
+BilledCost,CostInBillingCurrency,True,True,DIRECT_CANDIDATE,DIRECT_MAPPING_CANDIDATE,CostInBillingCurrency is the Azure billing currency cost field.
+EffectiveCost,CostInBillingCurrency,True,True,SEMANTIC_REVIEW,REQUIRES_SEMANTIC_VALIDATION,Project requires mapping to EffectiveCost; confirm actual-cost semantics.
+ConsumedQuantity,Quantity,True,True,CONDITIONAL,REQUIRES_SEMANTIC_VALIDATION,Quantity must be evaluated by charge category.
+ConsumedUnit,UnitOfMeasure,True,True,CONDITIONAL,REQUIRES_SEMANTIC_VALIDATION,UnitOfMeasure requires FOCUS unit-format validation.
+ListUnitPrice,UnitPrice,True,True,SEMANTIC_REVIEW,REQUIRES_SEMANTIC_VALIDATION,Confirm whether UnitPrice represents the applicable list unit price.
+ListCost,Quantity,True,True,NO_DIRECT_MAPPING,NO_DIRECT_MAPPING,ListCost cannot be derived from Quantity alone; investigate price and cost semantics.
+PricingQuantity,Quantity,True,True,CONDITIONAL,REQUIRES_SEMANTIC_VALIDATION,Pricing quantity semantics require validation.
+PricingUnit,UnitOfMeasure,True,True,CONDITIONAL,REQUIRES_SEMANTIC_VALIDATION,Pricing unit semantics require validation.
+PricingCurrency,BillingCurrencyCode,True,False,CONDITIONAL,TARGET_NOT_IN_REFERENCE_SCHEMA,Confirm that pricing currency is identical to billing currency.
+ServiceName,ConsumedService,True,True,CONDITIONAL,REQUIRES_SEMANTIC_VALIDATION,Compare ConsumedService with ProductName and the FOCUS ServiceName definition.
+ServiceCategory,MeterCategory,True,True,CONDITIONAL,REQUIRES_SEMANTIC_VALIDATION,Validate whether MeterCategory can represent the FOCUS service category.
+ResourceId,ResourceId,True,True,DIRECT,DIRECT_MAPPING_CANDIDATE,Azure provides a resource identifier.
+ResourceName,ResourceName,True,True,DIRECT_CANDIDATE,DIRECT_MAPPING_CANDIDATE,Azure provides a resource name; confirm the corresponding FOCUS field.
+PublisherName,PublisherName,True,True,DIRECT,DIRECT_MAPPING_CANDIDATE,Azure provides publisher information.
+RegionId,ResourceLocation,True,True,CONDITIONAL,REQUIRES_SEMANTIC_VALIDATION,Validate ResourceLocation against the FOCUS RegionId definition.
+RegionName,ResourceLocation,True,True,CONDITIONAL,REQUIRES_SEMANTIC_VALIDATION,Validate ResourceLocation against the FOCUS RegionName definition.
+InvoiceIssuerName,InvoiceSectionName,True,True,SEMANTIC_REVIEW,REQUIRES_SEMANTIC_VALIDATION,InvoiceSectionName is not automatically equivalent to InvoiceIssuerName.
+SubAccountId,SubscriptionId,True,True,CONDITIONAL,REQUIRES_SEMANTIC_VALIDATION,Validate subscription-level account hierarchy semantics.
+SubAccountName,SubscriptionName,True,True,CONDITIONAL,REQUIRES_SEMANTIC_VALIDATION,Validate subscription name against FOCUS SubAccountName semantics.

@@ -1,0 +1,5 @@
+Dataset,Source_Field,Candidate_FOCUS_Field,Records,Non_Null_Values,Missing_Values,Negative_Values,Zero_Values,Positive_Values,Total_Cost
+Azure_Actual,CostInBillingCurrency,EffectiveCost,100000,100000,0,29631,3226,67143,26052.759880078218
+Azure_Actual,CostInBillingCurrency,EffectiveCost,35253,35253,0,10512,1044,23697,9393.099149926351
+Azure_Amortized,CostInBillingCurrency,EffectiveCost,100000,100000,0,29644,2706,67650,26500.05819025282
+Azure_Amortized,CostInBillingCurrency,EffectiveCost,35271,35271,0,10499,941,23831,9540.53793445201

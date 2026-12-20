@@ -1,0 +1,3 @@
+Provider,Original_Records,Aligned_Records,Original_Columns,Aligned_Columns,Provider_Specific_Columns_Preserved_Separately,Common_Schema_Column_Count,Schema_Match
+AWS,163,163,119,96,23,96,True
+Azure,135253,135253,96,96,0,96,True

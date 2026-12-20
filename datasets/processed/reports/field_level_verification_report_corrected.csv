@@ -1,0 +1,7 @@
+Provider,FOCUS_Field,Source_Field,Matches,Mismatches,Missing,Status
+AWS,BilledCost,line_item_unblended_cost,163,0,0,PASS
+AWS,EffectiveCost,line_item_unblended_cost,163,0,0,PASS
+Azure,BilledCost,CostInBillingCurrency,135253,0,0,PASS
+Azure,EffectiveCost,CostInBillingCurrency,135253,0,0,PASS
+Azure,BillingCurrency,BillingCurrencyCode,135253,0,0,PASS
+Azure,ServiceName,ConsumedService,135253,0,0,PASS
