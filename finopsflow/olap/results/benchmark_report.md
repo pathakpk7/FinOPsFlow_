@@ -6,7 +6,7 @@ Benchmark of the FinOpsFlow cost analysis queries on a 10,000,000-row FOCUS tabl
 
 | Item | Value |
 |---|---|
-| Date | 2026-12-20 09:45 |
+| Date | 2026-12-21 16:21 |
 | OS | Windows 11 Home Single Language (build 26300) |
 | CPU | 11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz |
 | Physical CPU cores | 4 |
@@ -33,15 +33,15 @@ Benchmark of the FinOpsFlow cost analysis queries on a 10,000,000-row FOCUS tabl
 
 | Query | Result rows | Min (s) | Median (s) | Mean (s) | Max (s) | Median under 1 s |
 |---|---:|---:|---:|---:|---:|:---:|
-| total_cloud_expenditure | 1 | 0.021 | 0.022 | 0.023 | 0.025 | Yes |
-| monthly_cost_aggregation | 2 | 0.113 | 0.116 | 0.116 | 0.119 | Yes |
-| service_wise_cost_top15 | 15 | 0.101 | 0.108 | 0.107 | 0.114 | Yes |
-| resource_wise_cost_top15 | 15 | 0.646 | 0.723 | 0.714 | 0.762 | Yes |
-| region_wise_cost_top15 | 15 | 0.113 | 0.121 | 0.118 | 0.121 | Yes |
-| provider_comparison | 4 | 0.032 | 0.035 | 0.036 | 0.044 | Yes |
-| monthly_cost_by_provider | 4 | 0.135 | 0.136 | 0.136 | 0.137 | Yes |
+| total_cloud_expenditure | 1 | 0.021 | 0.022 | 0.023 | 0.026 | Yes |
+| monthly_cost_aggregation | 2 | 0.110 | 0.111 | 0.112 | 0.115 | Yes |
+| service_wise_cost_top15 | 15 | 0.095 | 0.096 | 0.097 | 0.100 | Yes |
+| resource_wise_cost_top15 | 15 | 0.864 | 0.909 | 0.908 | 0.940 | Yes |
+| region_wise_cost_top15 | 15 | 0.112 | 0.117 | 0.119 | 0.134 | Yes |
+| provider_comparison | 4 | 0.037 | 0.040 | 0.043 | 0.059 | Yes |
+| monthly_cost_by_provider | 4 | 0.141 | 0.144 | 0.144 | 0.150 | Yes |
 
-**Summary:** 7 of 7 queries had a median under 1 s (fastest 0.022 s, slowest 0.723 s, total of medians 1.260 s).
+**Summary:** 7 of 7 queries had a median under 1 s (fastest 0.022 s, slowest 0.909 s, total of medians 1.439 s).
 
 ## Query details
 
@@ -66,7 +66,7 @@ SELECT ServiceName, ServiceCategory, COUNT(*) AS line_items, ROUND(SUM(Effective
 **resource_wise_cost_top15**
 
 ```sql
-WITH top_resources AS ( SELECT ResourceId, SUM(EffectiveCost) AS cost FROM focus_bench WHERE ResourceId IS NOT NULL GROUP BY ResourceId ORDER BY cost DESC, ResourceId LIMIT 15 ) SELECT t.ResourceId, ANY_VALUE(t.ResourceName) AS ResourceName, ANY_VALUE(t.ResourceType) AS ResourceType, ANY_VALUE(t.ProviderName) AS ProviderName, ROUND(ANY_VALUE(top_resources.cost), 2) AS effective_cost FROM focus_bench t JOIN top_resources ON t.ResourceId = top_resources.ResourceId GROUP BY t.ResourceId ORDER BY effective_cost DESC, t.ResourceId
+-- Resource ids are case-insensitive in Azure, so group on the lower-cased id. WITH top_resources AS ( SELECT LOWER(ResourceId) AS rid, SUM(EffectiveCost) AS cost FROM focus_bench WHERE ResourceId IS NOT NULL GROUP BY LOWER(ResourceId) ORDER BY cost DESC, rid LIMIT 15 ) SELECT ANY_VALUE(t.ResourceId) AS ResourceId, ANY_VALUE(t.ResourceName) AS ResourceName, ANY_VALUE(t.ProviderName) AS ProviderName, ROUND(ANY_VALUE(top_resources.cost), 2) AS effective_cost FROM focus_bench t JOIN top_resources ON LOWER(t.ResourceId) = top_resources.rid GROUP BY top_resources.rid ORDER BY effective_cost DESC, top_resources.rid
 ```
 
 **region_wise_cost_top15**

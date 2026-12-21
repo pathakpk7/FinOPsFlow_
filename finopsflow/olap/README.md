@@ -20,6 +20,9 @@ Large dataset files are not stored in Git (see `.gitignore`). Download them from
 |---|---|
 | `load_sample_data.py` | Load one CSV, CSV.GZ or Parquet file into a DuckDB table and print a validation report (row count, key FOCUS columns, total cost, date range, providers). |
 | `load_all.py` | Load every AWS, Azure and FOCUS-sample file found under `datasets/` into its own table (files over 100 MB are skipped unless `--include-large`). |
+| `load_cross_cloud.py` | Load the cleaned AWS and Azure FOCUS Parquet files from `datasets/processed/cleaned/` into DuckDB and compare them (rows, cost totals, date ranges, column match). |
+| `demo.py` | One-command demo for the review: data overview, provider comparison, monthly, service, region and resource views, data checks, live timing, and the saved benchmark and optimization results (`--pause` waits for Enter between sections). |
+| `check_resource_case.py` | Find resources whose `ResourceId` appears with different letter case, and how much cost sits on them. |
 | `inspect_parquet.py` | Print the schema, row count and first rows of a Parquet file without loading it. |
 | `count_dataset_rows.py` | Count rows in every data file under `datasets/` (used to look for a real 10M-row file). |
 | `create_sample_table.py` | Small example table, used to check that DuckDB works. |
@@ -49,8 +52,9 @@ python finopsflow\olap\create_sample_table.py
 python finopsflow\olap\load_all.py
 python finopsflow\olap\load_sample_data.py --csv datasets\FOCUS-1.0\focus_data_table.csv.gz --table focus_full
 python finopsflow\olap\load_sample_data.py --csv datasets\processed\reports\aws_focus_transformed.parquet --table aws_focus
+python finopsflow\olap\load_cross_cloud.py
 
-:: 3. Build the common views
+:: 3. Build the common views (AWS + Azure by default)
 python finopsflow\olap\create_billing_tables.py
 
 :: 4. Run the cost queries and the tests
@@ -70,20 +74,20 @@ python finopsflow\olap\optimize_resource_query.py
 | Name | Type | Rows | Source |
 |---|---|---:|---|
 | `focus_full` | table | 5,488,359 | `datasets/FOCUS-1.0/focus_data_table.csv.gz` (FOCUS 1.0 sample, 4 providers) |
+| `aws_cross_cloud` | table | 163 | `datasets/processed/cleaned/aws_focus_cross_cloud_aligned.parquet` (AWS FOCUS, 96 columns) |
+| `azure_cross_cloud` | table | 135,253 | `datasets/processed/cleaned/azure_focus_cross_cloud_aligned.parquet` (Azure FOCUS, same 96 columns, 1 to 19 Jun 2024) |
+| `azure_actual_aligned` | table | 135,253 | Identical data to `azure_cross_cloud` |
+| `azure_amortized_aligned` | table | 135,271 | Azure amortized costs (36,040.60 against 35,445.86 actual); kept separate, see below |
 | `aws_focus` | table | 163 | `datasets/processed/reports/aws_focus_transformed.parquet` (team's AWS account in FOCUS format) |
 | `finopsflow_aws_cur_00001` | table | 163 | `datasets/aws-billing/FinOpsFlow_AWS_CUR-00001.snappy.parquet` (raw AWS CUR 2.0) |
 | `ea_*`, `mca_*` reservation tables | tables | 1 to 300 | Azure reservation CSVs (details, recommendations, transactions) |
 | `focus_bench` | table | 10,000,000 | Built by the benchmark (see section 6) |
-| `focus_unified` | view | 5,488,522 | `focus_full` + `aws_focus`, core FOCUS columns, each row tagged with `SourceTable` |
+| `focus_unified` | view | 135,416 | `aws_cross_cloud` + `azure_cross_cloud` by default; core FOCUS columns, each row tagged with `SourceTable`. Add `focus_full` with `--tables aws_cross_cloud azure_cross_cloud focus_full` (5,488,522+ rows) |
 | `v_provider_summary`, `v_monthly_cost`, `v_service_cost` | views | | Summaries over `focus_unified` |
 
 `focus_unified` keeps 18 core FOCUS columns. A column that a source table lacks becomes NULL, and time-zone aware timestamps are converted to UTC so tables line up. Views are stored inside `finopsflow.duckdb`, which is not in Git, so run `create_billing_tables.py` to recreate them.
 
-Azure billing Parquet from the ingestion pipeline is not loaded yet. When it is available:
-```
-python finopsflow\olap\load_sample_data.py --csv <azure parquet> --table azure_focus
-python finopsflow\olap\create_billing_tables.py --tables aws_focus focus_full azure_focus
-```
+Azure actual and amortized describe the same usage costed two ways, so only one of them (`azure_cross_cloud`, the actual version) goes into `focus_unified`. Putting both in would count Azure costs twice; `create_billing_tables.py` prints a warning if several Azure tables are given.
 
 ## 5. AWS CUR 2.0 schema notes
 
@@ -107,13 +111,15 @@ Mapped FOCUS table (`aws_focus`, 45 columns): all 7 key FOCUS columns are presen
 
 ### Data checks (`test_monthly_aggregations.py`, 8 of 8 checks pass)
 
-Run on `focus_unified` (5,488,522 rows): monthly effective and billed cost add up to the totals, row counts across months equal the table size, `DATE_TRUNC` and `strftime` give the same monthly totals, the provider split adds up to the total, and there are no NULL dates or NULL `EffectiveCost`.
+Run on `focus_unified` (135,416 rows by default, and also on the 5,488,522-row version that includes `focus_full`): monthly effective and billed cost add up to the totals, row counts across months equal the table size, `DATE_TRUNC` and `strftime` give the same monthly totals, the provider split adds up to the total, and there are no NULL dates or NULL `EffectiveCost`.
 
 | Measure | Value |
 |---|---:|
 | Total effective cost (`focus_full`) | 74,923.44 |
 | Total billed cost (`focus_full`) | 103,121.71 |
-| Months in the data | 2024-03 (115 rows, Google Cloud), 2024-09 (5,488,244 rows), 2026-12 (163 AWS rows) |
+| Months in the data | 2024-03 (115 rows, Google Cloud), 2024-06 (Azure, 135,253 rows, 1 to 19 Jun only), 2024-09 (5,488,244 rows), 2026-12 (163 AWS rows) |
+| Total effective cost (`azure_cross_cloud`) | 35,445.86 (equal to billed cost) |
+| Total effective cost (`aws_cross_cloud`) | about 0 (free-tier and tax lines) |
 
 Effective cost by provider (`focus_full`): Microsoft 72,006.16 (96.1%), AWS 1,992.28 (2.7%), Oracle 925.00 (1.2%), Google Cloud 0.00.
 
@@ -123,17 +129,19 @@ The 10M-row table is built from `focus_full` (5,488,359 rows) as one full copy p
 
 | Query | Result rows | Median (s) |
 |---|---:|---:|
-| total_cloud_expenditure | 1 | 0.029 |
-| monthly_cost_aggregation | 2 | 0.150 |
-| service_wise_cost_top15 | 15 | 0.122 |
-| resource_wise_cost_top15 | 15 | 0.786 |
-| region_wise_cost_top15 | 15 | 0.137 |
-| provider_comparison | 4 | 0.043 |
-| monthly_cost_by_provider | 4 | 0.156 |
+| total_cloud_expenditure | 1 | 0.022 |
+| monthly_cost_aggregation | 2 | 0.111 |
+| service_wise_cost_top15 | 15 | 0.096 |
+| resource_wise_cost_top15 | 15 | 0.909 |
+| region_wise_cost_top15 | 15 | 0.117 |
+| provider_comparison | 4 | 0.040 |
+| monthly_cost_by_provider | 4 | 0.144 |
 
-All seven queries had a median under 1 second on this machine. The 1-second target comes from the project specification, which states it for ClickHouse. Timings vary by 10 to 20% between runs, and repeating rows to reach 10M can make results slightly optimistic compared with 10M genuinely different rows.
+All seven queries had a median under 1 second on this machine. The resource-wise query is the closest to the limit (0.909 s median, 0.864 to 0.940 s across runs) because it compares resource ids without letter case; with run-to-run variation of 10 to 20%, it could exceed 1 second on a slower machine. Lower-casing `ResourceId` once during cleaning would remove that cost. The 1-second target comes from the project specification, which states it for ClickHouse. Timings vary by 10 to 20% between runs, and repeating rows to reach 10M can make results slightly optimistic compared with 10M genuinely different rows.
 
 ### Resource-wise query optimization (`optimize_resource_query.py`, 10M rows)
+
+These variant timings were measured before the case-insensitive grouping was added to the standard query, so they compare the four query shapes with the same case-sensitive grouping.
 
 | Variant | Median (s) | Speed-up |
 |---|---:|---:|
@@ -142,9 +150,20 @@ All seven queries had a median under 1 second on this machine. The 1-second targ
 | C. Top 15 ResourceIds first, then join for names | 0.714 | 1.7x |
 | D. Pre-aggregated summary table (3.99 s to build) | 0.037 | 31.6x |
 
-Variants B, C and D return identical results. Variant A returned different results in 4 of its top 15 rows: some resources have a NULL name or type on certain lines and a value on others, so grouping by four columns split them into two rows and understated their cost. The standard query in `cost_analysis_queries.sql` is variant C. Variant D is fastest but holds a snapshot that must be rebuilt when the data changes.
+Variants B, C and D return identical results. Variant A returned different results in 4 of its top 15 rows: some resources have a NULL name or type on certain lines and a value on others, so grouping by four columns split them into two rows and understated their cost. The standard query in `cost_analysis_queries.sql` is variant C, grouped on `LOWER(ResourceId)` so that spellings differing only in letter case are merged (see section 7); the lower-casing adds some run time, so the benchmark figure for this query was measured with it included. Variant D is fastest but holds a snapshot that must be rebuilt when the data changes.
 
 ## 7. Findings and limitations
+
+Azure FOCUS data (`azure_cross_cloud`), for the owners of the mapping and cleaning:
+
+- `BilledCost` equals `EffectiveCost` in every Azure table, `ListCost` is 0 and `ContractedCost` is empty, so Azure discounts and list prices are not visible yet.
+- `ResourceType` is empty for Azure resources, and `ResourceName` shows only the parent (for example the server name for a database).
+- `ServiceName` holds the resource provider (for example `Microsoft.Fabric`, `microsoft.web`, `MICROSOFT.DATAFACTORY`, with inconsistent letter case) while `ServiceCategory` holds product names such as "Azure App Service", whereas the FOCUS sample uses `ServiceCategory` for values like Compute or Databases.
+- `RegionName` uses raw Azure codes with mixed case (`westus2`, `EastUS`, `canadaeast`).
+- `ResourceId` letter case varies between rows. Azure resource ids are case-insensitive, but grouping by the raw text splits a resource across rows: 45 of 641 Azure resources (7%) appear with 2 to 4 spellings, holding 3,600.45 of the 35,445.86 total cost (10.2%). `focus_full` is almost unaffected (2 of 563,844 resources, 0.00 cost). Lowercasing `ResourceId` once during cleaning would fix this for every consumer of the data; until then the standard resource query groups on `LOWER(ResourceId)`.
+- One Microsoft Fabric capacity is 58% of Azure cost (20,551.68 of 35,445.86), and `westus2` is 74% of regional cost.
+
+General:
 
 - `focus_full` is dominated by one resource (a Microsoft Fabric capacity, about 41,100 of the 74,900 effective cost).
 - Region names are not standardized across providers (for example "West US 2", "US West (Oregon)", "us-sanjose-1"), and about 21,700 rows have no region.
