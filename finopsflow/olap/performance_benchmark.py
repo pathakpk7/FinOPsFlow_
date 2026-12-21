@@ -202,6 +202,7 @@ def main():
     # ---- 3. Run the queries ----
     queries = load_queries(Path(args.sql))
     results = []
+    failed = []
     print(f"\nRunning {len(queries)} queries x ({args.runs} timed runs + 1 warm-up) on {rows:,} rows\n")
     print(f"{'Query':<30}{'Rows':>6}{'Min s':>9}{'Median s':>10}{'Max s':>9}  Target <1s")
     for name, sql in queries:
@@ -215,6 +216,7 @@ def main():
                 times.append(time.perf_counter() - t0)
         except duckdb.Error as e:
             print(f"{name:<30} ERROR: {str(e).splitlines()[0]}")
+            failed.append((name, str(e).splitlines()[0]))
             continue
         med = statistics.median(times)
         results.append({"query": name, "result_rows": nrows, "runs": args.runs,
@@ -257,14 +259,22 @@ def main():
         md.append(f"| {r['query']} | {r['result_rows']} | {r['min_s']:.3f} | {r['median_s']:.3f} | "
                   f"{r['mean_s']:.3f} | {r['max_s']:.3f} | {'Yes' if r['median_s'] < TARGET_SECONDS else 'No'} |")
     under = sum(1 for m in meds if m < TARGET_SECONDS)
-    md += ["", f"**Summary:** {under} of {len(results)} queries had a median under {TARGET_SECONDS:.0f} s "
+    total_q = len(results) + len(failed)
+    if failed:
+        md += ["", "**INCOMPLETE RUN: these queries failed and are not in the table above:**", ""]
+        md += [f"- `{n}`: {msg}" for n, msg in failed]
+    md += ["", f"**Summary:** {under} of {total_q} queries had a median under {TARGET_SECONDS:.0f} s "
                f"(fastest {min(meds):.3f} s, slowest {max(meds):.3f} s, "
                f"total of medians {sum(meds):.3f} s).", "", "## Query details", ""]
     for r in results:
         md += [f"**{r['query']}**", "", "```sql", r["sql"], "```", ""]
     (out / "benchmark_report.md").write_text("\n".join(md), encoding="utf-8")
 
-    print(f"\n{under}/{len(results)} queries under {TARGET_SECONDS:.0f} s (median).")
+    total_q = len(results) + len(failed)
+    print(f"\n{under}/{total_q} queries under {TARGET_SECONDS:.0f} s (median).")
+    if failed:
+        print(f"WARNING: {len(failed)} query(ies) FAILED ({', '.join(n for n, _ in failed)}). "
+              "This is not a complete result; do not commit this report.")
     print(f"Report: {out / 'benchmark_report.md'}")
     print(f"CSV:    {out / 'benchmark_results.csv'}")
 

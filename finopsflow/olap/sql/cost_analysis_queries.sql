@@ -34,24 +34,24 @@ ORDER BY effective_cost DESC
 LIMIT 15;
 
 -- name: resource_wise_cost_top15
+-- Resource ids are case-insensitive in Azure, so group on the lower-cased id.
 WITH top_resources AS (
-    SELECT ResourceId, SUM(EffectiveCost) AS cost
+    SELECT LOWER(ResourceId) AS rid, SUM(EffectiveCost) AS cost
     FROM target_table
     WHERE ResourceId IS NOT NULL
-    GROUP BY ResourceId
-    ORDER BY cost DESC, ResourceId
+    GROUP BY LOWER(ResourceId)
+    ORDER BY cost DESC, rid
     LIMIT 15
 )
 SELECT
-    t.ResourceId,
+    ANY_VALUE(t.ResourceId)                 AS ResourceId,
     ANY_VALUE(t.ResourceName)               AS ResourceName,
-    ANY_VALUE(t.ResourceType)               AS ResourceType,
     ANY_VALUE(t.ProviderName)               AS ProviderName,
     ROUND(ANY_VALUE(top_resources.cost), 2) AS effective_cost
 FROM target_table t
-JOIN top_resources ON t.ResourceId = top_resources.ResourceId
-GROUP BY t.ResourceId
-ORDER BY effective_cost DESC, t.ResourceId;
+JOIN top_resources ON LOWER(t.ResourceId) = top_resources.rid
+GROUP BY top_resources.rid
+ORDER BY effective_cost DESC, top_resources.rid;
 
 -- name: region_wise_cost_top15
 SELECT

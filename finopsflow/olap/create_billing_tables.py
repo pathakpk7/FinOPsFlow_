@@ -9,7 +9,11 @@ Creates:
 
 Usage:
     python finopsflow/olap/create_billing_tables.py
-    python finopsflow/olap/create_billing_tables.py --tables aws_focus focus_full azure_focus
+    python finopsflow/olap/create_billing_tables.py --tables aws_cross_cloud azure_cross_cloud focus_full
+
+The default combines the team's own AWS and Azure FOCUS data (aws_cross_cloud + azure_cross_cloud,
+created by load_cross_cloud.py). Add focus_full to include the large public FOCUS sample as well;
+the SourceTable column keeps the sources apart.
 
 Then run any FOCUS query against the view:
     python finopsflow/olap/run_queries.py --table focus_unified --sql finopsflow/olap/sql/cost_analysis_queries.sql
@@ -31,7 +35,7 @@ CORE = {
 }
 
 
-def select_for(con, table):
+def select_for(con, table, force_null=()):
     cols = {r[0]: r[1] for r in con.execute(f"DESCRIBE {table}").fetchall()}
     parts, missing = [], []
     for name, target in CORE.items():
@@ -45,6 +49,8 @@ def select_for(con, table):
         else:
             expr = f"CAST({name} AS {target})"
         parts.append(f"{expr} AS {name}")
+    for name in force_null:  # columns that no table has: keep them in the view as NULL
+        parts.append(f"CAST(NULL AS {CORE[name]}) AS {name}")
     parts.append(f"'{table}' AS SourceTable")
     return f"SELECT {', '.join(parts)} FROM {table}", missing
 
@@ -52,23 +58,32 @@ def select_for(con, table):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--db", default="finopsflow.duckdb")
-    ap.add_argument("--tables", nargs="+", default=["aws_focus", "focus_full"],
+    ap.add_argument("--tables", nargs="+", default=["aws_cross_cloud", "azure_cross_cloud"],
                     help="FOCUS-format tables to combine")
     args = ap.parse_args()
 
     con = duckdb.connect(args.db)
     existing = {r[0] for r in con.execute("SHOW TABLES").fetchall()}
     selects = []
+    present = set()
+    for t in args.tables:
+        if t in existing:
+            present |= {r[0] for r in con.execute(f"DESCRIBE {t}").fetchall()}
+    force_null = [c for c in CORE if c not in present]
     for t in args.tables:
         if t not in existing:
             print(f"[skip] table not found: {t}")
             continue
-        sql, missing = select_for(con, t)
+        sql, missing = select_for(con, t, force_null)
         n = con.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]
         print(f"[ok]   {t}: {n:,} rows" + (f"  (no {', '.join(missing)} -> NULL)" if missing else ""))
         selects.append(sql)
     if not selects:
         sys.exit("No usable tables.")
+    azure = [t for t in args.tables if "azure" in t.lower()]
+    if len(azure) > 1:
+        print(f"\nWARNING: several Azure tables were given ({', '.join(azure)}). If they hold the same usage "
+              "(for example actual and amortized, or a copy of the same data), costs are counted twice.")
 
     con.execute("CREATE OR REPLACE VIEW focus_unified AS " + " UNION ALL BY NAME ".join(selects))
     con.execute("""
