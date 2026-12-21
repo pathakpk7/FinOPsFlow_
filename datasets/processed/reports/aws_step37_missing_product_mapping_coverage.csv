@@ -1,0 +1,9 @@
+ProductCode,Missing_Record_Count,Existing_Mapping_Available
+AmazonS3,12,True
+AWSDataTransfer,5,True
+AWSQueueService,2,True
+AWSGlue,2,True
+AWSSecretsManager,2,True
+AmazonSNS,2,True
+awskms,2,True
+PaymentCryptography,1,True

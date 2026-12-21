@@ -1,0 +1,2 @@
+FOCUS_Field,AWS_Source_Field,Decision,Evidence,Source_Records,FOCUS_Records,Source_Data_Modified
+EffectiveCost,line_item_unblended_cost,REVIEW_REQUIRED_NOT_FULLY_VALIDATED,"The current mapping from line_item_unblended_cost to EffectiveCost produces matching values in the available sample. However, numerical equality alone does not establish FOCUS EffectiveCost semantics. Commitment-cost fields contain no non-zero evidence. Usage discount and amortization treatment and Tax related-charge treatment remain unverified.",163,163,False

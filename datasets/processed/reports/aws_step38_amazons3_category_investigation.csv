@@ -1,0 +1,14 @@
+ProductServiceCode,ProductFamily,ProductUsageType,ProductOperation,ServiceCategory,Record_Count
+AWSDataTransfer,Data Transfer,APS3-DataTransfer-In-Bytes,,Data Transfer,3
+AWSDataTransfer,Data Transfer,APS3-DataTransfer-Out-Bytes,,Data Transfer,8
+AWSDataTransfer,Data Transfer,APS3-USE1-AWS-In-Bytes,,Data Transfer,11
+AWSDataTransfer,Data Transfer,APS3-USE1-AWS-Out-Bytes,,Data Transfer,5
+AWSDataTransfer,Data Transfer,DataTransfer-Out-Bytes,,Data Transfer,1
+AmazonS3,API Request,APS3-Requests-Annotation-Tier1,,API Request,2
+AmazonS3,API Request,APS3-Requests-Tier1,,API Request,31
+AmazonS3,API Request,APS3-Requests-Tier2,,API Request,14
+AmazonS3,API Request,EUN1-Requests-Tier1,,API Request,10
+AmazonS3,API Request,Requests-Tier1,,API Request,2
+AmazonS3,Storage,APS3-TimedStorage-ByteHrs,,Storage,6
+AmazonS3,,Global-Bucket-Hrs-FreeTier,GeneralPurposeBuckets,,5
+,,,,,7

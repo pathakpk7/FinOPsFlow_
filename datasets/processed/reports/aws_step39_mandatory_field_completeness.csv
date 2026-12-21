@@ -1,0 +1,15 @@
+FOCUS_Field,Exists,Populated_Records,Missing_Records,Completeness_Percent
+BilledCost,True,163,0,100.0
+BillingAccountId,True,163,0,100.0
+BillingCurrency,True,163,0,100.0
+BillingPeriodStart,True,163,0,100.0
+BillingPeriodEnd,True,163,0,100.0
+ChargeCategory,True,163,0,100.0
+ChargePeriodStart,True,163,0,100.0
+ChargePeriodEnd,True,163,0,100.0
+EffectiveCost,True,163,0,100.0
+InvoiceIssuerName,True,163,0,100.0
+ProviderName,True,163,0,100.0
+PublisherName,True,0,163,0.0
+ServiceCategory,True,135,28,82.82
+ServiceName,True,163,0,100.0
