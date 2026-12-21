@@ -1,0 +1,2 @@
+FOCUS_Field,Missing_Records,Decision,Source_Fields_Reviewed,Explanation,Source_Data_Modified
+ServiceCategory,28,REVIEW_REQUIRED_MAPPING_NOT_YET_APPROVED,"product_product_family, product_servicecode, line_item_product_code",The source fields were inspected for records with missing ServiceCategory. A source value is not automatically a valid FOCUS ServiceCategory. A documented semantic mapping rule is required before filling missing values.,False

@@ -1,0 +1,4 @@
+FOCUS_Field,Status,Finding
+EffectiveCost,REVIEW_REQUIRED_NOT_FULLY_VALIDATED,"Numerical equality established, but semantic compliance remains unverified."
+PublisherName,UNRESOLVED_NO_DIRECT_SOURCE_FIELD,No direct publisher source field identified. No unsupported fallback mapping introduced.
+ServiceCategory,SEMANTIC_APPROVAL_REQUIRED,28 records missing; 16 candidate mappings require approval; 12 remain unresolved.

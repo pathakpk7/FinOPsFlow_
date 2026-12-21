@@ -1,0 +1,9 @@
+ProductCode,Record_Count,Unique_Categories,Categories,Mapping_Status
+AWSDataTransfer,5,1,Data Transfer,CONSISTENT
+AWSGlue,9,1,AWS Glue,CONSISTENT
+AWSQueueService,4,1,API Request,CONSISTENT
+AWSSecretsManager,8,1,API Request,CONSISTENT
+AmazonS3,93,3,API Request | Data Transfer | Storage,INCONSISTENT
+AmazonSNS,4,1,API Request,CONSISTENT
+PaymentCryptography,7,1,API Request,CONSISTENT
+awskms,5,1,API Request,CONSISTENT

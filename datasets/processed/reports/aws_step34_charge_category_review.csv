@@ -1,0 +1,4 @@
+ChargeCategory,Record_Count,BilledCost_Total,EffectiveCost_Total,Matching_Records,Mismatching_Records,Missing_EffectiveCost
+Credit,27,-0.0011796111,-0.0011796111,27,0,0
+Tax,23,0.0,0.0,23,0,0
+Usage,113,0.0011796109000000003,0.0011796109000000003,113,0,0

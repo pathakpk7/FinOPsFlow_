@@ -1,0 +1,29 @@
+ProductCode,ProductServiceCode,ProductFamily,ProductUsageType,ProductOperation,ProductLocation,ServiceCategory,Candidate_Category,Mapping_Decision
+AWSDataTransfer,,,,,,,Data Transfer,CANDIDATE_REQUIRES_SEMANTIC_APPROVAL
+AWSDataTransfer,,,,,,,Data Transfer,CANDIDATE_REQUIRES_SEMANTIC_APPROVAL
+AWSDataTransfer,,,,,,,Data Transfer,CANDIDATE_REQUIRES_SEMANTIC_APPROVAL
+AWSDataTransfer,,,,,,,Data Transfer,CANDIDATE_REQUIRES_SEMANTIC_APPROVAL
+AWSDataTransfer,,,,,,,Data Transfer,CANDIDATE_REQUIRES_SEMANTIC_APPROVAL
+AWSGlue,,,,,,,AWS Glue,CANDIDATE_REQUIRES_SEMANTIC_APPROVAL
+AWSGlue,,,,,,,AWS Glue,CANDIDATE_REQUIRES_SEMANTIC_APPROVAL
+AWSQueueService,,,,,,,API Request,CANDIDATE_REQUIRES_SEMANTIC_APPROVAL
+AWSQueueService,,,,,,,API Request,CANDIDATE_REQUIRES_SEMANTIC_APPROVAL
+AWSSecretsManager,,,,,,,API Request,CANDIDATE_REQUIRES_SEMANTIC_APPROVAL
+AWSSecretsManager,,,,,,,API Request,CANDIDATE_REQUIRES_SEMANTIC_APPROVAL
+AmazonS3,,,,,,,,UNRESOLVED
+AmazonS3,,,,,,,,UNRESOLVED
+AmazonS3,,,,,,,,UNRESOLVED
+AmazonS3,,,,,,,,UNRESOLVED
+AmazonS3,,,,,,,,UNRESOLVED
+AmazonS3,,,,,,,,UNRESOLVED
+AmazonS3,,,,,,,,UNRESOLVED
+AmazonSNS,,,,,,,API Request,CANDIDATE_REQUIRES_SEMANTIC_APPROVAL
+AmazonSNS,,,,,,,API Request,CANDIDATE_REQUIRES_SEMANTIC_APPROVAL
+PaymentCryptography,,,,,,,API Request,CANDIDATE_REQUIRES_SEMANTIC_APPROVAL
+awskms,,,,,,,API Request,CANDIDATE_REQUIRES_SEMANTIC_APPROVAL
+awskms,,,,,,,API Request,CANDIDATE_REQUIRES_SEMANTIC_APPROVAL
+AmazonS3,AmazonS3,,Global-Bucket-Hrs-FreeTier,GeneralPurposeBuckets,Any,,,UNRESOLVED
+AmazonS3,AmazonS3,,Global-Bucket-Hrs-FreeTier,GeneralPurposeBuckets,Any,,,UNRESOLVED
+AmazonS3,AmazonS3,,Global-Bucket-Hrs-FreeTier,GeneralPurposeBuckets,Any,,,UNRESOLVED
+AmazonS3,AmazonS3,,Global-Bucket-Hrs-FreeTier,GeneralPurposeBuckets,Any,,,UNRESOLVED
+AmazonS3,AmazonS3,,Global-Bucket-Hrs-FreeTier,GeneralPurposeBuckets,Any,,,UNRESOLVED

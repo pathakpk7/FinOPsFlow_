@@ -1,0 +1,2 @@
+FOCUS_Field,Decision,Direct_Candidate_Fields,Explanation,Source_Records,Source_Data_Modified
+PublisherName,UNRESOLVED_NO_DIRECT_SOURCE_FIELD,,"No direct publisher, seller, vendor or manufacturer field exists in the available AWS CUR dataset. PublisherName cannot be populated defensibly from the current source evidence.",163,False
