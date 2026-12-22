@@ -1,0 +1,3 @@
+Comparison_Type,Mismatch_Records,Source_Cost_Total,Reference_Cost_Total,Difference_Total,Average_Absolute_Difference,Maximum_Absolute_Difference
+Actual_BilledCost,10,5.82e-06,3.7e-05,-3.1179999999999996e-05,8.482000000000001e-06,5e-05
+Amortized_EffectiveCost,380,26.77072201768314,65.70507351829343,-38.9343515006103,0.4507662848327476,55.19999

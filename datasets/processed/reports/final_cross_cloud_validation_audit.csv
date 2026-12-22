@@ -1,0 +1,12 @@
+Validation,Result,Details
+Identical FOCUS Schema,PASS,"AWS: 96, Azure: 96"
+AWS Record Count,PASS,"Expected: 163, Actual: 163"
+Azure Record Count,PASS,"Expected: 135253, Actual: 135253"
+AWS Mandatory Field Completeness,PASS,Missing columns: []; Missing values: 0
+Azure Mandatory Field Completeness,PASS,Missing columns: []; Missing values: 0
+AWS Cost Reconciliation,PASS,3 reconciliation checks
+Azure Cost Reconciliation,PASS,3 reconciliation checks
+AWS Provider Identification,PASS,['AWS']
+Azure Provider Identification,PASS,['Microsoft']
+AWS Currency Consistency,PASS,['USD']
+Azure Currency Consistency,PASS,['USD']

@@ -1,0 +1,4 @@
+line_item_line_item_type,ChargeCategory,Record_Count,Total_Cost
+Credit,Credit,27,-0.0011796111000000001
+Tax,Tax,23,0.0
+Usage,Usage,113,0.0011796109

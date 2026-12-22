@@ -1,0 +1,40 @@
+Validation_Section,Validation_Check,Status,Actual_Result,Expected_Result,Remarks
+Structural,Source and transformed record count,PASS,163,163,Every AWS source record should have a corresponding FOCUS output row.
+Mandatory Fields,BilledCost,PASS,163/163 populated,100% populated,All records populated.
+Mandatory Fields,BillingAccountId,PASS,163/163 populated,100% populated,All records populated.
+Mandatory Fields,BillingCurrency,PASS,163/163 populated,100% populated,All records populated.
+Mandatory Fields,BillingPeriodEnd,PASS,163/163 populated,100% populated,All records populated.
+Mandatory Fields,BillingPeriodStart,PASS,163/163 populated,100% populated,All records populated.
+Mandatory Fields,ChargeCategory,PASS,163/163 populated,100% populated,All records populated.
+Mandatory Fields,ChargePeriodEnd,PASS,163/163 populated,100% populated,All records populated.
+Mandatory Fields,ChargePeriodStart,PASS,163/163 populated,100% populated,All records populated.
+Mandatory Fields,EffectiveCost,PASS,163/163 populated,100% populated,All records populated.
+Mandatory Fields,InvoiceIssuerName,PASS,163/163 populated,100% populated,All records populated.
+Mandatory Fields,ProviderName,PASS,163/163 populated,100% populated,All records populated.
+Mandatory Fields,PublisherName,FAIL,0/163 populated,100% populated,Mandatory field contains missing values.
+Mandatory Fields,ServiceCategory,FAIL,0/163 populated,100% populated,Mandatory field contains missing values.
+Mandatory Fields,ServiceName,FAIL,140/163 populated,100% populated,Mandatory field contains missing values.
+Data Types,BillingPeriodStart,PASS,"datetime64[ns, UTC]",DateTime,Date/time data type detected.
+Data Types,BillingPeriodEnd,PASS,"datetime64[ns, UTC]",DateTime,Date/time data type detected.
+Data Types,ChargePeriodStart,PASS,"datetime64[ns, UTC]",DateTime,Date/time data type detected.
+Data Types,ChargePeriodEnd,PASS,"datetime64[ns, UTC]",DateTime,Date/time data type detected.
+Data Types,BilledCost,PASS,float64,Numeric,Numeric data type detected.
+Data Types,EffectiveCost,PASS,float64,Numeric,Numeric data type detected.
+Data Types,ListCost,PASS,float64,Numeric,Numeric data type detected.
+Data Types,ListUnitPrice,PASS,float64,Numeric,Numeric data type detected.
+Data Types,ConsumedQuantity,PASS,float64,Numeric,Numeric data type detected.
+Data Types,PricingQuantity,PASS,float64,Numeric,Numeric data type detected.
+Date Logic,Billing period start and end,PASS,0 invalid records,0 invalid records,Start must precede exclusive end.
+Date Logic,Charge period start and end,PASS,0 invalid records,0 invalid records,Charge period start must precede charge period end.
+Charge Category,Allowed ChargeCategory values,PASS,0,0,Unexpected or missing category values require review.
+Quantity Rules,Credit and Tax consumed quantity rules,PASS,0,0,Category-specific quantity and unit rules.
+Quantity Rules,Tax pricing quantity rules,PASS,0,0,Category-specific quantity and unit rules.
+Quantity Rules,Usage consumed quantity completeness,PASS,0,0,Category-specific quantity and unit rules.
+Currency,BillingCurrency completeness,PASS,1 unique currencies,At least one valid currency and no missing values,Observed currencies: ['USD']
+Cost Validation,BilledCost reconciliation,PASS,163,163,Compare transformed BilledCost against AWS unblended cost.
+Cost Semantics,EffectiveCost completeness,PASS,163/163,All records populated,Completeness check only; semantic equivalence remains unverified.
+Cost Semantics,EffectiveCost semantic mapping,REVIEW,line_item_unblended_cost,Amortized cost after applicable discounts and prepaid purchases,Step 27 uses unblended cost as a candidate. Confirm whether it represents FOCUS EffectiveCost before claiming full compliance.
+Cost Validation,Negative cost preservation,PASS,27,27,Negative credit values must remain signed.
+Traceability,AWS source row identifier,PASS,Unique and populated,Unique source row identifier for every record,Source row identifier supports transformation auditing.
+Currency,BillingCurrency and PricingCurrency consistency,PASS,0,0,Compare only records where both currencies are populated.
+Traceability,Source row preservation,PASS,163,163,No source records were dropped during transformation.

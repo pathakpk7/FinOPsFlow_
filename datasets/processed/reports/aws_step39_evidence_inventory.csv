@@ -1,0 +1,4 @@
+Audit_Area,Evidence_File,File_Exists
+EffectiveCost,aws_step34_effective_cost_decision.csv,True
+PublisherName,aws_step35_publishername_decision.csv,True
+ServiceCategory,aws_step38_servicecategory_final_audit.csv,True

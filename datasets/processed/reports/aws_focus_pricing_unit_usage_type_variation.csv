@@ -1,0 +1,7 @@
+pricing_unit_clean,Record_Count,Usage_Type_Count,Usage_Types
+API Requests,4,2,"APS3-AWSSecretsManagerAPIRequest, EUN1-AWSSecretsManagerAPIRequest"
+Bucket-Mo,5,1,Global-Bucket-Hrs-FreeTier
+GB,28,5,"APS3-DataTransfer-In-Bytes, APS3-DataTransfer-Out-Bytes, APS3-USE1-AWS-In-Bytes, APS3-USE1-AWS-Out-Bytes, DataTransfer-Out-Bytes"
+GB-Mo,3,1,APS3-TimedStorage-ByteHrs
+Request,9,2,"APS3-Catalog-Request, EUN1-Catalog-Request"
+Requests,64,8,"APS3-Requests, APS3-Requests-Annotation-Tier1, APS3-Requests-Tier1, APS3-Requests-Tier2, EUN1-Requests-Tier1, Requests-Tier1, ap-south-1-KMS-Requests, eu-north-1-KMS-Requests"

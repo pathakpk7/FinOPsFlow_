@@ -1,0 +1,8 @@
+pricing_unit,Record_Count,Unique_Rates,Average_Rate,Minimum_Rate,Maximum_Rate
+API Requests,8,1,5e-06,5e-06,5e-06
+Bucket-Mo,5,1,0.0,0.0,0.0
+GB,33,4,0.05528484848484848,0.0,0.1093
+GB-Mo,6,1,0.025000000000000005,0.025,0.025
+Request,9,1,1e-06,1e-06,1e-06
+Requests,79,5,2.087594936708861e-05,4e-07,0.0002
+,23,0,,,

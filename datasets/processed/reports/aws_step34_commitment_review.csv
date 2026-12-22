@@ -1,0 +1,4 @@
+Source_Field,Available,Non_Zero_Records,Decision
+reservation_effective_cost,True,0,NO_NON_ZERO_EVIDENCE
+reservation_amortized_upfront_cost_for_usage,True,0,NO_NON_ZERO_EVIDENCE
+savings_plan_savings_plan_effective_cost,True,0,NO_NON_ZERO_EVIDENCE

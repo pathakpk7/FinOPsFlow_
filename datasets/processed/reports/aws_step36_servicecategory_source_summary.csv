@@ -1,0 +1,4 @@
+Source_Field,Total_Records,Non_Null_Records,Missing_Records,Unique_Values
+product_product_family,163,135,28,4
+product_servicecode,163,140,23,8
+line_item_product_code,163,163,0,8

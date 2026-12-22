@@ -1,0 +1,28 @@
+identity_line_item_id,line_item_line_item_type,line_item_product_code,product_servicecode,line_item_usage_type,line_item_usage_amount,pricing_unit,pricing_public_on_demand_rate,pricing_public_on_demand_cost,pricing_currency,line_item_currency_code,line_item_unblended_cost
+wxsc6ncgoe7ykbexq7f2vsrkcbbkmohxuxhjn6epsh7jgkh5c4oa,Credit,PaymentCryptography,PaymentCryptography,APS3-Requests,0.0,Requests,0.0002000000,0.0,USD,USD,-0.0002
+wxsc6ncgoe7ykbexq7f2vsrkcbbkmohxuxhjn6epsh7jgkh5c4oa,Credit,PaymentCryptography,PaymentCryptography,APS3-Requests,0.0,Requests,0.0002000000,0.0,USD,USD,-0.0002
+wxsc6ncgoe7ykbexq7f2vsrkcbbkmohxuxhjn6epsh7jgkh5c4oa,Credit,PaymentCryptography,PaymentCryptography,APS3-Requests,0.0,Requests,0.0002000000,0.0,USD,USD,-0.0004
+ik76yjooqpatchydvf3dpno4qmtzit5wqhr3uhdwwuyj3adfypta,Credit,AWSDataTransfer,AWSDataTransfer,APS3-USE1-AWS-Out-Bytes,0.0,GB,0.0860000000,0.0,USD,USD,-2.49e-08
+ik76yjooqpatchydvf3dpno4qmtzit5wqhr3uhdwwuyj3adfypta,Credit,AWSDataTransfer,AWSDataTransfer,APS3-USE1-AWS-Out-Bytes,0.0,GB,0.0860000000,0.0,USD,USD,-7.48e-08
+ik76yjooqpatchydvf3dpno4qmtzit5wqhr3uhdwwuyj3adfypta,Credit,AWSDataTransfer,AWSDataTransfer,APS3-USE1-AWS-Out-Bytes,0.0,GB,0.0860000000,0.0,USD,USD,-7.48e-08
+ik76yjooqpatchydvf3dpno4qmtzit5wqhr3uhdwwuyj3adfypta,Credit,AWSDataTransfer,AWSDataTransfer,APS3-USE1-AWS-Out-Bytes,0.0,GB,0.0860000000,0.0,USD,USD,-7.48e-08
+ik76yjooqpatchydvf3dpno4qmtzit5wqhr3uhdwwuyj3adfypta,Credit,AWSDataTransfer,AWSDataTransfer,APS3-USE1-AWS-Out-Bytes,0.0,GB,0.0860000000,0.0,USD,USD,-2.49e-08
+33juass3qkq2m5tbsbixqz32gms22xtefycbe3bbq53pxol5ns7q,Credit,AmazonS3,AmazonS3,APS3-TimedStorage-ByteHrs,0.0,GB-Mo,0.0250000000,0.0,USD,USD,-4.48e-08
+33juass3qkq2m5tbsbixqz32gms22xtefycbe3bbq53pxol5ns7q,Credit,AmazonS3,AmazonS3,APS3-TimedStorage-ByteHrs,0.0,GB-Mo,0.0250000000,0.0,USD,USD,-4.58e-08
+33juass3qkq2m5tbsbixqz32gms22xtefycbe3bbq53pxol5ns7q,Credit,AmazonS3,AmazonS3,APS3-TimedStorage-ByteHrs,0.0,GB-Mo,0.0250000000,0.0,USD,USD,-4.63e-08
+cykjo22lugcj5ufwfdearmgk3srabnne3pyxgkfs4psb33j7acfa,Credit,AmazonS3,AmazonS3,APS3-Requests-Tier2,0.0,Requests,0.0000004000,0.0,USD,USD,-8e-06
+cykjo22lugcj5ufwfdearmgk3srabnne3pyxgkfs4psb33j7acfa,Credit,AmazonS3,AmazonS3,APS3-Requests-Tier2,0.0,Requests,0.0000004000,0.0,USD,USD,-1.2e-06
+6qohwqewtmfgu77am34yd5bhltrkapvkua5wnlaezamhepxl4vsq,Credit,AmazonS3,AmazonS3,APS3-Requests-Tier1,0.0,Requests,0.0000050000,0.0,USD,USD,-9e-05
+6qohwqewtmfgu77am34yd5bhltrkapvkua5wnlaezamhepxl4vsq,Credit,AmazonS3,AmazonS3,APS3-Requests-Tier1,0.0,Requests,0.0000050000,0.0,USD,USD,-1.5e-05
+6qohwqewtmfgu77am34yd5bhltrkapvkua5wnlaezamhepxl4vsq,Credit,AmazonS3,AmazonS3,APS3-Requests-Tier1,0.0,Requests,0.0000050000,0.0,USD,USD,-6.5e-05
+6qohwqewtmfgu77am34yd5bhltrkapvkua5wnlaezamhepxl4vsq,Credit,AmazonS3,AmazonS3,APS3-Requests-Tier1,0.0,Requests,0.0000050000,0.0,USD,USD,-5e-05
+6qohwqewtmfgu77am34yd5bhltrkapvkua5wnlaezamhepxl4vsq,Credit,AmazonS3,AmazonS3,APS3-Requests-Tier1,0.0,Requests,0.0000050000,0.0,USD,USD,-4.5e-05
+6qohwqewtmfgu77am34yd5bhltrkapvkua5wnlaezamhepxl4vsq,Credit,AmazonS3,AmazonS3,APS3-Requests-Tier1,0.0,Requests,0.0000050000,0.0,USD,USD,-1.5e-05
+ytonr7kodtsfcrfu6rqfcuig46lz4w6wi6kxk4pvlaojcgpeoueq,Credit,AmazonS3,AmazonS3,EUN1-Requests-Tier1,0.0,Requests,0.0000050000,0.0,USD,USD,-2.5e-05
+ytonr7kodtsfcrfu6rqfcuig46lz4w6wi6kxk4pvlaojcgpeoueq,Credit,AmazonS3,AmazonS3,EUN1-Requests-Tier1,0.0,Requests,0.0000050000,0.0,USD,USD,-2e-05
+i5kaidz42z47sv5kydngbndxii7ijfh3aogtfwte3672id23ldra,Credit,AmazonS3,AmazonS3,Requests-Tier1,0.0,Requests,0.0000050000,0.0,USD,USD,-2e-05
+yvwqzkzdpayoryu2vzkdpn2gljloqhc6cl4swhysgocwzs4qrd4q,Credit,AmazonS3,AmazonS3,APS3-Requests-Annotation-Tier1,0.0,Requests,0.0000050000,0.0,USD,USD,-5e-06
+5o2irjtxsum7amrzrttdj4nsgawirixkwvkoag5tine65mlrnsyq,Credit,AWSSecretsManager,AWSSecretsManager,APS3-AWSSecretsManagerAPIRequest,0.0,API Requests,0.0000050000,0.0,USD,USD,-5e-06
+5o2irjtxsum7amrzrttdj4nsgawirixkwvkoag5tine65mlrnsyq,Credit,AWSSecretsManager,AWSSecretsManager,APS3-AWSSecretsManagerAPIRequest,0.0,API Requests,0.0000050000,0.0,USD,USD,-5e-06
+nj57qipwdkx23qtmxt3yiydsjoln3jqcmftlesuds6kghe3hzeha,Credit,AWSSecretsManager,AWSSecretsManager,EUN1-AWSSecretsManagerAPIRequest,0.0,API Requests,0.0000050000,0.0,USD,USD,-5e-06
+nj57qipwdkx23qtmxt3yiydsjoln3jqcmftlesuds6kghe3hzeha,Credit,AWSSecretsManager,AWSSecretsManager,EUN1-AWSSecretsManagerAPIRequest,0.0,API Requests,0.0000050000,0.0,USD,USD,-5e-06

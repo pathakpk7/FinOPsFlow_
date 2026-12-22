@@ -1,0 +1,25 @@
+Dataset,Column,Total_Rows,Missing_Count,Missing_Percentage
+Azure Actual Cost,AvailabilityZone,135253,135253,100.0
+Azure Actual Cost,InvoiceSectionId,135253,135253,100.0
+Azure Actual Cost,ServiceInfo1,135253,135253,100.0
+Azure Amortized Cost,AvailabilityZone,135271,135271,100.0
+Azure Amortized Cost,InvoiceSectionId,135271,135271,100.0
+Azure Amortized Cost,ServiceInfo1,135271,135271,100.0
+Azure FOCUS,ChargeClass,135272,135272,100.0
+Azure FOCUS,x_BilledCostInUsd,135272,135272,100.0
+Azure FOCUS,x_ContractedCostInUsd,135272,135272,100.0
+Azure FOCUS,x_CustomerId,135272,135272,100.0
+Azure FOCUS,x_CustomerName,135272,135272,100.0
+Azure FOCUS,x_EffectiveCostInUsd,135272,135272,100.0
+Azure FOCUS,x_InvoiceId,135272,135272,100.0
+Azure FOCUS,x_InvoiceIssuerId,135272,135272,100.0
+Azure FOCUS,x_ListCostInUsd,135272,135272,100.0
+Azure FOCUS,x_PartnerCreditApplied,135272,135272,100.0
+Azure FOCUS,x_PartnerCreditRate,135272,135272,100.0
+Azure FOCUS,x_ResellerId,135272,135272,100.0
+Azure FOCUS,x_ResellerName,135272,135272,100.0
+Azure FOCUS,x_ServicePeriodEnd,135272,135272,100.0
+Azure FOCUS,x_ServicePeriodStart,135272,135272,100.0
+Azure FOCUS,x_SkuServiceFamily,135272,135272,100.0
+Azure FOCUS,x_SkuTier,135272,135272,100.0
+FOCUS Sample,ChargeClass,100000,100000,100.0

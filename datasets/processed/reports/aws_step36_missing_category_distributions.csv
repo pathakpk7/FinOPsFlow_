@@ -1,0 +1,12 @@
+Source_Field,Source_Value,Record_Count
+product_product_family,<MISSING>,28
+product_servicecode,<MISSING>,23
+product_servicecode,AmazonS3,5
+line_item_product_code,AmazonS3,12
+line_item_product_code,AWSDataTransfer,5
+line_item_product_code,AWSQueueService,2
+line_item_product_code,AWSGlue,2
+line_item_product_code,AWSSecretsManager,2
+line_item_product_code,AmazonSNS,2
+line_item_product_code,awskms,2
+line_item_product_code,PaymentCryptography,1

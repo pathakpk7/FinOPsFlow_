@@ -1,0 +1,15 @@
+FOCUS_Field,Total_Records,Populated_Records,Missing_Records,Completeness_Percent,Status,Details
+BilledCost,163,163,0,100.0,PASS,Mandatory field completeness.
+BillingAccountId,163,163,0,100.0,PASS,Mandatory field completeness.
+BillingCurrency,163,163,0,100.0,PASS,Mandatory field completeness.
+BillingPeriodEnd,163,163,0,100.0,PASS,Mandatory field completeness.
+BillingPeriodStart,163,163,0,100.0,PASS,Mandatory field completeness.
+ChargeCategory,163,163,0,100.0,PASS,Mandatory field completeness.
+ChargePeriodEnd,163,163,0,100.0,PASS,Mandatory field completeness.
+ChargePeriodStart,163,163,0,100.0,PASS,Mandatory field completeness.
+EffectiveCost,163,163,0,100.0,PASS,Mandatory field completeness.
+InvoiceIssuerName,163,163,0,100.0,PASS,Mandatory field completeness.
+ProviderName,163,163,0,100.0,PASS,Mandatory field completeness.
+PublisherName,163,0,163,0.0,FAIL,Mandatory field completeness.
+ServiceCategory,163,135,28,82.82,FAIL,Mandatory field completeness.
+ServiceName,163,163,0,100.0,PASS,Mandatory field completeness.

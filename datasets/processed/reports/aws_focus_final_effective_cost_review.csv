@@ -1,0 +1,2 @@
+FOCUS_Field,AWS_Source_Field,Numerical_Matches,Total_Records,Semantic_Status,Reason
+EffectiveCost,line_item_unblended_cost,163,163,REVIEW_REQUIRED,Numerical equality does not independently establish semantic equivalence to FOCUS EffectiveCost.

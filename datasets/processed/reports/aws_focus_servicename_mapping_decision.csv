@@ -1,0 +1,5 @@
+FOCUS_Field,AWS_Source_Field,Mapping_Type,Validation_Status,Evidence,Recommendation,Limitation
+ServiceName,Extracted_product_name,Candidate,PENDING_SEMANTIC_VALIDATION,Product names extracted successfully in all 163 records.,Evaluate as the human-readable service-name candidate.,Confirm compatibility with the FOCUS ServiceName definition.
+ServiceName,Extracted_servicename,Candidate,PENDING_COMPLETENESS_REVIEW,A separate servicename metadata key exists in the product field.,Investigate its populated values and relationship with product_name.,Do not assume it is equivalent to product_name.
+ServiceName,line_item_product_code,Alternative candidate,CONDITIONAL,Product code is populated in all 163 records.,Retain as a product identifier and compare against human-readable product names.,Product codes are not human-readable service names.
+ServiceName,product_servicecode,Alternative candidate,CONDITIONAL,Service code is populated in 140 records.,Retain as a separate service-classification attribute.,S3 records demonstrate that product and service codes can identify different things.

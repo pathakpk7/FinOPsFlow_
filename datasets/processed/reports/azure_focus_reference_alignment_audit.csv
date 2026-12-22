@@ -1,0 +1,7 @@
+Section,Dataset,Record_Count,Unique_Keys,Duplicate_Key_Records,Key_Uniqueness,Comparison,Common_Keys,Source_Only_Keys,Reference_Only_Keys
+KEY_UNIQUENESS,Actual,135253.0,730.0,134523.0,DUPLICATE_KEYS_PRESENT,,,,
+KEY_UNIQUENESS,Amortized,135271.0,730.0,134541.0,DUPLICATE_KEYS_PRESENT,,,,
+KEY_UNIQUENESS,FOCUS_Reference,135272.0,697.0,134575.0,DUPLICATE_KEYS_PRESENT,,,,
+RECORD_COVERAGE,,,,,,Actual_vs_Reference,0.0,730.0,697.0
+RECORD_COVERAGE,,,,,,Amortized_vs_Reference,0.0,730.0,697.0
+RECORD_COVERAGE,,,,,,Actual_vs_Amortized,729.0,1.0,1.0

@@ -1,0 +1,8 @@
+pricing_unit_clean,Record_Count,Unique_Usage_Types,Usage_Types,Average_Usage_Quantity,Minimum_Usage_Quantity,Maximum_Usage_Quantity,Average_Rate,Total_ListCost
+API Requests,8,2,"APS3-AWSSecretsManagerAPIRequest, EUN1-AWSSecretsManagerAPIRequest",0.5,0.0,1.0,5e-06,2e-05
+Bucket-Mo,5,1,Global-Bucket-Hrs-FreeTier,0.001344086,0.001344086,0.001344086,0.0,0.0
+GB,33,5,"APS3-DataTransfer-In-Bytes, APS3-DataTransfer-Out-Bytes, APS3-USE1-AWS-In-Bytes, APS3-USE1-AWS-Out-Bytes, DataTransfer-Out-Bytes",1.9214890909090908e-05,0.0,0.0001519089,0.05528484848484848,1.1655e-06
+GB-Mo,6,1,APS3-TimedStorage-ByteHrs,9.109e-07,0.0,1.8454e-06,0.025000000000000005,1.367e-07
+Request,9,2,"APS3-Catalog-Request, EUN1-Catalog-Request",2.0,1.0,3.0,1e-06,1.8e-05
+Requests,79,8,"APS3-Requests, APS3-Requests-Annotation-Tier1, APS3-Requests-Tier1, APS3-Requests-Tier2, EUN1-Requests-Tier1, Requests-Tier1, ap-south-1-KMS-Requests, eu-north-1-KMS-Requests",1.3924050632911393,0.0,6.0,2.087594936708861e-05,0.0011778000000000001
+,23,19,"APS3-AWSSecretsManagerAPIRequest, APS3-Catalog-Request, APS3-DataTransfer-In-Bytes, APS3-DataTransfer-Out-Bytes, APS3-Requests, APS3-Requests-Annotation-Tier1, APS3-Requests-Tier1, APS3-Requests-Tier2, APS3-TimedStorage-ByteHrs, APS3-USE1-AWS-In-Bytes, APS3-USE1-AWS-Out-Bytes, DataTransfer-Out-Bytes, EUN1-AWSSecretsManagerAPIRequest, EUN1-Catalog-Request, EUN1-Requests-Tier1, Global-Bucket-Hrs-FreeTier, Requests-Tier1, ap-south-1-KMS-Requests, eu-north-1-KMS-Requests",1.0,1.0,1.0,,0.0

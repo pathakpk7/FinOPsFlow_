@@ -1,0 +1,63 @@
+# Azure DuckDB Integration – Validation Report
+
+**Project:** FinOpsFlow – Cloud Cost Intelligence & Unit Economics Engine  
+**Module:** Azure DuckDB Integration  
+**Validation Date:** 17 December 2026
+
+## 1. Overview
+Azure reservation Parquet datasets were successfully loaded into DuckDB using the Azure DuckDB loader.
+
+## 2. Table Validation
+
+| Table Name | Expected Rows | Actual Rows | Status |
+|---|---:|---:|---|
+| azure_billing | 524 | 524 | PASS |
+| azure_reservation_details | 473 | 473 | PASS |
+| azure_reservation_recommendations | 46 | 46 | PASS |
+| azure_reservation_transactions | 5 | 5 | PASS |
+
+## 3. Transaction Data Validation
+
+The following important transaction columns were checked:
+
+- Amount: 5 values present
+- Currency: 5 values present
+- Quantity: 5 values present
+- EventType: 5 values present
+
+**Status: PASS**
+
+## 4. Duplicate Record Validation
+
+- Total transaction records: 5
+- Unique transaction records: 5
+- Exact duplicate records: 0
+- Repeated ReservationOrderId: 1
+
+The repeated ReservationOrderId belongs to two different events: Purchase and Cancel.
+
+Therefore, it is not classified as an exact duplicate transaction.
+
+Status: PASS
+
+## 5. Purchase and Cancel Validation
+
+| Event Type | Records | Total Amount |
+|---|---:|---:|
+| Purchase | 4 | 38.08 USD |
+| Cancel | 1 | -1.80 USD |
+
+The Purchase and Cancel events were verified separately. The negative Cancel amount is preserved as recorded in the source data.
+
+## 6. Final Result
+
+- Azure DuckDB loader executed successfully.
+- Three reservation tables were created successfully.
+- All expected row counts were verified.
+- Important transaction fields were checked.
+- No exact duplicate transaction records were found.
+- Repeated ReservationOrderId was investigated and explained.
+
+Overall Status: PASSED
+
+Note: This report covers the checks listed above. It does not represent complete validation of every Azure billing field.

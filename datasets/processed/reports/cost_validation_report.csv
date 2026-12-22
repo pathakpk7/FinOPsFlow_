@@ -1,0 +1,16 @@
+Dataset,Cost_Column,Negative_Values,Zero_Values,Positive_Values,Total_Valid_Values,Total_Cost,Minimum_Cost,Maximum_Cost
+AWS_CUR,line_item_blended_cost,27,73,63,163,-2.0000000002076733e-10,-0.0004,0.0002
+AWS_CUR,line_item_net_unblended_cost,0,0,0,0,0.0,,
+AWS_CUR,line_item_normalized_usage_amount,0,163,0,163,0.0,0.0,0.0
+AWS_CUR,line_item_unblended_cost,27,73,63,163,-2.0000000002076733e-10,-0.0004,0.0002
+AWS_CUR,line_item_usage_amount,0,27,136,163,155.0073599868,0.0,6.0
+AWS_CUR,pricing_public_on_demand_cost,0,69,94,163,0.0012171022,0.0,0.0002
+AWS_CUR,reservation_amortized_upfront_cost_for_usage,0,163,0,163,0.0,0.0,0.0
+AWS_CUR,reservation_effective_cost,0,163,0,163,0.0,0.0,0.0
+AWS_CUR,reservation_net_amortized_upfront_cost_for_usage,0,0,0,0,0.0,,
+AWS_CUR,reservation_net_effective_cost,0,0,0,0,0.0,,
+AWS_CUR,savings_plan_net_savings_plan_effective_cost,0,0,0,0,0.0,,
+AWS_CUR,savings_plan_savings_plan_effective_cost,0,163,0,163,0.0,0.0,0.0
+CLOUD_COST_USAGE,usage_amount,0,0,66427,66427,171787781.891,0.624,57696.528
+CLOUD_COST_USAGE,unit_cost,0,0,66427,66427,31735.267080999998,1.7e-05,6.485751
+CLOUD_COST_USAGE,cost,0,0,66427,66427,926159.0133000001,0.0162,374.9606

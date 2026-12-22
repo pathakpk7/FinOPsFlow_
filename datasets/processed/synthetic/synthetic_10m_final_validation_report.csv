@@ -1,0 +1,15 @@
+Validation,Result,Expected,Status
+Total record count,10000000.0,10000000,PASS
+Unified column count,24.0,24,PASS
+AWS record count,5000000.0,5000000,PASS
+Azure record count,5000000.0,5000000,PASS
+Missing values: BillingAccountId,0.0,0,PASS
+Missing values: BillingCurrency,0.0,0,PASS
+Missing values: BilledCost,0.0,0,PASS
+Missing values: EffectiveCost,0.0,0,PASS
+Missing values: ProviderName,0.0,0,PASS
+Missing values: ServiceName,0.0,0,PASS
+Missing values: ChargeCategory,0.0,0,PASS
+Missing values: SyntheticRecord,0.0,0,PASS
+Cost reconciliation: Amazon Web Services,0.0,0,PASS
+Cost reconciliation: Microsoft Azure,0.0,0,PASS

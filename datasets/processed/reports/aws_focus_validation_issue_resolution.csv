@@ -1,0 +1,5 @@
+FOCUS_Field,Previous_Missing_Records,Current_Missing_Records,Status,Resolution
+ServiceName,23,163,REQUIRES_SOURCE_REVIEW,Service and product metadata fallback applied.
+PublisherName,163,163,UNRESOLVED,Extracted only from explicit publisher/vendor metadata. No unsupported default value assigned.
+ServiceCategory,163,163,UNRESOLVED,Extracted only from explicit service category/family metadata. No unsupported taxonomy assigned.
+EffectiveCost,0,0,PROJECT_MAPPING_APPLIED_SEMANTIC_REVIEW_REQUIRED,Project-specified UnblendedCost candidate retained. Semantic equivalence must be reviewed before claiming full FOCUS compliance.

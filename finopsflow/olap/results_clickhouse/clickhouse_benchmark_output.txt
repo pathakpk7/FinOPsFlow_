@@ -1,0 +1,80 @@
+==============================================================================
+ClickHouse benchmark (SYNTHETIC dataset)
+==============================================================================
+ClickHouse server version: 27.1.1.1592
+  max_threads = auto(8)
+  max_memory_usage = 0
+  use_query_cache = 0
+  use_uncompressed_cache = 0
+  max_block_size = 65409
+  CPU: 11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz (8 logical cores), RAM: 3.7 GB
+
+Loading aws_azure_focus_aligned_10m.parquet into finopsflow_billing (MergeTree, ORDER BY tuple()) ...
+  loaded in 16.4 s
+
+Rows in finopsflow_billing: 10,000,000  (expected 10,000,000) -> ALL RECORDS LOADED
+Rows in the source Parquet file: 10,000,000 -> matches
+
+Table schema (SHOW CREATE TABLE):
+CREATE TABLE default.finopsflow_billing
+(
+    `BillingAccountId` Nullable(String),
+    `SubAccountId` Nullable(String),
+    `BillingPeriodStart` Nullable(DateTime64(9, 'UTC')),
+    `BillingPeriodEnd` Nullable(DateTime64(9, 'UTC')),
+    `ChargePeriodStart` Nullable(DateTime64(9, 'UTC')),
+    `ChargePeriodEnd` Nullable(DateTime64(9, 'UTC')),
+    `BillingCurrency` Nullable(String),
+    `ChargeCategory` Nullable(String),
+    `BilledCost` Nullable(Float64),
+    `EffectiveCost` Nullable(Float64),
+    `ProviderName` Nullable(String),
+    `PublisherName` Nullable(String),
+    `InvoiceIssuerName` Nullable(String),
+    `ServiceName` Nullable(String),
+    `ServiceCategory` Nullable(String),
+    `ResourceId` Nullable(String),
+    `ResourceName` Nullable(String),
+    `RegionId` Nullable(String),
+    `ResourceType` Nullable(String),
+    `PricingQuantity` Nullable(Float64),
+    `PricingUnit` Nullable(String),
+    `ListUnitPrice` Nullable(Float64),
+    `SyntheticRecord` Nullable(Bool),
+    `DataSource` Nullable(String)
+)
+ENGINE = MergeTree
+ORDER BY tuple()
+SETTINGS index_granularity = 8192
+
+Storage: 10,000,000 rows in 12 part(s), 254.9 MB compressed, 4,275.0 MB uncompressed
+
+Benchmark query:
+SELECT
+    toStartOfMonth(BillingPeriodStart) AS BillingMonth,
+    SUM(EffectiveCost) AS TotalEffectiveCost
+FROM finopsflow_billing
+GROUP BY BillingMonth
+ORDER BY BillingMonth;
+WARNING: could not drop the OS page cache.
+
+run  type      server s   wall s     rows read  MB read
+1    cold        0.4138   0.4209    10,000,000    152.6
+2    warm        0.2370   0.2396    10,000,000    152.6
+3    warm        0.2390   0.2409    10,000,000    152.6
+4    warm        0.4171   0.4186    10,000,000    152.6
+5    warm        0.1713   0.1727    10,000,000    152.6
+6    warm        0.1697   0.1710    10,000,000    152.6
+7    warm        0.2074   0.2085    10,000,000    152.6
+8    warm        0.1748   0.1762    10,000,000    152.6
+9    warm        0.1811   0.1840    10,000,000    152.6
+10   warm        0.1638   0.1652    10,000,000    152.6
+
+Query result (monthly EffectiveCost):
+BillingMonth        TotalEffectiveCost
+2026-12-01               16,466,659.87
+
+Summary (server-reported execution time):
+  cold / first run : 0.4138 s -> under 1 second
+  warm runs        : min 0.1638, median 0.1811, max 0.4171 s -> median under 1 second
+  all 10,000,000 rows scanned: yes

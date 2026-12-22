@@ -1,0 +1,52 @@
+Provider,Check,Result,Details
+AWS,BilledCost_Availability,PASS,Column available: True
+AWS,BilledCost_Completeness,PASS,0 missing values
+AWS,BillingAccountId_Availability,PASS,Column available: True
+AWS,BillingAccountId_Completeness,PASS,0 missing values
+AWS,BillingCurrency_Availability,PASS,Column available: True
+AWS,BillingCurrency_Completeness,PASS,0 missing values
+AWS,BillingPeriodStart_Availability,PASS,Column available: True
+AWS,BillingPeriodStart_Completeness,PASS,0 missing values
+AWS,BillingPeriodEnd_Availability,PASS,Column available: True
+AWS,BillingPeriodEnd_Completeness,PASS,0 missing values
+AWS,ChargeCategory_Availability,PASS,Column available: True
+AWS,ChargeCategory_Completeness,PASS,0 missing values
+AWS,ChargePeriodStart_Availability,PASS,Column available: True
+AWS,ChargePeriodStart_Completeness,PASS,0 missing values
+AWS,ChargePeriodEnd_Availability,PASS,Column available: True
+AWS,ChargePeriodEnd_Completeness,PASS,0 missing values
+AWS,EffectiveCost_Availability,PASS,Column available: True
+AWS,EffectiveCost_Completeness,PASS,0 missing values
+AWS,ProviderName_Availability,PASS,Column available: True
+AWS,ProviderName_Completeness,PASS,0 missing values
+AWS,ServiceName_Availability,PASS,Column available: True
+AWS,ServiceName_Completeness,PASS,0 missing values
+AWS,BilledCost_Numeric,PASS,Data type: float64
+AWS,EffectiveCost_Numeric,PASS,Data type: float64
+AWS,Record_Count_Preservation,PASS,"Expected: 163, Actual: 163"
+Azure,BilledCost_Availability,PASS,Column available: True
+Azure,BilledCost_Completeness,PASS,0 missing values
+Azure,BillingAccountId_Availability,PASS,Column available: True
+Azure,BillingAccountId_Completeness,PASS,0 missing values
+Azure,BillingCurrency_Availability,PASS,Column available: True
+Azure,BillingCurrency_Completeness,PASS,0 missing values
+Azure,BillingPeriodStart_Availability,PASS,Column available: True
+Azure,BillingPeriodStart_Completeness,PASS,0 missing values
+Azure,BillingPeriodEnd_Availability,PASS,Column available: True
+Azure,BillingPeriodEnd_Completeness,PASS,0 missing values
+Azure,ChargeCategory_Availability,PASS,Column available: True
+Azure,ChargeCategory_Completeness,PASS,0 missing values
+Azure,ChargePeriodStart_Availability,PASS,Column available: True
+Azure,ChargePeriodStart_Completeness,PASS,0 missing values
+Azure,ChargePeriodEnd_Availability,PASS,Column available: True
+Azure,ChargePeriodEnd_Completeness,PASS,0 missing values
+Azure,EffectiveCost_Availability,PASS,Column available: True
+Azure,EffectiveCost_Completeness,PASS,0 missing values
+Azure,ProviderName_Availability,PASS,Column available: True
+Azure,ProviderName_Completeness,PASS,0 missing values
+Azure,ServiceName_Availability,PASS,Column available: True
+Azure,ServiceName_Completeness,PASS,0 missing values
+Azure,BilledCost_Numeric,PASS,Data type: float64
+Azure,EffectiveCost_Numeric,PASS,Data type: float64
+Azure,Record_Count_Preservation,PASS,"Expected: 135253, Actual: 135253"
+Cross-Cloud,Identical_FOCUS_Schema,PASS,"AWS: 96, Azure: 96"

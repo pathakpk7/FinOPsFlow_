@@ -1,0 +1,4 @@
+FOCUS_Field,AWS_Source,Total_Records,Populated_Records,Missing_Records,Completeness_Percent,Transformation
+ServiceName,product.product_name,163,163,0,100.0,Direct extraction from nested AWS product metadata
+ServiceCategory,product_product_family,163,135,28,82.82,Direct source-field mapping; missing values preserved
+PublisherName,No identified AWS source field,163,0,163,0.0,Unresolved; NULL retained without assumptions

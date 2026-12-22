@@ -1,0 +1,90 @@
+Dataset,Column,Category,Record_Count
+Azure_Actual,ChargeType,Usage,135252
+Azure_Actual,ChargeType,Purchase,1
+Azure_Actual,PricingModel,OnDemand,134547
+Azure_Actual,PricingModel,Reservation,618
+Azure_Actual,PricingModel,SavingsPlan,66
+Azure_Actual,PricingModel,Spot,22
+Azure_Actual,MeterCategory,Storage,76944
+Azure_Actual,MeterCategory,Microsoft Defender for Cloud,22890
+Azure_Actual,MeterCategory,Bandwidth,11778
+Azure_Actual,MeterCategory,Virtual Network,6785
+Azure_Actual,MeterCategory,Load Balancer,6685
+Azure_Actual,MeterCategory,Virtual Machines,3429
+Azure_Actual,MeterCategory,Azure Data Factory v2,1376
+Azure_Actual,MeterCategory,Azure App Service,988
+Azure_Actual,MeterCategory,SQL Database,899
+Azure_Actual,MeterCategory,Azure Synapse Analytics,381
+Azure_Actual,MeterCategory,SQL Managed Instance,300
+Azure_Actual,MeterCategory,Azure DNS,312
+Azure_Actual,MeterCategory,Insight and Analytics,270
+Azure_Actual,MeterCategory,Event Grid,258
+Azure_Actual,MeterCategory,Azure Database for MySQL,249
+Azure_Actual,MeterCategory,Azure Kubernetes Service,228
+Azure_Actual,MeterCategory,Backup,209
+Azure_Actual,MeterCategory,Key Vault,196
+Azure_Actual,MeterCategory,Log Analytics,185
+Azure_Actual,MeterCategory,Functions,116
+Azure_Actual,MeterCategory,Container Registry,114
+Azure_Actual,MeterCategory,Microsoft Fabric,114
+Azure_Actual,MeterCategory,Container Instances,114
+Azure_Actual,MeterCategory,Application Gateway,114
+Azure_Actual,MeterCategory,VPN Gateway,76
+Azure_Actual,MeterCategory,Service Bus,57
+Azure_Actual,MeterCategory,Logic Apps,54
+Azure_Actual,MeterCategory,Virtual Machines Licenses,39
+Azure_Actual,MeterCategory,Azure Cognitive Search,19
+Azure_Actual,MeterCategory,ExpressRoute,19
+Azure_Actual,MeterCategory,App Configuration,19
+Azure_Actual,MeterCategory,API Management,19
+Azure_Actual,MeterCategory,Azure Monitor,14
+Azure_Actual,MeterCategory,Azure Load Testing,3
+Azure_Actual,ServiceFamily,Compute,135253
+Azure_Actual,PublisherName,Microsoft,134635
+Azure_Actual,PublisherName,nan,618
+Azure_Actual,BillingCurrencyCode,USD,135253
+Azure_Amortized,ChargeType,Usage,135252
+Azure_Amortized,ChargeType,UnusedSavingsPlan,19
+Azure_Amortized,PricingModel,OnDemand,134547
+Azure_Amortized,PricingModel,Reservation,617
+Azure_Amortized,PricingModel,SavingsPlan,85
+Azure_Amortized,PricingModel,Spot,22
+Azure_Amortized,MeterCategory,Storage,76944
+Azure_Amortized,MeterCategory,Microsoft Defender for Cloud,22890
+Azure_Amortized,MeterCategory,Bandwidth,11778
+Azure_Amortized,MeterCategory,Virtual Network,6785
+Azure_Amortized,MeterCategory,Load Balancer,6685
+Azure_Amortized,MeterCategory,Virtual Machines,3428
+Azure_Amortized,MeterCategory,Azure Data Factory v2,1376
+Azure_Amortized,MeterCategory,Azure App Service,988
+Azure_Amortized,MeterCategory,SQL Database,899
+Azure_Amortized,MeterCategory,Azure Synapse Analytics,381
+Azure_Amortized,MeterCategory,SQL Managed Instance,300
+Azure_Amortized,MeterCategory,Azure DNS,312
+Azure_Amortized,MeterCategory,Insight and Analytics,270
+Azure_Amortized,MeterCategory,Event Grid,258
+Azure_Amortized,MeterCategory,Azure Database for MySQL,249
+Azure_Amortized,MeterCategory,Azure Kubernetes Service,228
+Azure_Amortized,MeterCategory,Backup,209
+Azure_Amortized,MeterCategory,Key Vault,196
+Azure_Amortized,MeterCategory,Log Analytics,185
+Azure_Amortized,MeterCategory,Functions,116
+Azure_Amortized,MeterCategory,Microsoft Fabric,114
+Azure_Amortized,MeterCategory,Container Registry,114
+Azure_Amortized,MeterCategory,Container Instances,114
+Azure_Amortized,MeterCategory,Application Gateway,114
+Azure_Amortized,MeterCategory,VPN Gateway,76
+Azure_Amortized,MeterCategory,Service Bus,57
+Azure_Amortized,MeterCategory,Logic Apps,54
+Azure_Amortized,MeterCategory,Virtual Machines Licenses,39
+Azure_Amortized,MeterCategory,Unassigned,19
+Azure_Amortized,MeterCategory,ExpressRoute,19
+Azure_Amortized,MeterCategory,App Configuration,19
+Azure_Amortized,MeterCategory,API Management,19
+Azure_Amortized,MeterCategory,Azure Cognitive Search,19
+Azure_Amortized,MeterCategory,Azure Monitor,14
+Azure_Amortized,MeterCategory,Azure Load Testing,3
+Azure_Amortized,ServiceFamily,Compute,135271
+Azure_Amortized,PublisherName,Microsoft,134635
+Azure_Amortized,PublisherName,nan,636
+Azure_Amortized,BillingCurrencyCode,USD,135271

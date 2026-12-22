@@ -1,0 +1,7 @@
+Source_Field,Available,Non_Null_Records,Matching_Records,Mismatching_Records,Source_Total,Assessment
+line_item_unblended_cost,True,163,163,0,-2.0000000002076733e-10,VALUE_MATCH
+line_item_blended_cost,True,163,163,0,-2.0000000002076733e-10,VALUE_MATCH
+line_item_net_unblended_cost,True,0,0,0,0.0,VALUE_DIFFERENCE_OR_INCOMPLETE
+reservation_effective_cost,True,163,73,90,0.0,VALUE_DIFFERENCE_OR_INCOMPLETE
+reservation_amortized_upfront_cost_for_usage,True,163,73,90,0.0,VALUE_DIFFERENCE_OR_INCOMPLETE
+savings_plan_savings_plan_effective_cost,True,163,73,90,0.0,VALUE_DIFFERENCE_OR_INCOMPLETE

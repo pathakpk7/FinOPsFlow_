@@ -1,0 +1,2 @@
+Total_AWS_Records,Missing_Before,Candidate_Mappings,Unresolved_Records,Inconsistent_Product_Codes,Missing_After,Automatic_Mapping_Applied,Final_Status
+163,28,16,12,1,28,False,SEMANTIC_APPROVAL_REQUIRED

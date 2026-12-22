@@ -1,0 +1,8 @@
+Report,Exists,Rows,Columns,File_Size_KB
+combined_schema_report.csv,True,127,5,6.21
+missing_value_report.csv,True,127,5,6.2
+duplicate_analysis_report.csv,True,2,5,0.12
+numerical_summary_report.csv,True,38,7,2.64
+cost_validation_report.csv,True,15,9,1.16
+date_validation_report.csv,True,10,6,0.72
+aws_identity_interval_report.csv,True,163,5,16.78

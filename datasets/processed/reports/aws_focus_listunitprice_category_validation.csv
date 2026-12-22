@@ -1,0 +1,4 @@
+ChargeCategory,Record_Count,Non_Null_Rates,Missing_Rates,Negative_Rates,Zero_Rates,Positive_Rates,Unique_Rates,Minimum_Rate,Maximum_Rate
+Credit,27,27,0,0,0,27,5,4e-07,0.086
+Tax,23,0,23,0,0,0,0,,
+Usage,113,113,0,0,19,94,11,0.0,0.1093

@@ -1,0 +1,22 @@
+Record_Index,ProductCode,UsageType,Applied_ServiceCategory
+0,AWSDataTransfer,APS3-DataTransfer-In-Bytes,Data Transfer
+1,AWSDataTransfer,APS3-DataTransfer-Out-Bytes,Data Transfer
+2,AWSDataTransfer,APS3-USE1-AWS-In-Bytes,Data Transfer
+3,AWSDataTransfer,APS3-USE1-AWS-Out-Bytes,Data Transfer
+4,AWSDataTransfer,DataTransfer-Out-Bytes,Data Transfer
+5,AWSGlue,APS3-Catalog-Request,AWS Glue
+6,AWSGlue,EUN1-Catalog-Request,AWS Glue
+7,AWSQueueService,APS3-Requests-Tier1,API Request
+8,AWSQueueService,EUN1-Requests-Tier1,API Request
+9,AWSSecretsManager,APS3-AWSSecretsManagerAPIRequest,API Request
+10,AWSSecretsManager,EUN1-AWSSecretsManagerAPIRequest,API Request
+11,AmazonS3,APS3-Requests-Annotation-Tier1,API Request
+12,AmazonS3,APS3-Requests-Tier1,API Request
+13,AmazonS3,APS3-Requests-Tier2,API Request
+15,AmazonS3,EUN1-Requests-Tier1,API Request
+17,AmazonS3,Requests-Tier1,API Request
+18,AmazonSNS,APS3-Requests-Tier1,API Request
+19,AmazonSNS,EUN1-Requests-Tier1,API Request
+20,PaymentCryptography,APS3-Requests,API Request
+21,awskms,ap-south-1-KMS-Requests,API Request
+22,awskms,eu-north-1-KMS-Requests,API Request

@@ -1,0 +1,196 @@
+Dataset,Column,Whitespace_Issues,Potential_Case_Variations
+FOCUS Sample,AvailabilityZone,0,0
+FOCUS Sample,BillingAccountName,0,0
+FOCUS Sample,BillingCurrency,0,0
+FOCUS Sample,BillingPeriodEnd,0,0
+FOCUS Sample,BillingPeriodStart,0,0
+FOCUS Sample,ChargeCategory,0,0
+FOCUS Sample,ChargeDescription,0,0
+FOCUS Sample,ChargeFrequency,0,0
+FOCUS Sample,ChargePeriodEnd,0,0
+FOCUS Sample,ChargePeriodStart,0,0
+FOCUS Sample,CommitmentDiscountCategory,0,0
+FOCUS Sample,CommitmentDiscountId,0,0
+FOCUS Sample,CommitmentDiscountStatus,0,0
+FOCUS Sample,CommitmentDiscountType,0,0
+FOCUS Sample,ConsumedUnit,0,0
+FOCUS Sample,InvoiceIssuerName,0,0
+FOCUS Sample,PricingCategory,0,0
+FOCUS Sample,PricingUnit,0,0
+FOCUS Sample,ProviderName,0,0
+FOCUS Sample,PublisherName,0,0
+FOCUS Sample,RegionId,0,0
+FOCUS Sample,RegionName,0,0
+FOCUS Sample,ResourceId,0,1
+FOCUS Sample,ResourceType,0,0
+FOCUS Sample,ServiceCategory,0,0
+FOCUS Sample,ServiceName,0,0
+FOCUS Sample,SkuId,0,0
+FOCUS Sample,SkuPriceId,0,0
+FOCUS Sample,SubAccountName,0,0
+FOCUS Sample,Tags,0,0
+Azure Actual Cost,InvoiceSectionName,0,0
+Azure Actual Cost,AccountName,0,0
+Azure Actual Cost,AccountOwnerId,0,0
+Azure Actual Cost,SubscriptionId,0,0
+Azure Actual Cost,SubscriptionName,0,0
+Azure Actual Cost,ResourceGroup,0,90
+Azure Actual Cost,ResourceLocation,0,0
+Azure Actual Cost,Date,0,0
+Azure Actual Cost,ProductName,0,0
+Azure Actual Cost,MeterCategory,0,0
+Azure Actual Cost,MeterSubCategory,0,0
+Azure Actual Cost,MeterId,0,0
+Azure Actual Cost,MeterName,0,1
+Azure Actual Cost,MeterRegion,0,0
+Azure Actual Cost,UnitOfMeasure,0,0
+Azure Actual Cost,CostCenter,0,2
+Azure Actual Cost,ConsumedService,0,5
+Azure Actual Cost,ResourceId,0,62
+Azure Actual Cost,Tags,0,0
+Azure Actual Cost,OfferId,0,0
+Azure Actual Cost,AdditionalInfo,0,0
+Azure Actual Cost,ServiceInfo2,0,0
+Azure Actual Cost,ResourceName,0,30
+Azure Actual Cost,ProductOrderId,0,0
+Azure Actual Cost,ProductOrderName,0,0
+Azure Actual Cost,PublisherType,0,0
+Azure Actual Cost,PublisherName,0,0
+Azure Actual Cost,ChargeType,0,0
+Azure Actual Cost,Frequency,0,0
+Azure Actual Cost,PricingModel,0,0
+Azure Actual Cost,BillingAccountName,0,0
+Azure Actual Cost,BillingCurrencyCode,0,0
+Azure Actual Cost,BillingPeriodStartDate,0,0
+Azure Actual Cost,BillingPeriodEndDate,0,0
+Azure Actual Cost,BillingProfileName,0,0
+Azure Actual Cost,PartNumber,0,0
+Azure Actual Cost,PlanName,0,1
+Azure Actual Cost,ServiceFamily,0,0
+Azure Actual Cost,CostAllocationRuleName,0,0
+Azure Actual Cost,benefitId,0,0
+Azure Actual Cost,benefitName,0,0
+Azure Amortized Cost,InvoiceSectionName,0,0
+Azure Amortized Cost,AccountName,0,0
+Azure Amortized Cost,AccountOwnerId,0,0
+Azure Amortized Cost,SubscriptionId,0,0
+Azure Amortized Cost,SubscriptionName,0,0
+Azure Amortized Cost,ResourceGroup,0,89
+Azure Amortized Cost,ResourceLocation,0,0
+Azure Amortized Cost,Date,0,0
+Azure Amortized Cost,ProductName,0,0
+Azure Amortized Cost,MeterCategory,0,0
+Azure Amortized Cost,MeterSubCategory,0,0
+Azure Amortized Cost,MeterId,0,0
+Azure Amortized Cost,MeterName,0,1
+Azure Amortized Cost,MeterRegion,0,0
+Azure Amortized Cost,UnitOfMeasure,0,0
+Azure Amortized Cost,CostCenter,0,2
+Azure Amortized Cost,ConsumedService,0,5
+Azure Amortized Cost,ResourceId,0,66
+Azure Amortized Cost,Tags,0,0
+Azure Amortized Cost,OfferId,0,0
+Azure Amortized Cost,AdditionalInfo,0,0
+Azure Amortized Cost,ServiceInfo2,0,0
+Azure Amortized Cost,ResourceName,0,34
+Azure Amortized Cost,PublisherType,0,0
+Azure Amortized Cost,PublisherName,0,0
+Azure Amortized Cost,ChargeType,0,0
+Azure Amortized Cost,Frequency,0,0
+Azure Amortized Cost,PricingModel,0,0
+Azure Amortized Cost,BillingAccountName,0,0
+Azure Amortized Cost,BillingCurrencyCode,0,0
+Azure Amortized Cost,BillingPeriodStartDate,0,0
+Azure Amortized Cost,BillingPeriodEndDate,0,0
+Azure Amortized Cost,BillingProfileName,0,0
+Azure Amortized Cost,PartNumber,0,0
+Azure Amortized Cost,PlanName,0,1
+Azure Amortized Cost,ServiceFamily,0,0
+Azure Amortized Cost,CostAllocationRuleName,0,0
+Azure FOCUS,BillingAccountId,0,0
+Azure FOCUS,BillingAccountName,0,0
+Azure FOCUS,BillingAccountType,0,0
+Azure FOCUS,BillingCurrency,0,0
+Azure FOCUS,BillingPeriodEnd,0,0
+Azure FOCUS,BillingPeriodStart,0,0
+Azure FOCUS,ChargeCategory,0,0
+Azure FOCUS,ChargeDescription,0,0
+Azure FOCUS,ChargeFrequency,0,0
+Azure FOCUS,ChargePeriodEnd,0,0
+Azure FOCUS,ChargePeriodStart,0,0
+Azure FOCUS,ConsumedUnit,0,0
+Azure FOCUS,InvoiceIssuerName,0,0
+Azure FOCUS,PricingCategory,0,0
+Azure FOCUS,PricingUnit,0,0
+Azure FOCUS,ProviderName,0,0
+Azure FOCUS,PublisherName,0,0
+Azure FOCUS,RegionId,0,0
+Azure FOCUS,RegionName,0,0
+Azure FOCUS,ResourceId,0,0
+Azure FOCUS,ResourceName,0,28
+Azure FOCUS,ResourceType,0,0
+Azure FOCUS,ServiceCategory,0,0
+Azure FOCUS,ServiceName,0,0
+Azure FOCUS,SubAccountId,0,0
+Azure FOCUS,SubAccountName,0,0
+Azure FOCUS,SubAccountType,0,0
+Azure FOCUS,Tags,0,0
+Azure FOCUS,x_AccountName,0,0
+Azure FOCUS,x_AccountOwnerId,0,0
+Azure FOCUS,x_BillingAccountName,0,0
+Azure FOCUS,x_BillingExchangeRateDate,0,0
+Azure FOCUS,x_BillingProfileName,0,0
+Azure FOCUS,x_CostAllocationRuleName,0,0
+Azure FOCUS,x_CostCenter,0,2
+Azure FOCUS,x_InvoiceSectionName,0,0
+Azure FOCUS,x_PricingCurrency,0,0
+Azure FOCUS,x_PricingSubcategory,0,0
+Azure FOCUS,x_PricingUnitDescription,0,0
+Azure FOCUS,x_PublisherCategory,0,0
+Azure FOCUS,x_PublisherId,0,0
+Azure FOCUS,x_ResourceGroupName,0,90
+Azure FOCUS,x_ResourceType,0,4
+Azure FOCUS,x_SkuDescription,0,0
+Azure FOCUS,x_SkuDetails,0,0
+Azure FOCUS,x_SkuMeterCategory,0,0
+Azure FOCUS,x_SkuMeterId,0,0
+Azure FOCUS,x_SkuMeterName,0,1
+Azure FOCUS,x_SkuMeterSubcategory,0,0
+Azure FOCUS,x_SkuOfferId,0,0
+Azure FOCUS,x_SkuPartNumber,0,0
+Azure FOCUS,x_SkuRegion,0,0
+Azure Prices,MeterID,0,0
+Azure Prices,MeterName,0,10
+Azure Prices,MeterType,0,0
+Azure Prices,MeterCategory,0,0
+Azure Prices,MeterSubCategory,0,0
+Azure Prices,ServiceFamily,0,0
+Azure Prices,Product,0,0
+Azure Prices,SkuID,0,0
+Azure Prices,ProductID,0,0
+Azure Prices,MeterRegion,0,0
+Azure Prices,UnitOfMeasure,0,0
+Azure Prices,PartNumber,0,0
+Azure Prices,EffectiveStartDate,0,0
+Azure Prices,EffectiveEndDate,0,0
+Azure Prices,CurrencyCode,0,0
+Azure Prices,OfferID,0,0
+Azure Prices,Term,0,0
+Azure Prices,PriceType,0,0
+Cloud Usage,date,0,0
+Cloud Usage,team,0,0
+Cloud Usage,service,0,0
+Cloud Usage,region,0,0
+Cloud Usage,resource_id,0,0
+Cloud Usage,environment,0,0
+Cloud Usage,instance_type,0,0
+Cloud Usage,month,0,0
+Synthetic Billing,project_id,0,0
+Synthetic Billing,usage_start_time,0,0
+Synthetic Billing,service,0,0
+Synthetic Billing,sku,0,0
+Synthetic Billing,region,0,0
+Synthetic Billing,instance,0,0
+Application Usage,EventDate,0,0
+Application Usage,UserID,0,0
+Application Usage,Product,0,0

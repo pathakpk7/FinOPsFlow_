@@ -1,0 +1,3 @@
+line_item_line_item_type,Comparable_Records,Matching_Records,Mismatching_Records,Mean_Absolute_Difference,Maximum_Absolute_Difference
+Credit,27,27,0,0.0,0.0
+Usage,113,113,0,4.271946902834754e-12,4.999999999999714e-11

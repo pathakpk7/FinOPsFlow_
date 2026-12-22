@@ -1,0 +1,3 @@
+Dataset,Source_Records,Standardized_Records,Reference_Columns,Output_Columns,Schema_Order_Match,Missing_Reference_Columns,Output_File
+actual,135253,135253,96,96,True,53,c:\Users\patha\OneDrive\Desktop\FinOPsFlow_\datasets\processed\cleaned\azure_focus_actual_schema_aligned.parquet
+amortized,135271,135271,96,96,True,57,c:\Users\patha\OneDrive\Desktop\FinOPsFlow_\datasets\processed\cleaned\azure_focus_amortized_schema_aligned.parquet

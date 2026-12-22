@@ -8,7 +8,7 @@ Cloud platforms generate billing data in different formats, making it difficult 
 
 ## Project Objectives
 - Collect AWS and Azure billing datasets.
-- Standardize cloud billing information using the FOCUS specification.
+- Standardize cloud cost information using the FOCUS specification.
 - Analyse cloud costs using DuckDB and SQL.
 - Calculate unit economics using usage and cost information.
 - Develop dashboards for cloud cost monitoring.
@@ -16,11 +16,82 @@ Cloud platforms generate billing data in different formats, making it difficult 
 
 ## Technologies
 - Python
+- Pandas
+- PyArrow
 - DuckDB
 - SQL
 - Apache Arrow
 - dbt
 - Dashboard tools
+
+## Python Ingestion Pipeline
+
+The Python ingestion module handles AWS and Azure billing datasets.
+
+### AWS Ingestion
+- Reads AWS CUR 2.0 Parquet billing data.
+- Inspects rows, columns and data types.
+- Analyses missing values.
+- Generates an AWS ingestion report.
+
+### Azure Ingestion
+- Reads Azure billing CSV files.
+- Processes files in chunks for memory efficiency.
+- Tracks row counts, columns and missing values.
+- Generates an Azure ingestion summary.
+
+### Parquet Conversion
+- Converts selected Azure billing CSV files into Parquet format.
+- Verifies generated Parquet files by reading them back.
+
+### Data Validation
+- Validates AWS Parquet, Azure CSV and generated Azure Parquet files.
+- Checks row counts, columns, data types and missing values.
+- Generates a validation report.
+
+## Reports
+Generated reports are stored in the `reports/` directory:
+
+- `reports/aws/aws_ingestion_report.csv`
+- `reports/azure/azure_ingestion_summary.csv`
+- `reports/validation/validation_report.csv`
+
+## Execution Instructions
+
+Run commands from the project root directory.
+
+### Install Required Libraries
+```bash
+pip install pandas pyarrow duckdb
+```
+
+### Run AWS Ingestion
+```bash
+python finopsflow/ingest/aws_ingestion.py
+```
+
+### Run Azure Ingestion
+```bash
+python finopsflow/ingest/azure_ingestion.py
+```
+
+### Run CSV to Parquet Conversion
+```bash
+python finopsflow/ingest/csv_to_parquet.py
+```
+
+### Run Data Validation
+```bash
+python finopsflow/ingest/validate_ingestion.py
+```
+
+## Validation Results
+- AWS ingestion: 163 rows processed.
+- Azure ingestion: 6 CSV files processed (524 total rows).
+- Azure Parquet conversion: 6 files converted successfully.
+- Total files validated: 13.
+- Successful files: 13.
+- Failed files: 0.
 
 ## Expected Outcome
 A system that organizes cloud billing information, analyses cloud expenditure, calculates unit economics, and helps monitor unusual cost changes.

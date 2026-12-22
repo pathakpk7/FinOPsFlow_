@@ -7,3 +7,16 @@ datasets/azure-billing/EA-Cost-FOCUS_1.0-preview.csv
 datasets/azure-billing/EA-Prices.csv
 datasets/FOCUS-1.0/focus_data_table.csv.gz
 datasets/FOCUS-1.0/focus_data_table.sql.gz
+*.duckdb
+datasets/processed/cleaned/azure_focus_actual_transformed.csv
+datasets/processed/cleaned/azure_focus_amortized_transformed.csv
+
+# Large synthetic Parquet datasets - shared through Google Drive
+datasets/synthetic/*.parquet
+datasets/processed/synthetic/*.parquet
+
+# Local editor settings
+.vscode/
+
+
+datasets/processed/reports/aws_focus_transformed_step45.parquet
