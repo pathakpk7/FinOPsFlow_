@@ -87,7 +87,7 @@ python finopsflow/ingest/validate_ingestion.py
 
 ## Validation Results
 - AWS ingestion: 163 rows processed.
-- Azure ingestion: 6 CSV files processed.
+- Azure ingestion: 6 CSV files processed (524 total rows).
 - Azure Parquet conversion: 6 files converted successfully.
 - Total files validated: 13.
 - Successful files: 13.
