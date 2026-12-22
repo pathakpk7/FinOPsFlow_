@@ -1,0 +1,4 @@
+ChargeCategory,Record_Count,Source_Unblended_Total,BilledCost_Total,EffectiveCost_Total,Billed_Effective_Difference,BilledCost_EffectiveCost_Match
+Credit,27,-0.0011796111,-0.0011796111,-0.0011796111,0.0,True
+Tax,23,0.0,0.0,0.0,0.0,True
+Usage,113,0.0011796109000000003,0.0011796109000000003,0.0011796109000000003,0.0,True

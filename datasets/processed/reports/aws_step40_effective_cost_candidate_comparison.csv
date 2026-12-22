@@ -1,0 +1,6 @@
+Source_Field,Source_Non_Null,Comparable_Records,Matching_Records,Mismatching_Records,Maximum_Absolute_Difference,Source_Total,EffectiveCost_Total,Numerical_Comparison
+line_item_unblended_cost,163,163,163,0,0.0,-2.0000000002076733e-10,-2.0000000002076733e-10,MATCH
+line_item_blended_cost,163,163,163,0,0.0,-2.0000000002076733e-10,-2.0000000002076733e-10,MATCH
+reservation_effective_cost,163,163,73,90,0.0004,0.0,-2.0000000002076733e-10,MISMATCH_OR_INSUFFICIENT_DATA
+reservation_amortized_upfront_cost_for_usage,163,163,73,90,0.0004,0.0,-2.0000000002076733e-10,MISMATCH_OR_INSUFFICIENT_DATA
+savings_plan_savings_plan_effective_cost,163,163,73,90,0.0004,0.0,-2.0000000002076733e-10,MISMATCH_OR_INSUFFICIENT_DATA
