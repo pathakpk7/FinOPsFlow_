@@ -1,0 +1,15 @@
+Field,Populated,Missing,Completeness_Percent,Status
+BilledCost,163,0,100.0,COMPLETE
+BillingAccountId,163,0,100.0,COMPLETE
+BillingCurrency,163,0,100.0,COMPLETE
+BillingPeriodStart,163,0,100.0,COMPLETE
+BillingPeriodEnd,163,0,100.0,COMPLETE
+ChargeCategory,163,0,100.0,COMPLETE
+ChargePeriodStart,163,0,100.0,COMPLETE
+ChargePeriodEnd,163,0,100.0,COMPLETE
+EffectiveCost,163,0,100.0,COMPLETE
+InvoiceIssuerName,163,0,100.0,COMPLETE
+ProviderName,163,0,100.0,COMPLETE
+ServiceName,163,0,100.0,COMPLETE
+PublisherName,0,163,0.0,INCOMPLETE
+ServiceCategory,156,7,95.71,INCOMPLETE

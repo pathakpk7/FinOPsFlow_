@@ -1,0 +1,29 @@
+Record_Index,ProductCode,UsageType,ProductServiceCode,ProductOperation,Proposed_ServiceCategory,Mapping_Rule,Confidence_Status,Applied_To_FOCUS
+0,AWSDataTransfer,APS3-DataTransfer-In-Bytes,,,Data Transfer,USAGETYPE_DATA_TRANSFER,HIGH_CANDIDATE,False
+1,AWSDataTransfer,APS3-DataTransfer-Out-Bytes,,,Data Transfer,USAGETYPE_DATA_TRANSFER,HIGH_CANDIDATE,False
+2,AWSDataTransfer,APS3-USE1-AWS-In-Bytes,,,Data Transfer,USAGETYPE_DATA_TRANSFER,HIGH_CANDIDATE,False
+3,AWSDataTransfer,APS3-USE1-AWS-Out-Bytes,,,Data Transfer,USAGETYPE_DATA_TRANSFER,HIGH_CANDIDATE,False
+4,AWSDataTransfer,DataTransfer-Out-Bytes,,,Data Transfer,USAGETYPE_DATA_TRANSFER,HIGH_CANDIDATE,False
+5,AWSGlue,APS3-Catalog-Request,,Request,AWS Glue,PRODUCT_AND_USAGETYPE,HIGH_CANDIDATE,False
+6,AWSGlue,EUN1-Catalog-Request,,Request,AWS Glue,PRODUCT_AND_USAGETYPE,HIGH_CANDIDATE,False
+7,AWSQueueService,APS3-Requests-Tier1,,,API Request,PRODUCT_AND_REQUEST_USAGE,HIGH_CANDIDATE,False
+8,AWSQueueService,EUN1-Requests-Tier1,,,API Request,PRODUCT_AND_REQUEST_USAGE,HIGH_CANDIDATE,False
+9,AWSSecretsManager,APS3-AWSSecretsManagerAPIRequest,,,API Request,PRODUCT_AND_REQUEST_USAGE,HIGH_CANDIDATE,False
+10,AWSSecretsManager,EUN1-AWSSecretsManagerAPIRequest,,,API Request,PRODUCT_AND_REQUEST_USAGE,HIGH_CANDIDATE,False
+11,AmazonS3,APS3-Requests-Annotation-Tier1,,,API Request,S3_REQUEST_USAGE,HIGH_CANDIDATE,False
+12,AmazonS3,APS3-Requests-Tier1,,,API Request,S3_REQUEST_USAGE,HIGH_CANDIDATE,False
+13,AmazonS3,APS3-Requests-Tier2,,,API Request,S3_REQUEST_USAGE,HIGH_CANDIDATE,False
+14,AmazonS3,APS3-TimedStorage-ByteHrs,,,Storage,USAGETYPE_STORAGE,REVIEW_REQUIRED,False
+15,AmazonS3,EUN1-Requests-Tier1,,,API Request,S3_REQUEST_USAGE,HIGH_CANDIDATE,False
+16,AmazonS3,Global-Bucket-Hrs-FreeTier,,GeneralPurposeBuckets,Storage,USAGETYPE_STORAGE,REVIEW_REQUIRED,False
+17,AmazonS3,Requests-Tier1,,,API Request,S3_REQUEST_USAGE,HIGH_CANDIDATE,False
+18,AmazonSNS,APS3-Requests-Tier1,,,API Request,PRODUCT_AND_REQUEST_USAGE,HIGH_CANDIDATE,False
+19,AmazonSNS,EUN1-Requests-Tier1,,,API Request,PRODUCT_AND_REQUEST_USAGE,HIGH_CANDIDATE,False
+20,PaymentCryptography,APS3-Requests,,,API Request,PRODUCT_AND_REQUEST_USAGE,HIGH_CANDIDATE,False
+21,awskms,ap-south-1-KMS-Requests,,,API Request,PRODUCT_AND_REQUEST_USAGE,HIGH_CANDIDATE,False
+22,awskms,eu-north-1-KMS-Requests,,,API Request,PRODUCT_AND_REQUEST_USAGE,HIGH_CANDIDATE,False
+96,AmazonS3,Global-Bucket-Hrs-FreeTier,AmazonS3,GeneralPurposeBuckets,Storage,USAGETYPE_STORAGE,REVIEW_REQUIRED,False
+97,AmazonS3,Global-Bucket-Hrs-FreeTier,AmazonS3,GeneralPurposeBuckets,Storage,USAGETYPE_STORAGE,REVIEW_REQUIRED,False
+98,AmazonS3,Global-Bucket-Hrs-FreeTier,AmazonS3,GeneralPurposeBuckets,Storage,USAGETYPE_STORAGE,REVIEW_REQUIRED,False
+99,AmazonS3,Global-Bucket-Hrs-FreeTier,AmazonS3,GeneralPurposeBuckets,Storage,USAGETYPE_STORAGE,REVIEW_REQUIRED,False
+100,AmazonS3,Global-Bucket-Hrs-FreeTier,AmazonS3,GeneralPurposeBuckets,Storage,USAGETYPE_STORAGE,REVIEW_REQUIRED,False

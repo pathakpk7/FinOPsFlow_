@@ -1,0 +1,9 @@
+Field,Present_In_Unified
+ProviderName,True
+BillingAccountId,True
+BillingCurrency,True
+BilledCost,True
+EffectiveCost,True
+ChargeCategory,True
+ServiceName,True
+ServiceCategory,True

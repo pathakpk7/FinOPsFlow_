@@ -1,0 +1,2 @@
+FOCUS_Field,Current_Source_Mapping,Source_Records,FOCUS_Records,Numerical_Match,Non_Zero_Commitment_Evidence,Final_Evidence_Status,Compliance_Claim,Reason
+EffectiveCost,line_item_unblended_cost,163,163,MATCH,False,NUMERICAL_MAPPING_SUPPORTED_SEMANTIC_SCOPE_LIMITED,NOT_ESTABLISHED,The current dataset does not establish complete amortization semantics. Numerical agreement is not sufficient to establish FOCUS EffectiveCost compliance.

@@ -1,0 +1,5 @@
+Proposed_ServiceCategory,Confidence_Status,Record_Count
+API Request,HIGH_CANDIDATE,14
+AWS Glue,HIGH_CANDIDATE,2
+Data Transfer,HIGH_CANDIDATE,5
+Storage,REVIEW_REQUIRED,7

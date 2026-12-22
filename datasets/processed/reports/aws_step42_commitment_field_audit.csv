@@ -1,0 +1,6 @@
+Source_Field,Total_Records,Non_Null_Records,Non_Zero_Records,Total_Value,Unique_Values
+reservation_reservation_a_r_n,163,0,0,0.0,0
+reservation_effective_cost,163,163,0,0.0,1
+reservation_amortized_upfront_cost_for_usage,163,163,0,0.0,1
+savings_plan_savings_plan_a_r_n,163,0,0,0.0,0
+savings_plan_savings_plan_effective_cost,163,163,0,0.0,1

@@ -1,0 +1,8 @@
+Record_Index,ProductCode,UsageType,ProductOperation,Proposed_ServiceCategory,Original_Confidence,Observed_Product_Categories,Product_Category_Consistent,Proposed_Category_Observed,Exact_UsageType_Category_Match,Validation_Status,Approved_For_Application
+14,AmazonS3,APS3-TimedStorage-ByteHrs,,Storage,REVIEW_REQUIRED,API Request | Data Transfer | Storage,False,True,True,MANUAL_SEMANTIC_REVIEW_REQUIRED,False
+16,AmazonS3,Global-Bucket-Hrs-FreeTier,GeneralPurposeBuckets,Storage,REVIEW_REQUIRED,API Request | Data Transfer | Storage,False,True,False,MANUAL_SEMANTIC_REVIEW_REQUIRED,False
+96,AmazonS3,Global-Bucket-Hrs-FreeTier,GeneralPurposeBuckets,Storage,REVIEW_REQUIRED,API Request | Data Transfer | Storage,False,True,False,MANUAL_SEMANTIC_REVIEW_REQUIRED,False
+97,AmazonS3,Global-Bucket-Hrs-FreeTier,GeneralPurposeBuckets,Storage,REVIEW_REQUIRED,API Request | Data Transfer | Storage,False,True,False,MANUAL_SEMANTIC_REVIEW_REQUIRED,False
+98,AmazonS3,Global-Bucket-Hrs-FreeTier,GeneralPurposeBuckets,Storage,REVIEW_REQUIRED,API Request | Data Transfer | Storage,False,True,False,MANUAL_SEMANTIC_REVIEW_REQUIRED,False
+99,AmazonS3,Global-Bucket-Hrs-FreeTier,GeneralPurposeBuckets,Storage,REVIEW_REQUIRED,API Request | Data Transfer | Storage,False,True,False,MANUAL_SEMANTIC_REVIEW_REQUIRED,False
+100,AmazonS3,Global-Bucket-Hrs-FreeTier,GeneralPurposeBuckets,Storage,REVIEW_REQUIRED,API Request | Data Transfer | Storage,False,True,False,MANUAL_SEMANTIC_REVIEW_REQUIRED,False
