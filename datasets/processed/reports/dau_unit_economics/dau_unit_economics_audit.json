@@ -1,0 +1,59 @@
+{
+    "project": "FinOPsFlow",
+    "analysis": "DAU-Based Unit Economics",
+    "analysis_period": {
+        "start_date": "2025-12-10",
+        "end_date": "2025-12-31",
+        "total_days": 22
+    },
+    "application_usage": {
+        "original_records": 51000,
+        "cleaned_records": 42199,
+        "duplicate_events_removed": 8801,
+        "unique_users": 2997,
+        "date_column": "EventDate",
+        "user_column": "UserID"
+    },
+    "dau_metrics": {
+        "total_active_user_days": 4841,
+        "average_dau": 220.05,
+        "minimum_dau": 132,
+        "maximum_dau": 260,
+        "days_with_active_users": 22,
+        "days_without_active_users": 0
+    },
+    "billing_metrics": {
+        "billing_records": 660,
+        "total_billing_cost": 21369.21,
+        "days_with_billing": 22,
+        "days_without_billing": 0
+    },
+    "unit_economics": {
+        "metric": "Cost per Active User",
+        "formula": "Daily Billing Cost / Daily Active Users",
+        "weighted_cost_per_active_user": 4.4142,
+        "average_daily_cost_per_active_user": 4.6202,
+        "currency": "As reported by the source billing dataset"
+    },
+    "validation": {
+        "date_alignment": "Passed",
+        "missing_dau_values": 0,
+        "missing_billing_costs": 0,
+        "zero_dau_days": 0,
+        "negative_cost_days": 0
+    },
+    "limitations": [
+        "Analysis is limited to 22 overlapping days.",
+        "Synthetic billing data is used.",
+        "Cost per active user represents allocated daily shared billing cost per active user, not an individual user's actual consumption cost.",
+        "Results should not be interpreted as annual unit economics."
+    ],
+    "outputs": {
+        "cleaned_events": "datasets/processed/cleaned/application_usage_events_cleaned.parquet",
+        "daily_dau": "datasets/processed/aggregated/dau_daily.parquet",
+        "daily_unit_economics": "datasets/processed/aggregated/dau_unit_economics_daily.parquet",
+        "dau_visualization": "datasets/processed/reports/dau_unit_economics/daily_dau_trend.png",
+        "cpau_visualization": "datasets/processed/reports/dau_unit_economics/daily_cost_per_active_user.png",
+        "billing_comparison": "datasets/processed/reports/dau_unit_economics/billing_cost_vs_dau.png"
+    }
+}
