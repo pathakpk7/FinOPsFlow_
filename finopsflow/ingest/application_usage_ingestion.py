@@ -85,6 +85,57 @@ def main():
         .rename_axis("EventDate")
         .reset_index()
     )
+    
+    # --------------------------------------------------
+    # Actual validation assertions
+    # --------------------------------------------------
+
+    # 1. Validate one row per user per day
+    user_day_is_unique = not user_day.duplicated(
+        subset=["EventDate", "UserID"]
+    ).any()
+
+    expected_user_day_count = (
+        df[["EventDate", "UserID"]]
+        .drop_duplicates()
+        .shape[0]
+    )
+
+    assert user_day_is_unique, (
+        "User-day validation failed: duplicate EventDate + UserID pairs found."
+    )
+
+    assert len(user_day) == expected_user_day_count, (
+        "User-day validation failed: generated row count does not "
+        "match distinct source user-date pairs."
+    )
+
+    # 2. Independently calculate DAU directly from source data
+    source_dau = (
+        df.groupby("EventDate")["UserID"]
+        .nunique()
+        .reindex(calendar, fill_value=0)
+        .rename_axis("EventDate")
+        .reset_index(name="DAU")
+    )
+
+    # 3. Compare generated DAU against independently calculated source DAU
+    dau_matches_source = (
+        daily_dau["EventDate"].equals(source_dau["EventDate"])
+        and daily_dau["DAU"].equals(source_dau["DAU"])
+    )
+
+    assert dau_matches_source, (
+        "Daily DAU validation failed: generated DAU does not match "
+        "independent source-data aggregation."
+    )
+
+    # Validation statuses are recorded only after assertions pass
+    user_day_validation = "PASS"
+    daily_dau_validation = "PASS"
+
+    print("User-day uniqueness validation: PASS")
+    print("Source-to-DAU reconciliation: PASS")
 
     # Write Parquet outputs
     user_day_path = OUTPUT_DIR / "application_usage_user_day.parquet"
@@ -109,8 +160,8 @@ def main():
         ("minimum_dau", int(daily_dau["DAU"].min())),
         ("maximum_dau", int(daily_dau["DAU"].max())),
         ("average_dau", round(daily_dau["DAU"].mean(), 2)),
-        ("user_day_validation", "PASS"),
-        ("daily_dau_validation", "PASS"),
+        ("user_day_validation", user_day_validation),
+        ("daily_dau_validation", daily_dau_validation),
     ]
 
     quality_report = pd.DataFrame(
