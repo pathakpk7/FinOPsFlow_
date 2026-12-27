@@ -1,0 +1,5 @@
+ProviderName,line_items,effective_cost,billed_cost,pct_of_total
+Microsoft,270492,72006.16,70846.09,96.11
+AWS,5181336,1992.28,31144.93,2.66
+Oracle,36416,925.0,1127.59,1.23
+Google Cloud,115,0.0,3.11,0.0

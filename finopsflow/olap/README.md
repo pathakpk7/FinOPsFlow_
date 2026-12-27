@@ -18,6 +18,8 @@ Large dataset files are not stored in Git (see `.gitignore`). Download them from
 
 | Script | Purpose |
 |---|---|
+| `clickhouse_benchmark.py` | Load the synthetic 10M-row Parquet file into ClickHouse (run inside WSL) and time the monthly SUM(EffectiveCost) query; writes a report with schema, runs and configuration. |
+| `duckdb_synthetic_benchmark.py` | Same query and file in DuckDB, from a loaded table and straight from the Parquet file. |
 | `load_sample_data.py` | Load one CSV, CSV.GZ or Parquet file into a DuckDB table and print a validation report (row count, key FOCUS columns, total cost, date range, providers). |
 | `load_all.py` | Load every AWS, Azure and FOCUS-sample file found under `datasets/` into its own table (files over 100 MB are skipped unless `--include-large`). |
 | `load_cross_cloud.py` | Load the cleaned AWS and Azure FOCUS Parquet files from `datasets/processed/cleaned/` into DuckDB and compare them (rows, cost totals, date ranges, column match). |
@@ -108,6 +110,17 @@ Data quality (raw CUR table): 73 rows with zero unblended cost, 27 with negative
 Mapped FOCUS table (`aws_focus`, 45 columns): all 7 key FOCUS columns are present, but `ContractedCost`, `ResourceName`, `ResourceType` and `RegionName` are not mapped (so every row has a NULL region), `ServiceCategory` is empty for some rows, and `PublisherName` is entirely empty.
 
 ## 6. Results
+
+### Benchmark on the synthetic 10M-row dataset (ClickHouse and DuckDB)
+
+Dataset: `aws_azure_focus_aligned_10m.parquet` (SYNTHETIC: 5M AWS EC2 + 5M Azure VM records, 24 columns), not stored in Git. Query: SUM(EffectiveCost) grouped by month of BillingPeriodStart. All 10,000,000 rows loaded in both engines; both return 16,466,659.87 for 2026-12.
+
+| | ClickHouse 27.1 (WSL2, MergeTree) | DuckDB 2.0.1 table | DuckDB reading the Parquet file |
+|---|---:|---:|---:|
+| First run | 0.414 s | 0.090 s | 0.307 s |
+| Warm median | 0.181 s | 0.073 s | 0.178 s |
+
+The 1-second target is met in every case. ClickHouse ran in a WSL2 virtual machine with about 3.7 GB RAM visible, DuckDB ran natively on Windows; the ClickHouse table used default settings (Nullable columns, no sorting key). The first run was not a fully cold run for either engine. Results are in `results_clickhouse/` and `results_synthetic_duckdb/`.
 
 ### Data checks (`test_monthly_aggregations.py`, 8 of 8 checks pass)
 

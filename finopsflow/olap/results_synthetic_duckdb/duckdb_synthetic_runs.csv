@@ -1,0 +1,21 @@
+source,run,seconds
+table,1,0.09012
+table,2,0.06621
+table,3,0.07545
+table,4,0.07577
+table,5,0.07161
+table,6,0.07331
+table,7,0.07625
+table,8,0.07005
+table,9,0.07124
+table,10,0.07808
+parquet file,1,0.30663
+parquet file,2,0.19289
+parquet file,3,0.17761
+parquet file,4,0.1704
+parquet file,5,0.17148
+parquet file,6,0.17422
+parquet file,7,0.16968
+parquet file,8,0.19011
+parquet file,9,0.20235
+parquet file,10,0.18221

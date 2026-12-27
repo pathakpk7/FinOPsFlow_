@@ -1,0 +1,7 @@
+validation_check,result
+Gross cost reconciliation,PASS
+Cost per DAU reconciliation,PASS
+Billing record reconciliation,PASS
+Credits retained separately,PASS
+Currency limitation preserved,PASS
+Cost unit limitation preserved,PASS

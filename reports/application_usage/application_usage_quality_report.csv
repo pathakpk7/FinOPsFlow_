@@ -1,0 +1,17 @@
+Metric,Value
+source_records,51000
+distinct_users,2997
+invalid_dates,0
+missing_values,0
+blank_values,0
+exact_duplicate_rows,8801
+repeated_user_date_rows,9722
+unique_user_date_product_rows,42199
+user_day_records,41278
+dau_days,365
+missing_calendar_days,0
+minimum_dau,2
+maximum_dau,260
+average_dau,113.09
+user_day_validation,PASS
+daily_dau_validation,PASS

@@ -1,0 +1,65 @@
+==============================================================================
+DuckDB benchmark (SYNTHETIC dataset)
+==============================================================================
+Loading aws_azure_focus_aligned_10m.parquet (398.5 MB) into table synthetic_billing ...
+  loaded in 22.9 s: 10,000,000 rows (expected 10,000,000) -> ALL RECORDS LOADED; source file has 10,000,000 rows
+
+Schema (24 columns):
+       column_name  column_type
+  BillingAccountId      VARCHAR
+      SubAccountId      VARCHAR
+BillingPeriodStart TIMESTAMP_NS
+  BillingPeriodEnd TIMESTAMP_NS
+ ChargePeriodStart TIMESTAMP_NS
+   ChargePeriodEnd TIMESTAMP_NS
+   BillingCurrency      VARCHAR
+    ChargeCategory      VARCHAR
+        BilledCost       DOUBLE
+     EffectiveCost       DOUBLE
+      ProviderName      VARCHAR
+     PublisherName      VARCHAR
+ InvoiceIssuerName      VARCHAR
+       ServiceName      VARCHAR
+   ServiceCategory      VARCHAR
+        ResourceId      VARCHAR
+      ResourceName      VARCHAR
+          RegionId      VARCHAR
+      ResourceType      VARCHAR
+   PricingQuantity       DOUBLE
+       PricingUnit      VARCHAR
+     ListUnitPrice       DOUBLE
+   SyntheticRecord      BOOLEAN
+        DataSource      VARCHAR
+
+Query on the table:
+  SELECT date_trunc('month', BillingPeriodStart) AS BillingMonth, SUM(EffectiveCost) AS TotalEffectiveCost FROM synthetic_billing GROUP BY BillingMonth ORDER BY BillingMonth
+  run  1: 0.0901 s
+  run  2: 0.0662 s
+  run  3: 0.0754 s
+  run  4: 0.0758 s
+  run  5: 0.0716 s
+  run  6: 0.0733 s
+  run  7: 0.0762 s
+  run  8: 0.0701 s
+  run  9: 0.0712 s
+  run 10: 0.0781 s
+
+Query on the parquet file:
+  SELECT date_trunc('month', BillingPeriodStart) AS BillingMonth, SUM(EffectiveCost) AS TotalEffectiveCost FROM read_parquet('datasets/processed/synthetic/aws_azure_focus_aligned_10m.parquet') GROUP BY BillingMonth ORDER BY BillingMonth
+  run  1: 0.3066 s
+  run  2: 0.1929 s
+  run  3: 0.1776 s
+  run  4: 0.1704 s
+  run  5: 0.1715 s
+  run  6: 0.1742 s
+  run  7: 0.1697 s
+  run  8: 0.1901 s
+  run  9: 0.2024 s
+  run 10: 0.1822 s
+
+Query result (monthly EffectiveCost):
+  2026-12-01         16,466,659.87
+
+Summary:
+  table         first run 0.0901 s; later runs min 0.0662, median 0.0733, max 0.0781 s -> under 1 second (median)
+  parquet file  first run 0.3066 s; later runs min 0.1697, median 0.1776, max 0.2024 s -> under 1 second (median)
