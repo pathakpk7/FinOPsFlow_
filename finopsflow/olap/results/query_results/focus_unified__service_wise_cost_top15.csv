@@ -1,0 +1,16 @@
+ServiceName,ServiceCategory,line_items,effective_cost
+Microsoft.Fabric,Microsoft Fabric,114,20730.48
+Microsoft.Sql,SQL Database,899,4079.84
+microsoft.web,Azure App Service,988,1821.88
+Microsoft.Compute,Storage,5918,1514.33
+Microsoft.Compute,Virtual Machines,2087,1402.76
+MICROSOFT.DATAFACTORY,Azure Data Factory v2,1376,1034.39
+Microsoft.Compute,Virtual Machines Licenses,39,842.78
+Microsoft.Synapse,Azure Synapse Analytics,267,655.96
+Virtual Network,VPN Gateway,76,645.12
+Microsoft.Sql,SQL Managed Instance,300,433.56
+Microsoft.Storage,Storage,65262,264.22
+Microsoft.DBforMySQL,Azure Database for MySQL,249,197.25
+Microsoft.ContainerService,Azure Kubernetes Service,228,179.14
+Microsoft.Compute,Microsoft Defender for Cloud,798,179.08
+Microsoft.ContainerService,Microsoft Defender for Cloud,342,167.59

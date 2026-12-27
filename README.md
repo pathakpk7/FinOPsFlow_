@@ -95,3 +95,85 @@ python finopsflow/ingest/validate_ingestion.py
 
 ## Expected Outcome
 A system that organizes cloud billing information, analyses cloud expenditure, calculates unit economics, and helps monitor unusual cost changes.
+
+
+## Application Usage Telemetry – Member 3
+
+### Overview
+
+The Application Usage Telemetry pipeline processes application usage events and generates analytics-ready datasets for Daily Active Users (DAU) analysis.
+
+### Source Dataset
+
+`datasets/application usage/application_usage_events.csv`
+
+Source columns:
+- `EventDate`
+- `UserID`
+- `Product`
+
+Only fields available in the original dataset are used. No unsupported activity or usage fields are fabricated.
+
+### Generated Outputs
+
+| File | Description |
+|---|---|
+| `datasets/application usage/application_usage_user_day.parquet` | One row per user per day |
+| `datasets/application usage/application_usage_dau_daily.parquet` | Daily distinct active user count |
+| `reports/application_usage/application_usage_quality_report.csv` | Data quality and validation report |
+
+### Data Grain and DAU Calculation
+
+**User-Day Dataset**
+- One row per unique user per date.
+- Includes `EventDate`, `UserID`, `ProductCount`, and `ProductsUsed`.
+- Preserves distinct products used by each user on a given date.
+
+**Daily DAU Dataset**
+
+DAU is calculated as the distinct number of users with usage records on each date.
+
+`DAU = COUNT(DISTINCT UserID) GROUP BY EventDate`
+
+### Execution Instructions
+
+Run from the project root:
+
+```bash
+python finopsflow/ingest/application_usage_ingestion.py
+```
+
+Required libraries:
+
+```bash
+pip install pandas pyarrow
+```
+
+### Application Usage Validation Results
+
+| Metric | Result |
+|---|---:|
+| Source records | 51,000 |
+| Distinct users | 2,997 |
+| Unique user-date-product records | 42,199 |
+| User-day records | 41,278 |
+| Daily DAU records | 365 |
+| Exact duplicate rows (audit) | 8,801 |
+| Repeated user-date rows (audit) | 9,722 |
+| Invalid dates | 0 |
+| Missing values | 0 |
+| Average DAU | 113.09 |
+| Minimum DAU | 2 |
+| Maximum DAU | 260 |
+| Total active user-days | 41,278 |
+
+### Data Quality and Duplicate Handling
+
+- Validates source schema and date values.
+- Checks missing and blank values.
+- Audits exact duplicate and repeated user-date records.
+- Generates one row per user per day.
+- Validates DAU aggregation against the user-day dataset.
+- Preserves the original CSV source without modifying it.
+
+**Note:** Repeated source records are reported for auditing. Since the source does not contain an event ID or timestamp, repeated user-date records are not automatically treated as invalid events.
