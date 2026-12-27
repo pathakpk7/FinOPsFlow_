@@ -1,0 +1,16 @@
+ResourceId,ResourceName,ProviderName,effective_cost
+/subscriptions/c9965926-e1b7-4bb1-87f0-f0f62ccb9ebb/resourcegroups/haven/providers/microsoft.fabric/capacities/havencapacity,havencapacity,Microsoft,41103.36
+/subscriptions/1caaa5a3-2b66-438e-8ab4-bce37d518c5d/resourcegroups/ahbtest/providers/microsoft.sql/servers/ahbtest2/databases/ahbtestfoo,ahbtest2/ahbtestfoo,Microsoft,2393.33
+/subscriptions/1caaa5a3-2b66-438e-8ab4-bce37d518c5d/resourcegroups/ahbtest/providers/microsoft.sql/servers/ahbtest1/elasticpools/ahbep,ahbtest1/AHBEp,Microsoft,2359.76
+/subscriptions/1caaa5a3-2b66-438e-8ab4-bce37d518c5d/resourcegroups/ahbtest/providers/microsoft.datafactory/factories/ahbtest02,AHBTEST02,Microsoft,2065.4
+/subscriptions/1caaa5a3-2b66-438e-8ab4-bce37d518c5d/resourcegroups/ahbtest/providers/microsoft.compute/virtualmachines/sqlahbonvm,SQLAHBonVM,Microsoft,1616.59
+/subscriptions/ed570627-0265-4620-bb42-bae06bcfa914/resourcegroups/watchdog/providers/microsoft.web/hostingenvironments/watchdogenv/monthlystampfee_for_watchdogenv,watchdogenv,Microsoft,1384.32
+/subscriptions/64e355d7-997c-491d-b0c1-8414dccfcf42/resourcegroups/webscreener/providers/microsoft.web/hostingenvironments/screenerenv/monthlystampfee_for_screenerenv,screenerenv,Microsoft,1280.38
+/subscriptions/64e355d7-997c-491d-b0c1-8414dccfcf42/resourcegroups/finopshubshack/providers/microsoft.synapse/workspaces/finopshubs-synpase/kustopools/finopshack22,finopshubs-synpase/finopshack22,Microsoft,1272.39
+/subscriptions/73c0021f-a37d-433f-8baa-7450cb54eea6/resourcegroups/celticqueen/providers/microsoft.network/virtualnetworkgateways/arcticring,arcticring,Microsoft,1120.0
+/subscriptions/1caaa5a3-2b66-438e-8ab4-bce37d518c5d/resourcegroups/ahbtest/providers/microsoft.sql/servers/ahbtest1/databases/foo,ahbtest1/foo,Microsoft,1003.57
+/subscriptions/1caaa5a3-2b66-438e-8ab4-bce37d518c5d/resourcegroups/ahbtest/providers/microsoft.sql/servers/ahbtest1/databases/nonmanaged,ahbtest1/nonmanaged,Microsoft,992.52
+/subscriptions/1caaa5a3-2b66-438e-8ab4-bce37d518c5d/resourcegroups/ahbtest/providers/microsoft.sql/managedinstances/ahbfoo,ahbfoo,Microsoft,867.12
+/subscriptions/1caaa5a3-2b66-438e-8ab4-bce37d518c5d/resourcegroups/ahbtest/providers/microsoft.compute/virtualmachines/sqlvmstandard,sqlvmstandard,Microsoft,638.85
+/subscriptions/64e355d7-997c-491d-b0c1-8414dccfcf42/resourcegroups/webscreener/providers/microsoft.web/serverfarms/screenerfarm,screenerfarm,Microsoft,555.48
+/subscriptions/1caaa5a3-2b66-438e-8ab4-bce37d518c5d/resourcegroups/ahbtest/providers/microsoft.sql/servers/ahbtest2/databases/ssisdb,ahbtest2/SSISDB,Microsoft,488.11

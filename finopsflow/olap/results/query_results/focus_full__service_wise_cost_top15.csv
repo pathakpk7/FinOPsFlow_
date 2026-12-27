@@ -1,0 +1,16 @@
+ServiceName,ServiceCategory,line_items,effective_cost
+Microsoft.Fabric,Analytics,228,41460.96
+Virtual Machines,Compute,17486,7383.42
+Azure SQL Database,Databases,2414,6340.54
+Azure App Service,Web,2720,3944.23
+SQL Database,Other,512,2812.1
+Azure Data Factory,Integration,1828,2065.41
+Virtual Machine Scale Sets,Compute,7986,1576.66
+Virtual Network,Networking,4788,1534.64
+Azure Synapse Analytics,Other,534,1311.93
+Datadog,Other,273,1277.28
+Amazon Elastic Compute Cloud,Compute,2199346,1113.0
+COMPUTE,Compute,19260,740.0
+Storage Accounts,Storage,172314,699.18
+Azure Kubernetes Service,Compute,1140,693.46
+Amazon Relational Database Service,Databases,87722,642.0
