@@ -10,41 +10,31 @@
 | Status | Completed |
 | Analysis Period | December 10–31, 2025 |
 | Analysis Duration | 22 days |
-| Application Dataset | application_usage_events.csv |
-| Billing Dataset | synthetic_billing.csv |
+| DAU Source | application_usage_dau_daily.parquet |
+| Billing Source | synthetic_billing.csv |
 
-## 2. Application Usage Data Quality
+## 2. Application Usage and DAU Source
 
-The application usage dataset was inspected and cleaned
-using full-row duplicate detection.
-
-All three dataset columns were used for duplicate detection:
-`EventDate`, `UserID`, and `Product`.
+The analysis consumes the validated upstream DAU Parquet dataset.
 
 | Metric | Result |
 |---|---:|
-| Original Records | 51,000 |
-| Exact Duplicate Rows Removed | 8,801 |
-| Cleaned Records | 42,199 |
-| Unique Users | 2,997 |
-| Records Removed Due to Missing Date/UserID | 0 |
+| Upstream DAU Records | 365 |
+| Source Start Date | 2025-01-01 |
+| Source End Date | 2025-12-31 |
+| Source Columns | EventDate, DAU |
+| Upstream DAU Validation | Passed |
 
-**Duplicate verification:** The independently verified
-duplicate count is 8,801. The source dataset contains only
-three columns, so full-row duplicate detection is equivalent
-to checking the complete three-column composite key.
+Application telemetry cleaning, duplicate handling, and daily DAU
+aggregation are responsibilities of the upstream ingestion pipeline.
+This notebook does not repeat those operations or claim duplicate
+removal locally.
 
 ## 3. Daily Active Users
 
-DAU is calculated using:
-
-`COUNT(DISTINCT UserID) GROUP BY EventDate`
-
-A user using multiple products on the same date is counted
-only once for that date.
-
 | Metric | Result |
 |---|---:|
+| Analysis Days | 22 |
 | Total Active User-Days | 4,841 |
 | Average DAU | 220.05 |
 | Minimum DAU | 132 |
@@ -56,7 +46,8 @@ only once for that date.
 
 | Metric | Result |
 |---|---:|
-| Billing Records | 660 |
+| Original Billing Records | 10,950 |
+| Overlap Billing Records | 660 |
 | Total Billing Cost | 21,369.21 |
 | Days With Billing Records | 22 |
 | Days Without Billing Records | 0 |
@@ -66,14 +57,9 @@ only once for that date.
 The source `synthetic_billing.csv` dataset does not specify
 the currency or unit of its `cost` field.
 
-Therefore:
-
 - Currency: Not specified.
 - Cost unit: Unspecified source cost units.
 - No USD, INR, or other monetary currency is assumed.
-
-All reported cost-per-active-user values must be interpreted
-as source cost units, not confirmed monetary amounts.
 
 ## 5. DAU-Based Unit Economics
 
@@ -92,48 +78,36 @@ Weighted overall formula:
 | Weighted Cost per Active User | 4.4142 source cost units |
 | Average Daily Cost per Active User | 4.6202 source cost units |
 
-The weighted metric uses total billing cost divided by
-total active user-days. It is not the simple average of
-daily cost-per-active-user ratios.
+The weighted metric uses total billing cost divided by total
+active user-days. It is not the simple average of daily ratios.
 
 ### Cost Allocation Method
 
 Daily shared billing costs are divided by the corresponding
-daily active users.
-
-This provides an allocation-based unit economics estimate.
-It does not represent individual user-level cloud consumption
-or actual customer-level cost attribution.
+daily active users. This is an allocation-based estimate,
+not individual user-level consumption attribution.
 
 ## 6. Validation Results
 
 | Validation | Result |
 |---|---|
+| Upstream DAU Source Validation | Passed |
 | DAU/Billing Date Alignment | Passed |
 | Missing DAU Values | 0 |
 | Missing Billing Costs | 0 |
 | Zero-DAU Days | 0 |
 | Negative Cost Days | 0 |
-| Missing Billing Days | 0 |
-| Duplicate Verification | Passed |
+| Days Without Billing | 0 |
 | Cost Unit Documentation | Passed |
 | Overall Validation | Passed |
 
-Billing coverage:
-
-`22/22 days`
+Billing coverage: `22/22 days`
 
 ## 7. Exported Datasets
 
-- `datasets/processed/cleaned/application_usage_events_cleaned.parquet`
+- `datasets/application usage/application_usage_dau_daily.parquet`
 - `datasets/processed/aggregated/dau_daily.parquet`
 - `datasets/processed/aggregated/dau_unit_economics_daily.parquet`
-
-The daily unit economics Parquet also contains:
-
-- `currency`
-- `cost_unit`
-- `cost_unit_note`
 
 ## 8. Visualizations
 
@@ -151,27 +125,24 @@ The daily unit economics Parquet also contains:
 5. Shared billing costs are allocated across active users rather than attributed to individual users.
 6. The results should not be interpreted as annual unit economics.
 7. The analysis does not establish individual customer-level cloud consumption.
+8. Application telemetry cleaning and DAU aggregation are performed upstream.
 
 ## 10. Conclusion
 
 The DAU-based unit economics pipeline successfully integrates
-application usage telemetry with daily synthetic billing data.
+validated application usage telemetry with daily synthetic billing data.
 
-The analysis identified 8,801 exact duplicate
-application usage records and retained 42,199 cleaned records.
-
-Daily distinct active users and cost per active user were calculated
-for all 22 overlapping dates.
+The analysis uses 365 upstream daily DAU records
+and calculates unit economics for all 22 overlapping dates.
 
 The analysis produced a weighted cost per active user of
 4.4142 unspecified source cost units.
 
-Date alignment, billing coverage, data completeness, duplicate
-verification, and cost-unit documentation validations passed.
+DAU source validation, date alignment, billing coverage,
+data completeness, and cost-unit documentation checks passed.
 
-The resulting Parquet datasets, visualizations, JSON audit,
-and Markdown findings report provide reproducible outputs
-for further FinOps analysis.
+The Parquet datasets, visualizations, JSON audit, and Markdown
+findings report provide reproducible outputs for further FinOps analysis.
 
 ---
 
