@@ -1,0 +1,3 @@
+source_provider,staging_records,intermediate_records,staging_billed_cost,intermediate_billed_cost,staging_effective_cost,intermediate_effective_cost,billed_cost_difference,effective_cost_difference,status
+AWS,163,163,-1.9999999995131063e-10,-1.9999999995131063e-10,-1.9999999995131063e-10,-1.9999999995131063e-10,0.0,0.0,PASS
+Azure,135253,135253,35445.859030006955,35445.859030006955,35445.859030006955,35445.859030006955,0.0,0.0,PASS

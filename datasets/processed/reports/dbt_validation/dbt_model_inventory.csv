@@ -1,0 +1,13 @@
+model,exists,row_count,columns
+stg_aws_billing,True,163,"source_provider, provider_name, billing_account_id, sub_account_id, billing_period_start, billing_period_end, charge_period_start, charge_period_end, billing_currency, billed_cost, effective_cost, list_cost, charge_category, service_category, service_name, resource_id, provider_charge_type, provider_usage_type, cost_center, resource_group_name"
+stg_azure_billing,True,135253,"source_provider, provider_name, billing_account_id, sub_account_id, billing_period_start, billing_period_end, charge_period_start, charge_period_end, billing_currency, billed_cost, effective_cost, list_cost, charge_category, service_category, service_name, resource_id, provider_charge_type, provider_usage_type, cost_center, resource_group_name"
+stg_application_usage_dau_daily,True,365,"activity_date, daily_active_users"
+stg_application_usage_user_day,True,41278,"activity_date, user_id, product_count, products_used"
+stg_synthetic_billing,True,660,"project_id, usage_date, service, sku, region, cost, credits, instance"
+int_cloud_billing,True,135416,"source_provider, provider_name, billing_account_id, sub_account_id, charge_date, billing_period_start, billing_period_end, charge_period_start, charge_period_end, billing_currency, billed_cost, effective_cost, list_cost, charge_category, service_category, service_name, resource_id, provider_charge_type, provider_usage_type, cost_center, resource_group_name"
+fct_daily_cloud_cost,True,25,"charge_date, billing_currency, total_billed_cost, total_effective_cost, total_list_cost, billing_record_count, provider_count"
+fct_provider_cost,True,2,"source_provider, provider_name, billing_currency, total_billed_cost, total_effective_cost, total_list_cost, billing_record_count, billing_account_count, service_count"
+fct_service_cost,True,80,"source_provider, provider_name, billing_currency, service_category, service_name, total_billed_cost, total_effective_cost, total_list_cost, billing_record_count, billing_account_count, resource_count"
+fct_account_cost,True,13,"source_provider, provider_name, billing_account_id, sub_account_id, billing_currency, total_billed_cost, total_effective_cost, total_list_cost, billing_record_count, service_count, resource_count"
+fct_daily_active_users,True,365,"activity_date, daily_active_users"
+fct_cost_per_user,True,22,"usage_date, total_cost, total_credits, billing_record_count, daily_active_users, cost_per_active_user"

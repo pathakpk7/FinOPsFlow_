@@ -1,0 +1,2 @@
+overlap_days,validated_days,source_gross_cost,dbt_gross_cost,gross_cost_difference,source_credits,dbt_credits,credit_difference,source_active_user_days,dbt_active_user_days,weighted_source_cpau,weighted_dbt_cpau,average_daily_cpau,status
+22,22,21369.21,21369.21,0.0,149.38,149.38,0.0,4841,4841,4.414214005370791,4.414214005370791,4.62021696008573,PASS

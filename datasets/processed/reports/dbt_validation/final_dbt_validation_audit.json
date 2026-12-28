@@ -1,0 +1,66 @@
+{
+    "generated_at": "2026-12-28T11:59:24",
+    "project": "FinOpsFlow",
+    "validation_type": "Independent dbt output validation",
+    "validation_areas": 9,
+    "passed_areas": 9,
+    "total_checks_passed": 68,
+    "total_checks": 68,
+    "overall_status": "PASS",
+    "results": [
+        {
+            "validation_area": "Database model discovery",
+            "checks_passed": 12,
+            "checks_total": 12,
+            "status": "PASS"
+        },
+        {
+            "validation_area": "AWS and Azure staging",
+            "checks_passed": 2,
+            "checks_total": 2,
+            "status": "PASS"
+        },
+        {
+            "validation_area": "Intermediate cloud billing",
+            "checks_passed": 1,
+            "checks_total": 1,
+            "status": "PASS"
+        },
+        {
+            "validation_area": "Provider-level reconciliation",
+            "checks_passed": 2,
+            "checks_total": 2,
+            "status": "PASS"
+        },
+        {
+            "validation_area": "Cost aggregation marts",
+            "checks_passed": 4,
+            "checks_total": 4,
+            "status": "PASS"
+        },
+        {
+            "validation_area": "DAU staging and fact models",
+            "checks_passed": 2,
+            "checks_total": 2,
+            "status": "PASS"
+        },
+        {
+            "validation_area": "Synthetic billing staging",
+            "checks_passed": 22,
+            "checks_total": 22,
+            "status": "PASS"
+        },
+        {
+            "validation_area": "Daily CPAU calculation",
+            "checks_passed": 22,
+            "checks_total": 22,
+            "status": "PASS"
+        },
+        {
+            "validation_area": "Aggregate CPAU reconciliation",
+            "checks_passed": 1,
+            "checks_total": 1,
+            "status": "PASS"
+        }
+    ]
+}

@@ -1,0 +1,2 @@
+staging_records,intermediate_records,record_count_match,staging_billed_cost,intermediate_billed_cost,billed_cost_difference,billed_cost_match,staging_effective_cost,intermediate_effective_cost,effective_cost_difference,effective_cost_match,staging_missing_billed_cost,intermediate_missing_billed_cost,staging_missing_effective_cost,intermediate_missing_effective_cost,status
+135416,135416,True,35445.85903000676,35445.85903000676,0.0,True,35445.85903000676,35445.85903000676,0.0,True,0,0,0,0,PASS
