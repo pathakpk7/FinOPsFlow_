@@ -1,0 +1,3 @@
+ProviderName,source_line_items,source_effective_cost,source_billed_cost,line_items,effective_cost,billed_cost,_merge,line_items_match,effective_cost_match,billed_cost_match,reconciliation_pass
+AWS,163,-1.999999999945093e-10,-1.999999999945093e-10,163,-0.0,-0.0,both,True,True,True,True
+Microsoft,135253,35445.859030004576,35445.859030004576,135253,35445.86,35445.86,both,True,True,True,True

@@ -1,0 +1,2 @@
+source_line_items,source_effective_cost,source_billed_cost,bhanu_line_items,bhanu_effective_cost,bhanu_billed_cost,line_items_match,effective_cost_match,billed_cost_match
+135416,35445.85903000437,35445.85903000437,135416.0,35445.86,35445.86,True,True,True
