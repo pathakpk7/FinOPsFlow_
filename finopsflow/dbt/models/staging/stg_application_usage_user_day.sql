@@ -4,5 +4,5 @@ SELECT
     CAST(ProductCount AS INTEGER) AS product_count,
     CAST(ProductsUsed AS VARCHAR) AS products_used
 FROM read_parquet(
-    '/workspaces/FinOPsFlow_/datasets/application usage/application_usage_user_day.parquet'
+    '{{ env_var('FINOPSFLOW_DATA_DIR', 'datasets') }}/application usage/application_usage_user_day.parquet'
 )

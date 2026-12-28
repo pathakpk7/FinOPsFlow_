@@ -19,4 +19,4 @@ SELECT
     CAST(AWS_UsageType AS VARCHAR) AS provider_usage_type,
     CAST(NULL AS VARCHAR) AS cost_center,
     CAST(NULL AS VARCHAR) AS resource_group_name
-FROM read_parquet('/workspaces/FinOPsFlow_/datasets/processed/reports/aws_focus_transformed.parquet')
+FROM read_parquet('{{ env_var('FINOPSFLOW_DATA_DIR', 'datasets') }}/processed/reports/aws_focus_transformed.parquet')
