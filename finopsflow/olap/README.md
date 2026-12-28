@@ -91,6 +91,40 @@ python finopsflow\olap\optimize_resource_query.py
 
 Azure actual and amortized describe the same usage costed two ways, so only one of them (`azure_cross_cloud`, the actual version) goes into `focus_unified`. Putting both in would count Azure costs twice; `create_billing_tables.py` prints a warning if several Azure tables are given.
 
+## Data sources and date ranges
+
+| Table / view | Source file | Rows | Dates covered |
+|---|---|---:|---|
+| focus_full | datasets/FOCUS-1.0/focus_data_table.csv.gz (public FOCUS 1.0 sample, not stored in Git) | 5,488,359 | March 2024 (115 rows) and September 2024 (5,488,244 rows) |
+| aws_cross_cloud | datasets/processed/cleaned/aws_focus_cross_cloud_aligned.parquet | 163 | 9 to 14 December 2026 (billing period 1 Dec 2026 to 1 Jan 2027) |
+| azure_cross_cloud | datasets/processed/cleaned/azure_focus_cross_cloud_aligned.parquet | 135,253 | 1 to 19 June 2024 |
+| focus_unified (view) | aws_cross_cloud + azure_cross_cloud (UNION ALL BY NAME) | 135,416 | both periods above |
+
+`focus_full` is for large-scale OLAP testing and is not expected to reconcile with the team's standardized AWS and Azure outputs.
+
+### How to read the provider comparison
+
+The AWS and Azure data come from different periods and different sources: AWS is a single account in December 2026 (mostly zero-cost lines, total about 0), Azure is June 2024 (35,445.86). The two never overlap in time, so the provider comparison and the monthly view are not a like-for-like month and must not be read as Azure being the whole spend or as a trend between providers.
+
+### Source-to-output reconciliation
+
+### Source-to-output reconciliation
+
+Run `python finopsflow/olap/reconcile_sources.py`; the full output with file sizes, SHA-256 checksums and totals is in `finopsflow/olap/results/reconciliation.md`.
+
+It recounts every source file directly and compares it with the DuckDB table:
+
+- **focus_full vs focus_data_table.csv.gz:** MATCH — 5,488,359 rows; EffectiveCost 74,923.44; BilledCost 103,121.71.
+- **aws_cross_cloud vs its Parquet file:** MATCH — 163 rows; EffectiveCost approximately 0.00; BilledCost approximately 0.00.
+- **azure_cross_cloud vs its Parquet file:** MATCH — 135,253 rows; EffectiveCost 35,445.86; BilledCost 35,445.86.
+- **focus_unified vs the sum of the two Parquet files:** MATCH — 135,416 rows; EffectiveCost 35,445.86; BilledCost 35,445.86.
+
+The `focus_unified` view contains 163 AWS rows and 135,253 Azure rows.
+
+**Overall reconciliation: ALL CHECKS MATCH.**
+
+Cost tolerance: 0.01.
+
 ## 5. AWS CUR 2.0 schema notes
 
 File: `FinOpsFlow_AWS_CUR-00001.snappy.parquet`, 163 rows, about 125 columns, one AWS account, billing period 1 Dec 2026 to 1 Jan 2027, usage dated 9 to 10 Dec 2026.
