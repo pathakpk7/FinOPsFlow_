@@ -1,0 +1,5 @@
+mart,expected_groups,actual_groups,group_count_match,all_groups_match,billed_cost_match,effective_cost_match,max_billed_cost_difference,max_effective_cost_difference,status
+fct_daily_cloud_cost,25,25,True,True,True,True,0.0,0.0,PASS
+fct_provider_cost,2,2,True,True,True,True,0.0,0.0,PASS
+fct_service_cost,80,80,True,True,True,True,0.0,0.0,PASS
+fct_account_cost,13,13,True,True,True,True,0.0,0.0,PASS

@@ -1,0 +1,3 @@
+model,source_records,dbt_records,record_count_match,date_coverage_match,dau_values_match,max_dau_difference,status
+stg_application_usage_dau_daily,365,365,True,True,True,0,PASS
+fct_daily_active_users,365,365,True,True,True,0,PASS

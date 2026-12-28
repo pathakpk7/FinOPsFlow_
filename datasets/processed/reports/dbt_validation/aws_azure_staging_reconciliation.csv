@@ -1,0 +1,3 @@
+provider,source_records,staging_records,record_count_match,source_billed_cost,staging_billed_cost,billed_cost_difference,billed_cost_match,source_effective_cost,staging_effective_cost,effective_cost_difference,effective_cost_match,source_missing_billed_cost,staging_missing_billed_cost,source_missing_effective_cost,staging_missing_effective_cost,status
+AWS,163,163,True,-1.9999999995131063e-10,-1.9999999995131063e-10,0.0,True,-1.9999999995131063e-10,-1.9999999995131063e-10,0.0,True,0,0,0,0,PASS
+Azure,135253,135253,True,35445.859030006955,35445.859030006955,0.0,True,35445.859030006955,35445.859030006955,0.0,True,0,0,0,0,PASS

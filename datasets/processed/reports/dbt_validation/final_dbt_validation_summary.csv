@@ -1,0 +1,10 @@
+validation_area,checks_passed,checks_total,status
+Database model discovery,12,12,PASS
+AWS and Azure staging,2,2,PASS
+Intermediate cloud billing,1,1,PASS
+Provider-level reconciliation,2,2,PASS
+Cost aggregation marts,4,4,PASS
+DAU staging and fact models,2,2,PASS
+Synthetic billing staging,22,22,PASS
+Daily CPAU calculation,22,22,PASS
+Aggregate CPAU reconciliation,1,1,PASS
