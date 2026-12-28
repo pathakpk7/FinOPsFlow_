@@ -8,7 +8,7 @@ SELECT
     CAST(credits AS DOUBLE) AS credits,
     CAST(instance AS VARCHAR) AS instance
 FROM read_csv_auto(
-    '/workspaces/FinOPsFlow_/datasets/cloud_cost_anamoly/synthetic_billing.csv'
+    '{{ env_var('FINOPSFLOW_DATA_DIR', 'datasets') }}/cloud_cost_anamoly/synthetic_billing.csv'
 )
 WHERE CAST(usage_start_time AS DATE)
       BETWEEN DATE '2025-12-10' AND DATE '2025-12-31'

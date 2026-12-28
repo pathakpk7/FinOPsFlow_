@@ -19,4 +19,4 @@ SELECT
     CAST(NULL AS VARCHAR) AS provider_usage_type,
     CAST(x_CostCenter AS VARCHAR) AS cost_center,
     CAST(x_ResourceGroupName AS VARCHAR) AS resource_group_name
-FROM read_parquet('/workspaces/FinOPsFlow_/datasets/processed/cleaned/azure_focus_actual_schema_aligned.parquet')
+FROM read_parquet('{{ env_var('FINOPSFLOW_DATA_DIR', 'datasets') }}/processed/cleaned/azure_focus_actual_schema_aligned.parquet')
