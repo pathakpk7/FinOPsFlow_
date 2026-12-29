@@ -33,3 +33,5 @@ dist/
 .env
 .env.*
 !.env.example
+.vercel
+!finopsflow/olap/finopsflow.vercel.duckdb

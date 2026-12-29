@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
@@ -8,7 +9,15 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT || 8000);
-const DEFAULT_DB_PATH = path.resolve(__dirname, '../finopsflow/olap/finopsflow.duckdb');
+const DB_FILENAME = process.env.VERCEL ? 'finopsflow.vercel.duckdb' : 'finopsflow.duckdb';
+const CANDIDATE_DB_PATHS = [
+  path.resolve(__dirname, `../finopsflow/olap/${DB_FILENAME}`),
+  path.resolve(process.cwd(), `finopsflow/olap/${DB_FILENAME}`),
+  path.resolve(__dirname, '../finopsflow/olap/finopsflow.duckdb'),
+  path.resolve(process.cwd(), 'finopsflow/olap/finopsflow.duckdb'),
+];
+const DEFAULT_DB_PATH =
+  CANDIDATE_DB_PATHS.find((candidate) => fs.existsSync(candidate)) ?? CANDIDATE_DB_PATHS[0];
 const DB_PATH = process.env.FINOPSFLOW_DUCKDB_PATH
   ? path.resolve(process.env.FINOPSFLOW_DUCKDB_PATH)
   : DEFAULT_DB_PATH;
@@ -933,7 +942,11 @@ app.use((err, _req, res, _next) => {
   });
 });
 
-app.listen(PORT, () => {
-  console.log(`FinOpsFlow read-only API listening on http://localhost:${PORT}`);
-  console.log(`Connected in READ_ONLY mode to: ${DB_PATH}`);
-});
+export default app;
+
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`FinOpsFlow read-only API listening on http://localhost:${PORT}`);
+    console.log(`Connected in READ_ONLY mode to: ${DB_PATH}`);
+  });
+}
