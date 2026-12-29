@@ -12,9 +12,23 @@ SELECT
     CAST(EffectiveCost AS DOUBLE) AS effective_cost,
     CAST(ListCost AS DOUBLE) AS list_cost,
     CAST(ChargeCategory AS VARCHAR) AS charge_category,
-    CAST(ServiceCategory AS VARCHAR) AS service_category,
+    CASE
+        WHEN ServiceName = 'AWS Data Transfer' THEN 'Networking'
+        WHEN ServiceName = 'AWS Glue' THEN 'Analytics'
+        WHEN ServiceName = 'Amazon Simple Storage Service' THEN 'Storage'
+        WHEN ServiceName IN (
+            'AWS Key Management Service',
+            'AWS Payment Cryptography',
+            'AWS Secrets Manager'
+        ) THEN 'Security'
+        WHEN ServiceName IN (
+            'Amazon Simple Notification Service',
+            'Amazon Simple Queue Service'
+        ) THEN 'Integration'
+        ELSE COALESCE(NULLIF(TRIM(CAST(ServiceCategory AS VARCHAR)), ''), 'Other')
+    END AS service_category,
     CAST(ServiceName AS VARCHAR) AS service_name,
-    CAST(ResourceId AS VARCHAR) AS resource_id,
+    NULLIF(LOWER(TRIM(CAST(ResourceId AS VARCHAR))), '') AS resource_id,
     CAST(AWS_ChargeType AS VARCHAR) AS provider_charge_type,
     CAST(AWS_UsageType AS VARCHAR) AS provider_usage_type,
     CAST(NULL AS VARCHAR) AS cost_center,

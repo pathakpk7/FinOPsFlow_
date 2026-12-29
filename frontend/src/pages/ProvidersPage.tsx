@@ -133,7 +133,11 @@ export function ProvidersPage({ refreshTrigger }: ProvidersPageProps) {
         <KpiCard
           title="Total Billing Line Items"
           value={providers.loading ? '—' : formatInteger(totalRecords)}
-          subtitle="135,253 Azure + 163 AWS CUR rows"
+          subtitle={
+            azureSummary && awsSummary
+              ? `${formatInteger(azureSummary.billing_record_count)} Azure + ${formatInteger(awsSummary.billing_record_count)} AWS CUR rows`
+              : undefined
+          }
           icon={Database}
           accent="indigo"
           loading={providers.loading}
@@ -141,7 +145,11 @@ export function ProvidersPage({ refreshTrigger }: ProvidersPageProps) {
         <KpiCard
           title="Distinct Services"
           value={providers.loading ? '—' : formatInteger(totalServices)}
-          subtitle="35 Azure + 8 AWS services"
+          subtitle={
+            azureSummary && awsSummary
+              ? `${formatInteger(azureSummary.service_count)} Azure + ${formatInteger(awsSummary.service_count)} AWS services`
+              : undefined
+          }
           icon={Layers}
           accent="amber"
           loading={providers.loading}

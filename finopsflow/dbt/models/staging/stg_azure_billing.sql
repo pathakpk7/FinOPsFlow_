@@ -2,7 +2,7 @@ SELECT
     'Azure' AS source_provider,
     CAST(ProviderName AS VARCHAR) AS provider_name,
     CAST(BillingAccountId AS VARCHAR) AS billing_account_id,
-    CAST(SubAccountId AS VARCHAR) AS sub_account_id,
+    COALESCE(NULLIF(TRIM(CAST(SubAccountId AS VARCHAR)), ''), 'Billing-Account-Level') AS sub_account_id,
     CAST(BillingPeriodStart AS TIMESTAMP) AS billing_period_start,
     CAST(BillingPeriodEnd AS TIMESTAMP) AS billing_period_end,
     CAST(ChargePeriodStart AS TIMESTAMP) AS charge_period_start,
@@ -14,9 +14,9 @@ SELECT
     CAST(ChargeCategory AS VARCHAR) AS charge_category,
     CAST(ServiceCategory AS VARCHAR) AS service_category,
     CAST(ServiceName AS VARCHAR) AS service_name,
-    CAST(ResourceId AS VARCHAR) AS resource_id,
+    NULLIF(LOWER(TRIM(CAST(ResourceId AS VARCHAR))), '') AS resource_id,
     CAST(NULL AS VARCHAR) AS provider_charge_type,
     CAST(NULL AS VARCHAR) AS provider_usage_type,
     CAST(x_CostCenter AS VARCHAR) AS cost_center,
     CAST(x_ResourceGroupName AS VARCHAR) AS resource_group_name
-FROM read_parquet('{{ env_var('FINOPSFLOW_DATA_DIR', 'datasets') }}/processed/cleaned/azure_focus_actual_schema_aligned.parquet')
+FROM read_parquet('{{ env_var('FINOPSFLOW_DATA_DIR', 'datasets') }}/processed/cleaned/azure_focus_1_0_schema_aligned.parquet')

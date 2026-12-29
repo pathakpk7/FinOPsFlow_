@@ -52,6 +52,36 @@ models:
       - name: cost_per_active_user
         data_tests:
           - not_null
+  - name: stg_aws_billing
+    description: "Staging model for AWS FOCUS billing records (aws_focus_transformed.parquet), normalizing ServiceCategory to FOCUS 1.0 values and lowercasing resource_id."
+    columns:
+      - name: source_provider
+        data_tests:
+          - not_null
+      - name: billed_cost
+        description: "FOCUS BilledCost sourced from aws_focus_transformed.parquet BilledCost."
+        data_tests:
+          - not_null
+      - name: effective_cost
+        description: "FOCUS EffectiveCost sourced from aws_focus_transformed.parquet EffectiveCost."
+        data_tests:
+          - not_null
+
+  - name: stg_azure_billing
+    description: "Staging model for Azure FOCUS 1.0 billing records (azure_focus_1_0_schema_aligned.parquet, lossless export of EA-Cost-FOCUS_1.0.csv). Distinguishes actual BilledCost ($35,445.86) from amortized EffectiveCost ($36,040.60) per FOCUS 1.0 semantics."
+    columns:
+      - name: source_provider
+        data_tests:
+          - not_null
+      - name: billed_cost
+        description: "FOCUS BilledCost sourced from EA-Cost-FOCUS_1.0 BilledCost (actual invoice basis; matches EA-Cost-Actual.csv CostInBillingCurrency)."
+        data_tests:
+          - not_null
+      - name: effective_cost
+        description: "FOCUS EffectiveCost sourced from EA-Cost-FOCUS_1.0 EffectiveCost (amortized basis; matches EA-Cost-Amortized.csv CostInBillingCurrency)."
+        data_tests:
+          - not_null
+
   - name: int_cloud_billing
     description: "Unified AWS and Azure billing records aligned to common analytical fields."
     columns:
@@ -70,6 +100,29 @@ models:
       - name: effective_cost
         data_tests:
           - not_null
+      - name: list_cost
+        data_tests:
+          - not_null
+      - name: charge_category
+        data_tests:
+          - not_null
+      - name: service_category
+        data_tests:
+          - not_null
+          - accepted_values:
+              values:
+                - 'AI and Machine Learning'
+                - 'Analytics'
+                - 'Compute'
+                - 'Databases'
+                - 'Developer Tools'
+                - 'Integration'
+                - 'Management and Governance'
+                - 'Networking'
+                - 'Security'
+                - 'Storage'
+                - 'Web'
+                - 'Other'
       - name: service_name
         data_tests:
           - not_null
@@ -104,6 +157,9 @@ models:
     description: "Cloud cost aggregated by provider, service category, and service name."
     columns:
       - name: source_provider
+        data_tests:
+          - not_null
+      - name: service_category
         data_tests:
           - not_null
       - name: service_name
