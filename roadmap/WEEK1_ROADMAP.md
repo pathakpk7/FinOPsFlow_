@@ -11,12 +11,12 @@ By the end of Week 1 the team has sample AWS and Azure billing datasets understo
 
 | # | Deliverable | Output |
 |---|-------------|--------|
-| 1 | Project overview and Week 1 objectives | `README.md`, `WEEK1_ROADMAP.md` |
+| 1 | Project overview and Week 1 objectives | `../README.md`, `WEEK1_ROADMAP.md` |
 | 2 | AWS and Azure sample datasets, organised and shared | `data/raw/aws/`, `data/raw/azure/` |
-| 3 | Billing field documentation and data flow | `docs/aws_fields.md`, `docs/azure_fields.md`, `docs/data_flow.md` |
+| 3 | Billing field documentation and data flow | `../aws/AWS_Billing_Fields.md`, `../azure/Azure_Billing_Fields.md`, `../documentation/FinOpsFlow_DataFlow_documentation.md` |
 | 4 | Python ingestion pipeline (CSV to Parquet) | `finopsflow/ingest/` |
 | 5 | DuckDB database with sample tables and SQL queries | `finopsflow/olap/`, `sql/` |
-| 6 | Validation checklist and results | `docs/validation_checklist.md` |
+| 6 | Validation checklist and results | `../focus/FOCUS_Field_Mapping_Validation.md` |
 
 ## Proposed Repo Structure
 
