@@ -106,8 +106,6 @@ The AWS and Azure data come from different periods and different sources: AWS is
 
 ### Source-to-output reconciliation
 
-### Source-to-output reconciliation
-
 Run `python finopsflow/olap/reconcile_sources.py`; the full output with file sizes, SHA-256 checksums and totals is in `finopsflow/olap/results/reconciliation.md`.
 
 It recounts every source file directly and compares it with the DuckDB table:
@@ -215,4 +213,4 @@ General:
 - AWS billed cost (31,145) is far above its effective cost (1,992) in `focus_full`; how `EffectiveCost` is derived for those rows should be confirmed with Member 1 or 2.
 - The data covers 2024 and December 2026 with nothing in between, so "monthly" analysis has little time depth.
 - `focus_unified` mixes the public FOCUS sample with the team's own AWS account; use the `SourceTable` column to separate them.
-- Azure billing data and the final FOCUS mappings from the other members are still to be added.
+- The reconciled Azure cross-cloud dataset is loaded and validated. Any additional Azure billing extracts or final FOCUS mapping revisions should be incorporated and re-reconciled when they are delivered.
