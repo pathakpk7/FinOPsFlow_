@@ -1,6 +1,6 @@
 # Source reconciliation
 
-Reconciliation run 2026-12-29 23:28   database: finopsflow.duckdb
+Reconciliation run 2026-12-30 23:31   database: finopsflow.duckdb
 
 ## focus_full
 - source file: `datasets/FOCUS-1.0/focus_data_table.csv.gz`
@@ -21,11 +21,6 @@ Reconciliation run 2026-12-29 23:28   database: finopsflow.duckdb
 - table `aws_cross_cloud`: rows 163, EffectiveCost -0.00, BilledCost -0.00
 - file vs table: **MATCH**
 
-- file ListCost: 105,016.12
-- table ListCost: 105,016.12
-- file ContractedCost: 73,348.46
-- table ContractedCost: 73,348.46
-- ListCost and ContractedCost: **MATCH**
 ## azure_cross_cloud
 - source file: `datasets/processed/cleaned/azure_focus_cross_cloud_aligned.parquet`
 - size: 2.9 MB; SHA-256: `7e77f4a623f68df22b1f12ad55c9cc7fa231172c797b5b6e54402071fa0425ce`
@@ -33,11 +28,6 @@ Reconciliation run 2026-12-29 23:28   database: finopsflow.duckdb
 - table `azure_cross_cloud`: rows 135,253, EffectiveCost 35,445.86, BilledCost 35,445.86
 - file vs table: **MATCH**
 
-- file ListCost: 105,016.12
-- table ListCost: 105,016.12
-- file ContractedCost: 73,348.46
-- table ContractedCost: 73,348.46
-- ListCost and ContractedCost: **MATCH**
 ## azure_actual_aligned (reference)
 - source file: `datasets/processed/cleaned/azure_focus_actual_schema_aligned.parquet`
 - size: 2.9 MB; SHA-256: `7e77f4a623f68df22b1f12ad55c9cc7fa231172c797b5b6e54402071fa0425ce`
@@ -45,11 +35,6 @@ Reconciliation run 2026-12-29 23:28   database: finopsflow.duckdb
 - table `azure_actual_aligned`: rows 135,253, EffectiveCost 35,445.86, BilledCost 35,445.86
 - file vs table: **MATCH**
 
-- file ListCost: 105,016.12
-- table ListCost: 105,016.12
-- file ContractedCost: 73,348.46
-- table ContractedCost: 73,348.46
-- ListCost and ContractedCost: **MATCH**
 ## azure_amortized_aligned (not in the view)
 - source file: `datasets/processed/cleaned/azure_focus_amortized_schema_aligned.parquet`
 - size: 2.5 MB; SHA-256: `99e0bb66e335556086ee462886c93593e47998988fb414547796dc4419e304b6`
@@ -57,11 +42,6 @@ Reconciliation run 2026-12-29 23:28   database: finopsflow.duckdb
 - table `azure_amortized_aligned`: rows 135,271, EffectiveCost 36,040.60, BilledCost 36,040.60
 - file vs table: **MATCH**
 
-- file ListCost: 105,016.12
-- table ListCost: 105,016.12
-- file ContractedCost: 73,348.46
-- table ContractedCost: 73,348.46
-- ListCost and ContractedCost: **MATCH**
 ## focus_unified (view)
 ## Source date ranges and scope
 - AWS: December 2026 (163 rows).

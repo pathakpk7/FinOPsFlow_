@@ -131,19 +131,19 @@ for label, table, rel, kind in SOURCES:
     if table == "focus_full":
         file_extra, table_extra = focus_full_extra_totals(path, table)
 
-    say(f"- file ListCost: {file_extra[0]:,.2f}")
-    say(f"- table ListCost: {table_extra[0]:,.2f}")
+        say(f"- file ListCost: {file_extra[0]:,.2f}")
+        say(f"- table ListCost: {table_extra[0]:,.2f}")
 
-    say(f"- file ContractedCost: {file_extra[1]:,.2f}")
-    say(f"- table ContractedCost: {table_extra[1]:,.2f}")
+        say(f"- file ContractedCost: {file_extra[1]:,.2f}")
+        say(f"- table ContractedCost: {table_extra[1]:,.2f}")
 
-    extra_ok = (
-        close(file_extra[0], table_extra[0])
-        and close(file_extra[1], table_extra[1])
-    )
+        extra_ok = (
+            close(file_extra[0], table_extra[0])
+            and close(file_extra[1], table_extra[1])
+        )
 
-    all_ok &= extra_ok
-    say(f"- ListCost and ContractedCost: **{'MATCH' if extra_ok else 'MISMATCH'}**")
+        all_ok &= extra_ok
+        say(f"- ListCost and ContractedCost: **{'MATCH' if extra_ok else 'MISMATCH'}**")
     results[table] = (t_rows, t_eff or 0, t_bil or 0)
 
 say("## focus_unified (view)")
