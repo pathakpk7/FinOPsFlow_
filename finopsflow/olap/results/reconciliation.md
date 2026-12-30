@@ -1,6 +1,6 @@
 # Source reconciliation
 
-Reconciliation run 2026-12-28 20:30   database: finopsflow.duckdb
+Reconciliation run 2026-12-29 23:28   database: finopsflow.duckdb
 
 ## focus_full
 - source file: `datasets/FOCUS-1.0/focus_data_table.csv.gz`
