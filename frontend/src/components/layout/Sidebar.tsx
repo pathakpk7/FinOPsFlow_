@@ -1,5 +1,4 @@
 import {
-  Activity,
   Building2,
   Cloud,
   DollarSign,
@@ -12,6 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import type { NavSection } from '../../types/finops';
+import { FinOpsLogo } from '../shared/FinOpsLogo';
 
 export interface NavItem {
   id: NavSection;
@@ -55,19 +55,9 @@ export function Sidebar({
               onSelect('home');
               onCloseMobile();
             }}
-            className="flex items-center gap-2.5 text-left"
+            className="text-left"
           >
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-500/15 text-sky-500 ring-1 ring-sky-500/30">
-              <Activity className="h-4 w-4" />
-            </div>
-            <div>
-              <p className="text-sm font-semibold tracking-tight text-slate-900 dark:text-slate-50">
-                FinOpsFlow
-              </p>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                Cost &amp; Unit Economics
-              </p>
-            </div>
+            <FinOpsLogo size={34} />
           </button>
           <button
             type="button"

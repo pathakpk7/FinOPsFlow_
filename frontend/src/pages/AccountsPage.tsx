@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Building2, Database, DollarSign, Server } from 'lucide-react';
 import { CategoryBarChart } from '../components/charts/CategoryBarChart';
 import { CHART_COLORS } from '../components/charts/ChartConfig';
-import { KpiCard } from '../components/shared/KpiCard';
+import { KpiBentoRow } from '../components/shared/KpiCard';
 import { SectionCard } from '../components/shared/SectionCard';
 import { EmptyState, ErrorState, LoadingState } from '../components/shared/StateNotice';
 import { finopsApi } from '../api/finopsApi';
@@ -45,42 +45,45 @@ export function AccountsPage({ refreshTrigger }: AccountsPageProps) {
         <ErrorState message={accounts.error} onRetry={accounts.refetch} />
       )}
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <KpiCard
-          title="Sub-Accounts Tracked"
-          value={accounts.loading ? '—' : formatInteger(records.length)}
-          subtitle="Active billing accounts & subscriptions"
-          icon={Building2}
-          accent="sky"
-          loading={accounts.loading}
-        />
-        <KpiCard
-          title="Account Effective Cost"
-          value={
-            accounts.loading ? '—' : formatCurrency(totalEffective, currency)
-          }
-          badge={currency ?? 'Unspecified'}
-          icon={DollarSign}
-          accent="emerald"
-          loading={accounts.loading}
-        />
-        <KpiCard
-          title="Total Resources"
-          value={accounts.loading ? '—' : formatInteger(totalResources)}
-          subtitle="Distinct resources across accounts"
-          icon={Server}
-          accent="amber"
-          loading={accounts.loading}
-        />
-        <KpiCard
-          title="Billing Line Items"
-          value={accounts.loading ? '—' : formatInteger(totalRecords)}
-          subtitle="Matched account billing rows"
-          icon={Database}
-          accent="indigo"
-          loading={accounts.loading}
-        />
-      </div>
+      <KpiBentoRow
+        columns={4}
+        cards={[
+          {
+            title: 'Sub-Accounts Tracked',
+            value: accounts.loading ? '—' : formatInteger(records.length),
+            subtitle: 'Active billing accounts & subscriptions',
+            icon: Building2,
+            accent: 'sky',
+            loading: accounts.loading,
+          },
+          {
+            title: 'Account Effective Cost',
+            value: accounts.loading
+              ? '—'
+              : formatCurrency(totalEffective, currency),
+            badge: currency ?? 'Unspecified',
+            icon: DollarSign,
+            accent: 'emerald',
+            loading: accounts.loading,
+          },
+          {
+            title: 'Total Resources',
+            value: accounts.loading ? '—' : formatInteger(totalResources),
+            subtitle: 'Distinct resources across accounts',
+            icon: Server,
+            accent: 'amber',
+            loading: accounts.loading,
+          },
+          {
+            title: 'Billing Line Items',
+            value: accounts.loading ? '—' : formatInteger(totalRecords),
+            subtitle: 'Matched account billing rows',
+            icon: Database,
+            accent: 'indigo',
+            loading: accounts.loading,
+          },
+        ]}
+      />
 
       <SectionCard
         title="Account-Level Expenditure"

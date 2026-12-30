@@ -2,7 +2,7 @@ import { Cloud, Database, Info, Layers, Server } from 'lucide-react';
 import { CategoryBarChart } from '../components/charts/CategoryBarChart';
 import { CHART_COLORS } from '../components/charts/ChartConfig';
 import { ProviderSharePie } from '../components/charts/ProviderSharePie';
-import { KpiCard } from '../components/shared/KpiCard';
+import { KpiBentoRow } from '../components/shared/KpiCard';
 import { SectionCard } from '../components/shared/SectionCard';
 import { EmptyState, ErrorState, LoadingState } from '../components/shared/StateNotice';
 import { finopsApi } from '../api/finopsApi';
@@ -113,48 +113,51 @@ export function ProvidersPage({ refreshTrigger }: ProvidersPageProps) {
         <ErrorState message={providers.error} onRetry={providers.refetch} />
       )}
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <KpiCard
-          title="Providers Tracked"
-          value={providers.loading ? '—' : formatInteger(records.length)}
-          subtitle="Unified FOCUS 1.0 schema"
-          icon={Cloud}
-          accent="sky"
-          loading={providers.loading}
-        />
-        <KpiCard
-          title="Combined Effective Cost"
-          value={providers.loading ? '—' : formatCurrency(totalEffective, currency)}
-          badge={currency ?? 'Unspecified'}
-          icon={Server}
-          accent="emerald"
-          loading={providers.loading}
-        />
-        <KpiCard
-          title="Total Billing Line Items"
-          value={providers.loading ? '—' : formatInteger(totalRecords)}
-          subtitle={
-            azureSummary && awsSummary
-              ? `${formatInteger(azureSummary.billing_record_count)} Azure + ${formatInteger(awsSummary.billing_record_count)} AWS CUR rows`
-              : undefined
-          }
-          icon={Database}
-          accent="indigo"
-          loading={providers.loading}
-        />
-        <KpiCard
-          title="Distinct Services"
-          value={providers.loading ? '—' : formatInteger(totalServices)}
-          subtitle={
-            azureSummary && awsSummary
-              ? `${formatInteger(azureSummary.service_count)} Azure + ${formatInteger(awsSummary.service_count)} AWS services`
-              : undefined
-          }
-          icon={Layers}
-          accent="amber"
-          loading={providers.loading}
-        />
-      </div>
+      <KpiBentoRow
+        columns={4}
+        cards={[
+          {
+            title: 'Providers Tracked',
+            value: providers.loading ? '—' : formatInteger(records.length),
+            subtitle: 'Unified FOCUS 1.0 schema',
+            icon: Cloud,
+            accent: 'sky',
+            loading: providers.loading,
+          },
+          {
+            title: 'Combined Effective Cost',
+            value: providers.loading
+              ? '—'
+              : formatCurrency(totalEffective, currency),
+            badge: currency ?? 'Unspecified',
+            icon: Server,
+            accent: 'emerald',
+            loading: providers.loading,
+          },
+          {
+            title: 'Total Billing Line Items',
+            value: providers.loading ? '—' : formatInteger(totalRecords),
+            subtitle:
+              azureSummary && awsSummary
+                ? `${formatInteger(azureSummary.billing_record_count)} Azure + ${formatInteger(awsSummary.billing_record_count)} AWS CUR rows`
+                : undefined,
+            icon: Database,
+            accent: 'indigo',
+            loading: providers.loading,
+          },
+          {
+            title: 'Distinct Services',
+            value: providers.loading ? '—' : formatInteger(totalServices),
+            subtitle:
+              azureSummary && awsSummary
+                ? `${formatInteger(azureSummary.service_count)} Azure + ${formatInteger(awsSummary.service_count)} AWS services`
+                : undefined,
+            icon: Layers,
+            accent: 'amber',
+            loading: providers.loading,
+          },
+        ]}
+      />
 
       {providers.loading ? (
         <LoadingState label="Loading separate Azure & AWS analytical breakdowns..." />

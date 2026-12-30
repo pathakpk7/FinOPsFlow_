@@ -1,6 +1,8 @@
 import type { LucideIcon } from 'lucide-react';
+import type { MagicBentoItem } from '../ui/MagicBento';
+import { BentoGrid } from './BentoGrid';
 
-interface KpiCardProps {
+export interface KpiCardProps {
   title: string;
   value: string;
   subtitle?: string;
@@ -18,7 +20,7 @@ const ACCENT_CLASSES: Record<NonNullable<KpiCardProps['accent']>, string> = {
   slate: 'bg-slate-500/10 text-slate-600 border-slate-500/20 dark:text-slate-300',
 };
 
-export function KpiCard({
+export function KpiCardContent({
   title,
   value,
   subtitle,
@@ -28,7 +30,7 @@ export function KpiCard({
   loading = false,
 }: KpiCardProps) {
   return (
-    <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-sky-500/30">
+    <div className="flex h-full flex-col justify-between">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -61,5 +63,42 @@ export function KpiCard({
         </div>
       )}
     </div>
+  );
+}
+
+export function KpiCard(props: KpiCardProps) {
+  return (
+    <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-sky-500/30">
+      <KpiCardContent {...props} />
+    </div>
+  );
+}
+
+/**
+ * Renders an entire KPI row inside MagicBento so cards share spotlight,
+ * synchronized border glow, spring entrance, and click light waves.
+ */
+export function KpiBentoRow({
+  cards,
+  columns,
+}: {
+  cards: Array<KpiCardProps & { id?: string }>;
+  columns?: number;
+}) {
+  const items: MagicBentoItem[] = cards.map((card, idx) => ({
+    id: card.id ?? `${card.title}-${idx}`,
+    content: <KpiCardContent {...card} />,
+  }));
+
+  return (
+    <BentoGrid
+      items={items}
+      columns={columns ?? cards.length}
+      rowHeight={136}
+      autoHeight
+      gap={16}
+      radius={14}
+      enableStars={false}
+    />
   );
 }

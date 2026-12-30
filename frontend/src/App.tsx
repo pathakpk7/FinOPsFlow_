@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { finopsApi } from './api/finopsApi';
 import { DashboardLayout } from './components/layout/DashboardLayout';
+import { ThemeModeProvider } from './components/shared/BentoGrid';
 import { AccountsPage } from './pages/AccountsPage';
 import { ActiveUsersPage } from './pages/ActiveUsersPage';
 import { AnomaliesPage } from './pages/AnomaliesPage';
@@ -59,19 +60,20 @@ export function App() {
   };
 
   return (
-    <DashboardLayout
-      activeSection={activeSection}
-      onSelectSection={setActiveSection}
-      dateRange={dateRange}
-      onDateRangeChange={setDateRange}
-      onResetDateRange={() => setDateRange(EMPTY_DATE_RANGE)}
-      onRefresh={handleRefresh}
-      isRefreshing={isRefreshing}
-      apiHealthy={apiHealthy}
-      lastUpdated={lastUpdated}
-      theme={theme}
-      onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
-    >
+    <ThemeModeProvider theme={theme}>
+      <DashboardLayout
+        activeSection={activeSection}
+        onSelectSection={setActiveSection}
+        dateRange={dateRange}
+        onDateRangeChange={setDateRange}
+        onResetDateRange={() => setDateRange(EMPTY_DATE_RANGE)}
+        onRefresh={handleRefresh}
+        isRefreshing={isRefreshing}
+        apiHealthy={apiHealthy}
+        lastUpdated={lastUpdated}
+        theme={theme}
+        onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+      >
       {activeSection === 'home' && (
         <HomePage
           refreshTrigger={refreshTrigger}
@@ -110,7 +112,8 @@ export function App() {
       {activeSection === 'anomalies' && (
         <AnomaliesPage refreshTrigger={refreshTrigger} />
       )}
-    </DashboardLayout>
+      </DashboardLayout>
+    </ThemeModeProvider>
   );
 }
 

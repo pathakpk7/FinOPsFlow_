@@ -5,7 +5,7 @@ import { CHART_COLORS } from '../components/charts/ChartConfig';
 import { ProviderSharePie } from '../components/charts/ProviderSharePie';
 import { TrendChart } from '../components/charts/TrendChart';
 import { UnitEconomicsComparisonChart } from '../components/charts/UnitEconomicsComparisonChart';
-import { KpiCard } from '../components/shared/KpiCard';
+import { KpiBentoRow } from '../components/shared/KpiCard';
 import { SectionCard } from '../components/shared/SectionCard';
 import {
   EmptyState,
@@ -114,77 +114,70 @@ export function OverviewPage({
         description="Unified FOCUS 1.0 cloud billing covers AWS & Azure expenditure (Jun 2024 & Dec 2026) in USD; Unit Economics covers the validated 22-day overlap (Dec 10–31, 2025) where the synthetic cost unit is unspecified."
       />
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
-        <KpiCard
-          title="Total Cloud Cost"
-          value={
-            ov
+      <KpiBentoRow
+        columns={5}
+        cards={[
+          {
+            title: 'Total Cloud Cost',
+            value: ov
               ? formatCurrency(ov.cloud_cost.total_effective_cost, currency)
-              : '—'
-          }
-          subtitle={
-            ov?.cloud_cost.date_range.min_date
+              : '—',
+            subtitle: ov?.cloud_cost.date_range.min_date
               ? `${ov.cloud_cost.date_range.min_date} to ${ov.cloud_cost.date_range.max_date}`
-              : 'No billing records in range'
-          }
-          badge={currency ?? 'Multi/None'}
-          icon={DollarSign}
-          accent="sky"
-          loading={overview.loading}
-        />
-
-        <KpiCard
-          title="Daily Active Users"
-          value={ov ? formatDecimal(ov.dau.average_dau, 2) : '—'}
-          subtitle={
-            ov
+              : 'No billing records in range',
+            badge: currency ?? 'Multi/None',
+            icon: DollarSign,
+            accent: 'sky',
+            loading: overview.loading,
+          },
+          {
+            title: 'Daily Active Users',
+            value: ov ? formatDecimal(ov.dau.average_dau, 2) : '—',
+            subtitle: ov
               ? `Avg across ${formatInteger(ov.dau.total_days)} days · Peak ${formatInteger(ov.dau.max_dau)}`
-              : undefined
-          }
-          badge={ov ? `${formatInteger(ov.dau.total_active_user_days)} user-days` : undefined}
-          icon={Users}
-          accent="emerald"
-          loading={overview.loading}
-        />
-
-        <KpiCard
-          title="Cost Per Active User"
-          value={ov ? formatCpau(ov.unit_economics.weighted_cpau) : '—'}
-          subtitle={
-            ov
+              : undefined,
+            badge: ov
+              ? `${formatInteger(ov.dau.total_active_user_days)} user-days`
+              : undefined,
+            icon: Users,
+            accent: 'emerald',
+            loading: overview.loading,
+          },
+          {
+            title: 'Cost Per Active User',
+            value: ov ? formatCpau(ov.unit_economics.weighted_cpau) : '—',
+            subtitle: ov
               ? `Avg daily: ${formatCpau(ov.unit_economics.average_daily_cpau)}`
-              : undefined
-          }
-          badge="Unspecified unit"
-          icon={Scale}
-          accent="amber"
-          loading={overview.loading}
-        />
-
-        <KpiCard
-          title="Total Billing Records"
-          value={ov ? formatInteger(ov.cloud_cost.total_billing_records) : '—'}
-          subtitle={
-            ov
+              : undefined,
+            badge: 'Unspecified unit',
+            icon: Scale,
+            accent: 'amber',
+            loading: overview.loading,
+          },
+          {
+            title: 'Total Billing Records',
+            value: ov ? formatInteger(ov.cloud_cost.total_billing_records) : '—',
+            subtitle: ov
               ? `+ ${formatInteger(ov.unit_economics.billing_record_count)} unit-econ rows`
-              : undefined
-          }
-          badge={ov ? `${formatInteger(ov.cloud_cost.active_days)} billing days` : undefined}
-          icon={Database}
-          accent="indigo"
-          loading={overview.loading}
-        />
-
-        <KpiCard
-          title="Cloud Providers"
-          value={ov ? formatInteger(ov.cloud_cost.provider_count) : '—'}
-          subtitle="AWS CUR 2.0 & Azure FOCUS"
-          badge="FOCUS 1.0"
-          icon={Cloud}
-          accent="slate"
-          loading={overview.loading}
-        />
-      </div>
+              : undefined,
+            badge: ov
+              ? `${formatInteger(ov.cloud_cost.active_days)} billing days`
+              : undefined,
+            icon: Database,
+            accent: 'indigo',
+            loading: overview.loading,
+          },
+          {
+            title: 'Cloud Providers',
+            value: ov ? formatInteger(ov.cloud_cost.provider_count) : '—',
+            subtitle: 'AWS CUR 2.0 & Azure FOCUS',
+            badge: 'FOCUS 1.0',
+            icon: Cloud,
+            accent: 'slate',
+            loading: overview.loading,
+          },
+        ]}
+      />
 
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
         <SectionCard

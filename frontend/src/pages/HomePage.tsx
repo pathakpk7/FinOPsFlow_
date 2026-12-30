@@ -1,5 +1,4 @@
 import {
-  Activity,
   ArrowRight,
   Building2,
   CheckCircle2,
@@ -13,13 +12,17 @@ import {
   Users,
 } from 'lucide-react';
 import { finopsApi } from '../api/finopsApi';
+import { BentoGrid } from '../components/shared/BentoGrid';
+import { FinOpsLogo } from '../components/shared/FinOpsLogo';
 import { SectionCard } from '../components/shared/SectionCard';
 import { ErrorState, InfoBanner } from '../components/shared/StateNotice';
+import type { MagicBentoItem } from '../components/ui/MagicBento';
 import { useApiQuery } from '../hooks/useApiQuery';
 import type { NavSection } from '../types/finops';
 import {
   formatCpau,
   formatCurrency,
+  formatDecimal,
   formatInteger,
   formatUnspecifiedCost,
 } from '../utils/formatters';
@@ -53,26 +56,102 @@ export function HomePage({ refreshTrigger, onNavigate }: HomePageProps) {
     (p) => p.source_provider === 'Azure'
   );
 
-  const pipelineStages = [
+  const showcaseItems: MagicBentoItem[] = [
     {
-      step: '01 · Billing Ingestion',
-      detail:
-        'Ingests AWS CUR 2.0 Parquet exports, Azure EA billing CSVs, and application usage telemetry into structured columnar storage.',
+      id: 'bento-cost',
+      label: 'FOCUS 1.0 Spend',
+      icon: <DollarSign className="h-4 w-4 text-sky-400" />,
+      title: ov ? formatCurrency(ov.cloud_cost.total_effective_cost, currency) : 'Cloud Spend',
+      description: ov
+        ? `${formatInteger(ov.cloud_cost.total_billing_records)} billing rows across ${formatInteger(ov.cloud_cost.provider_count)} providers`
+        : 'Unified multi-cloud billing totals',
+      visual: (
+        <div className="flex h-full flex-col justify-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-3 text-xs tabular-nums">
+          <div className="flex items-center justify-between">
+            <span className="text-slate-400">Azure EA</span>
+            <span className="font-semibold text-sky-400">
+              {azureProvider
+                ? formatCurrency(azureProvider.total_effective_cost, azureProvider.billing_currency)
+                : '—'}
+            </span>
+          </div>
+          <div className="flex items-center justify-between">
+            <span className="text-slate-400">AWS CUR Net</span>
+            <span className="font-semibold text-amber-400">
+              {awsProvider
+                ? formatCurrency(awsProvider.total_effective_cost, awsProvider.billing_currency)
+                : '—'}
+            </span>
+          </div>
+        </div>
+      ),
+      onClick: () => onNavigate('cloud-costs'),
     },
     {
-      step: '02 · FOCUS 1.0 Schema',
-      detail:
-        'Aligns multi-cloud billing records into standardized FOCUS 1.0 dimensions across providers, services, accounts, and charge categories.',
+      id: 'bento-cpau',
+      label: 'Unit Economics',
+      icon: <Scale className="h-4 w-4 text-amber-400" />,
+      title: ov ? `${formatCpau(ov.unit_economics.weighted_cpau)} CPAU` : 'Unit Economics',
+      description: ov
+        ? `${formatInteger(ov.unit_economics.overlap_days)}-day overlap · Avg DAU ${formatDecimal(ov.unit_economics.average_dau, 1)}`
+        : 'Cost per active user allocation',
+      visual: (
+        <div className="flex h-full flex-col justify-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-3 text-xs tabular-nums">
+          <div className="flex items-center justify-between">
+            <span className="text-slate-400">Shared Pool</span>
+            <span className="font-semibold text-slate-100">
+              {ov ? `${formatUnspecifiedCost(ov.unit_economics.total_shared_cost)} units` : '—'}
+            </span>
+          </div>
+          <div className="flex items-center justify-between">
+            <span className="text-slate-400">User-Days</span>
+            <span className="font-semibold text-emerald-400">
+              {ov ? formatInteger(ov.unit_economics.total_active_user_days) : '—'}
+            </span>
+          </div>
+        </div>
+      ),
+      onClick: () => onNavigate('unit-economics'),
     },
     {
-      step: '03 · DuckDB & dbt Marts',
-      detail:
-        'Transforms normalized billing and usage datasets through validated SQL staging, intermediate, and analytical mart models.',
+      id: 'bento-focus',
+      label: 'Cross-Cloud Normalization',
+      icon: <Cloud className="h-4 w-4 text-sky-400" />,
+      title: 'FOCUS 1.0 Alignment',
+      description: 'Standardizes AWS CUR 2.0 and Azure EA records into a single analytical schema.',
+      visual: 'collaboration',
+      colSpan: 2,
+      rowSpan: 2,
+      onClick: () => onNavigate('providers'),
     },
     {
-      step: '04 · Live Analytics',
-      detail:
-        'Serves real-time queries for cloud spend trends, provider splits, unit economics (CPAU), and statistical spend anomalies.',
+      id: 'bento-pipeline',
+      label: 'Validated Warehouse',
+      icon: <Database className="h-4 w-4 text-indigo-400" />,
+      title: 'DuckDB & dbt Pipeline',
+      description: 'Automated SQL staging, intermediate billing union, and tested analytical marts.',
+      visual: 'automation',
+      colSpan: 2,
+      rowSpan: 2,
+      onClick: () => onNavigate('overview'),
+    },
+    {
+      id: 'bento-integrations',
+      label: 'Multi-Source Connectors',
+      icon: <Layers className="h-4 w-4 text-sky-400" />,
+      title: 'Unified Services',
+      description: '80 service-category entries across 13 cloud billing subscriptions.',
+      visual: 'integration',
+      onClick: () => onNavigate('services'),
+    },
+    {
+      id: 'bento-governance',
+      label: 'Audit & Governance',
+      icon: <ShieldAlert className="h-4 w-4 text-emerald-400" />,
+      title: 'Read-Only Access',
+      description: 'Non-destructive DuckDB connection with statistical anomaly checks.',
+      visual: 'security',
+      onClick: () => onNavigate('anomalies'),
     },
   ];
 
@@ -149,6 +228,32 @@ export function HomePage({ refreshTrigger, onNavigate }: HomePageProps) {
     },
   ];
 
+  const moduleBentoItems: MagicBentoItem[] = moduleCards.map((mod) => {
+    const Icon = mod.icon;
+    return {
+      id: mod.id,
+      onClick: () => onNavigate(mod.id),
+      content: (
+        <div className="group flex h-full flex-col justify-between text-left">
+          <div>
+            <div className="flex items-center justify-between">
+              <span className={`inline-flex rounded-lg border p-2 ${mod.accent}`}>
+                <Icon className="h-4 w-4" />
+              </span>
+              <ArrowRight className="h-4 w-4 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-sky-500" />
+            </div>
+            <h3 className="mt-3 text-sm font-semibold text-slate-900 dark:text-slate-100">
+              {mod.title}
+            </h3>
+            <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+              {mod.description}
+            </p>
+          </div>
+        </div>
+      ),
+    };
+  });
+
   return (
     <div className="animate-page-enter space-y-6">
       {(health.error || overview.error) && (
@@ -162,13 +267,10 @@ export function HomePage({ refreshTrigger, onNavigate }: HomePageProps) {
       )}
 
       {/* Product Hero */}
-      <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 shadow-xs sm:p-8">
+      <SectionCard title="" subtitle="">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center gap-2 rounded-full border border-sky-500/25 bg-sky-500/10 px-3 py-1 text-xs font-medium text-sky-600 dark:text-sky-300">
-              <Activity className="h-3.5 w-3.5" />
-              FinOpsFlow · Cloud Cost Intelligence &amp; Unit Economics
-            </div>
+            <FinOpsLogo size={38} subtitle="Cloud Cost Intelligence & Unit Economics" />
 
             <h2 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-50">
               Multi-Cloud Spend Visibility &amp; Cost Per Active User Analytics
@@ -218,7 +320,6 @@ export function HomePage({ refreshTrigger, onNavigate }: HomePageProps) {
             </div>
           </div>
 
-          {/* Live Database Summary */}
           <div className="w-full shrink-0 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-5 lg:w-80">
             <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
               <div className="flex items-center gap-2">
@@ -304,72 +405,53 @@ export function HomePage({ refreshTrigger, onNavigate }: HomePageProps) {
             </dl>
           </div>
         </div>
-      </section>
+      </SectionCard>
 
       <InfoBanner
         title="AWS Net Cost Reconciliation"
         description={`AWS CUR records (163 rows, account 704502241911) total ${formatCurrency(0.0011796109, currency)} in Usage and ${formatCurrency(awsProvider?.total_list_cost ?? 0.0012171022, currency)} in List Cost, offset by ${formatCurrency(-0.0011796111, currency)} in free-tier credits for a net total of ${formatCurrency(awsProvider?.total_effective_cost ?? -2e-10, currency)}.`}
       />
 
-      {/* Platform Architecture */}
-      <SectionCard
-        title="Data Pipeline Architecture"
-        subtitle="End-to-end flow from raw cloud billing exports to standardized unit economics"
-      >
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-          {pipelineStages.map((stage) => (
-            <div
-              key={stage.step}
-              className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-4 transition duration-200 hover:-translate-y-0.5 hover:border-sky-500/35"
-            >
-              <div className="flex items-center gap-2 text-xs font-semibold text-sky-600 dark:text-sky-400">
-                <Database className="h-3.5 w-3.5" />
-                {stage.step}
-              </div>
-              <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-                {stage.detail}
-              </p>
-            </div>
-          ))}
+      {/* Interactive MagicBento Platform Showcase */}
+      <div className="space-y-3">
+        <div>
+          <h2 className="text-sm font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+            Platform Architecture
+          </h2>
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            Interactive capabilities across FOCUS normalization, DuckDB/dbt transforms, and read-only analytics
+          </p>
         </div>
-      </SectionCard>
+        <BentoGrid
+          items={showcaseItems}
+          columns={4}
+          rowHeight={190}
+          autoHeight={false}
+          gap={14}
+          radius={16}
+          textAutoHide
+        />
+      </div>
 
-      {/* Analytics Modules */}
-      <SectionCard
-        title="Analytics Modules"
-        subtitle="Explore cloud expenditure, unit economics, user telemetry, and tagging governance"
-      >
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {moduleCards.map((mod) => {
-            const Icon = mod.icon;
-            return (
-              <button
-                key={mod.id}
-                type="button"
-                onClick={() => onNavigate(mod.id)}
-                className="group flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-4 text-left transition duration-200 hover:-translate-y-0.5 hover:border-sky-500/40"
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span
-                      className={`inline-flex rounded-lg border p-2 ${mod.accent}`}
-                    >
-                      <Icon className="h-4 w-4" />
-                    </span>
-                    <ArrowRight className="h-4 w-4 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-sky-500" />
-                  </div>
-                  <h3 className="mt-3 text-sm font-semibold text-slate-900 dark:text-slate-100">
-                    {mod.title}
-                  </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-                    {mod.description}
-                  </p>
-                </div>
-              </button>
-            );
-          })}
+      {/* Analytics Modules Bento */}
+      <div className="space-y-3">
+        <div>
+          <h2 className="text-sm font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+            Analytics Modules
+          </h2>
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            Select any module to inspect live cloud expenditure, unit economics, user telemetry, and tagging governance
+          </p>
         </div>
-      </SectionCard>
+        <BentoGrid
+          items={moduleBentoItems}
+          columns={4}
+          rowHeight={164}
+          autoHeight
+          gap={14}
+          radius={14}
+        />
+      </div>
     </div>
   );
 }
