@@ -12,7 +12,7 @@ import {
 import { CategoryBarChart } from '../components/charts/CategoryBarChart';
 import { CHART_COLORS } from '../components/charts/ChartConfig';
 import { TrendChart } from '../components/charts/TrendChart';
-import { KpiCard } from '../components/shared/KpiCard';
+import { KpiBentoRow } from '../components/shared/KpiCard';
 import { SectionCard } from '../components/shared/SectionCard';
 import { EmptyState, ErrorState, LoadingState } from '../components/shared/StateNotice';
 import { finopsApi } from '../api/finopsApi';
@@ -65,48 +65,47 @@ export function ActiveUsersPage({ dateRange, refreshTrigger }: ActiveUsersPagePr
     <div className="space-y-6">
       {dau.error && <ErrorState message={dau.error} onRetry={dau.refetch} />}
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <KpiCard
-          title="Average DAU"
-          value={summary ? formatDecimal(summary.average_dau, 2) : '—'}
-          subtitle="Mean daily distinct active users"
-          icon={Users}
-          accent="emerald"
-          loading={dau.loading}
-        />
-        <KpiCard
-          title="Total Active User-Days"
-          value={summary ? formatInteger(summary.total_active_user_days) : '—'}
-          subtitle="Cumulative daily active user sessions"
-          icon={UserCheck}
-          accent="sky"
-          loading={dau.loading}
-        />
-        <KpiCard
-          title="Peak / Minimum DAU"
-          value={
-            summary
+      <KpiBentoRow
+        columns={4}
+        cards={[
+          {
+            title: 'Average DAU',
+            value: summary ? formatDecimal(summary.average_dau, 2) : '—',
+            subtitle: 'Mean daily distinct active users',
+            icon: Users,
+            accent: 'emerald',
+            loading: dau.loading,
+          },
+          {
+            title: 'Total Active User-Days',
+            value: summary ? formatInteger(summary.total_active_user_days) : '—',
+            subtitle: 'Cumulative daily active user sessions',
+            icon: UserCheck,
+            accent: 'sky',
+            loading: dau.loading,
+          },
+          {
+            title: 'Peak / Minimum DAU',
+            value: summary
               ? `${formatInteger(summary.max_dau)} / ${formatInteger(summary.min_dau)}`
-              : '—'
-          }
-          subtitle="Daily high and low in window"
-          icon={TrendingUp}
-          accent="amber"
-          loading={dau.loading}
-        />
-        <KpiCard
-          title="Tracked Days"
-          value={summary ? formatInteger(summary.total_days) : '—'}
-          subtitle={
-            dau.data?.date_bounds.min_date
+              : '—',
+            subtitle: 'Daily high and low in window',
+            icon: TrendingUp,
+            accent: 'amber',
+            loading: dau.loading,
+          },
+          {
+            title: 'Tracked Days',
+            value: summary ? formatInteger(summary.total_days) : '—',
+            subtitle: dau.data?.date_bounds.min_date
               ? `Dataset: ${dau.data.date_bounds.min_date} to ${dau.data.date_bounds.max_date}`
-              : undefined
-          }
-          icon={Calendar}
-          accent="indigo"
-          loading={dau.loading}
-        />
-      </div>
+              : undefined,
+            icon: Calendar,
+            accent: 'indigo',
+            loading: dau.loading,
+          },
+        ]}
+      />
 
       {dau.loading ? (
         <LoadingState label="Loading application DAU telemetry..." />

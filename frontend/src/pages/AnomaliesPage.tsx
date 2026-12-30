@@ -2,7 +2,7 @@ import { AlertTriangle, FolderKanban, ShieldAlert, Tag, TrendingUp } from 'lucid
 import { CategoryBarChart } from '../components/charts/CategoryBarChart';
 import { CHART_COLORS } from '../components/charts/ChartConfig';
 import { TrendChart } from '../components/charts/TrendChart';
-import { KpiCard } from '../components/shared/KpiCard';
+import { KpiBentoRow } from '../components/shared/KpiCard';
 import { SectionCard } from '../components/shared/SectionCard';
 import {
   EmptyState,
@@ -68,55 +68,55 @@ export function AnomaliesPage({ refreshTrigger }: AnomaliesPageProps) {
         description="Outliers are computed directly from the analytical database using population standard deviation (|z-score| >= 1.5) over active billing days and CPAU days, paired with Cost Center and Resource Group tagging hygiene."
       />
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <KpiCard
-          title="Cloud Cost Outliers"
-          value={anomalies.loading ? '—' : formatInteger(cloudOutliers.length)}
-          subtitle={
-            cloudMean !== null
-              ? `Baseline mean: ${formatCurrency(cloudMean, currency)} / day`
-              : undefined
-          }
-          badge="|z| >= 1.5"
-          icon={AlertTriangle}
-          accent="amber"
-          loading={anomalies.loading}
-        />
-
-        <KpiCard
-          title="CPAU Outliers"
-          value={anomalies.loading ? '—' : formatInteger(cpauOutliers.length)}
-          subtitle={
-            cpauMean !== null ? `Baseline mean: ${formatCpau(cpauMean)}` : undefined
-          }
-          badge="|z| >= 1.5"
-          icon={TrendingUp}
-          accent="sky"
-          loading={anomalies.loading}
-        />
-
-        <KpiCard
-          title="Cost Center Tags"
-          value={
-            chargeBreakdown.loading ? '—' : formatInteger(costCenters.length)
-          }
-          subtitle="Includes case-variant tags (ACM9000 / acm9000)"
-          icon={Tag}
-          accent="indigo"
-          loading={chargeBreakdown.loading}
-        />
-
-        <KpiCard
-          title="Top Resource Groups"
-          value={
-            chargeBreakdown.loading ? '—' : formatInteger(resourceGroups.length)
-          }
-          subtitle="Leading Azure resource groups by spend"
-          icon={FolderKanban}
-          accent="emerald"
-          loading={chargeBreakdown.loading}
-        />
-      </div>
+      <KpiBentoRow
+        columns={4}
+        cards={[
+          {
+            title: 'Cloud Cost Outliers',
+            value: anomalies.loading ? '—' : formatInteger(cloudOutliers.length),
+            subtitle:
+              cloudMean !== null
+                ? `Baseline mean: ${formatCurrency(cloudMean, currency)} / day`
+                : undefined,
+            badge: '|z| >= 1.5',
+            icon: AlertTriangle,
+            accent: 'amber',
+            loading: anomalies.loading,
+          },
+          {
+            title: 'CPAU Outliers',
+            value: anomalies.loading ? '—' : formatInteger(cpauOutliers.length),
+            subtitle:
+              cpauMean !== null
+                ? `Baseline mean: ${formatCpau(cpauMean)}`
+                : undefined,
+            badge: '|z| >= 1.5',
+            icon: TrendingUp,
+            accent: 'sky',
+            loading: anomalies.loading,
+          },
+          {
+            title: 'Cost Center Tags',
+            value: chargeBreakdown.loading
+              ? '—'
+              : formatInteger(costCenters.length),
+            subtitle: 'Includes case-variant tags (ACM9000 / acm9000)',
+            icon: Tag,
+            accent: 'indigo',
+            loading: chargeBreakdown.loading,
+          },
+          {
+            title: 'Top Resource Groups',
+            value: chargeBreakdown.loading
+              ? '—'
+              : formatInteger(resourceGroups.length),
+            subtitle: 'Leading Azure resource groups by spend',
+            icon: FolderKanban,
+            accent: 'emerald',
+            loading: chargeBreakdown.loading,
+          },
+        ]}
+      />
 
       {anomalies.loading ? (
         <LoadingState label="Computing statistical spend anomalies..." />

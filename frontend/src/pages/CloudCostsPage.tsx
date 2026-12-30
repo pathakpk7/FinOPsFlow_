@@ -4,7 +4,7 @@ import { CategoryBarChart } from '../components/charts/CategoryBarChart';
 import { CHART_COLORS } from '../components/charts/ChartConfig';
 import { ProviderSharePie } from '../components/charts/ProviderSharePie';
 import { TrendChart } from '../components/charts/TrendChart';
-import { KpiCard } from '../components/shared/KpiCard';
+import { KpiBentoRow } from '../components/shared/KpiCard';
 import { SectionCard } from '../components/shared/SectionCard';
 import { EmptyState, ErrorState, LoadingState } from '../components/shared/StateNotice';
 import { finopsApi } from '../api/finopsApi';
@@ -126,70 +126,63 @@ export function CloudCostsPage({
         />
       )}
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <KpiCard
-          title="Effective Cost (Range)"
-          value={
-            dailyCost.loading
+      <KpiBentoRow
+        columns={4}
+        cards={[
+          {
+            title: 'Effective Cost (Range)',
+            value: dailyCost.loading
               ? '—'
               : totalEffective !== null
                 ? formatCurrency(totalEffective, currency)
-                : 'No data in range'
-          }
-          subtitle="Amortized & effective cloud spend"
-          badge={currency ?? 'Unspecified'}
-          icon={DollarSign}
-          accent="sky"
-          loading={dailyCost.loading}
-        />
-        <KpiCard
-          title="Billed Cost (Range)"
-          value={
-            dailyCost.loading
+                : 'No data in range',
+            subtitle: 'Amortized & effective cloud spend',
+            badge: currency ?? 'Unspecified',
+            icon: DollarSign,
+            accent: 'sky',
+            loading: dailyCost.loading,
+          },
+          {
+            title: 'Billed Cost (Range)',
+            value: dailyCost.loading
               ? '—'
               : totalBilled !== null
                 ? formatCurrency(totalBilled, currency)
-                : 'No data in range'
-          }
-          subtitle="Invoiced gross cloud expenditure"
-          badge={currency ?? 'Unspecified'}
-          icon={Layers}
-          accent="emerald"
-          loading={dailyCost.loading}
-        />
-        <KpiCard
-          title="Billing Days"
-          value={
-            dailyCost.loading
+                : 'No data in range',
+            subtitle: 'Invoiced gross cloud expenditure',
+            badge: currency ?? 'Unspecified',
+            icon: Layers,
+            accent: 'emerald',
+            loading: dailyCost.loading,
+          },
+          {
+            title: 'Billing Days',
+            value: dailyCost.loading
               ? '—'
               : hasRows
                 ? formatInteger(dailyRows.length)
-                : 'No data in range'
-          }
-          subtitle={
-            dailyCost.data?.date_bounds.min_date
-              ? `Azure: 19 days (Jun 2024) · AWS: 6 days (Dec 2026)`
-              : undefined
-          }
-          icon={CalendarDays}
-          accent="amber"
-          loading={dailyCost.loading}
-        />
-        <KpiCard
-          title="Billing Line Items"
-          value={
-            dailyCost.loading
+                : 'No data in range',
+            subtitle: dailyCost.data?.date_bounds.min_date
+              ? 'Azure: 19 days (Jun 2024) · AWS: 6 days (Dec 2026)'
+              : undefined,
+            icon: CalendarDays,
+            accent: 'amber',
+            loading: dailyCost.loading,
+          },
+          {
+            title: 'Billing Line Items',
+            value: dailyCost.loading
               ? '—'
               : totalRecords !== null
                 ? formatInteger(totalRecords)
-                : 'No data in range'
-          }
-          subtitle="Across AWS & Azure FOCUS records"
-          icon={Database}
-          accent="indigo"
-          loading={dailyCost.loading}
-        />
-      </div>
+                : 'No data in range',
+            subtitle: 'Across AWS & Azure FOCUS records',
+            icon: Database,
+            accent: 'indigo',
+            loading: dailyCost.loading,
+          },
+        ]}
+      />
 
       {/* Separate Daily Cloud Cost Trends: Azure & AWS */}
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">

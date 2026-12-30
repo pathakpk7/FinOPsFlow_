@@ -3,7 +3,7 @@ import { CategoryBarChart } from '../components/charts/CategoryBarChart';
 import { CHART_COLORS } from '../components/charts/ChartConfig';
 import { TrendChart } from '../components/charts/TrendChart';
 import { UnitEconomicsComparisonChart } from '../components/charts/UnitEconomicsComparisonChart';
-import { KpiCard } from '../components/shared/KpiCard';
+import { KpiBentoRow } from '../components/shared/KpiCard';
 import { SectionCard } from '../components/shared/SectionCard';
 import {
   EmptyState,
@@ -57,73 +57,64 @@ export function UnitEconomicsPage({
         }
       />
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
-        <KpiCard
-          title="Average Daily Active Users"
-          value={summary ? formatDecimal(summary.average_dau, 2) : '—'}
-          subtitle={
-            summary
+      <KpiBentoRow
+        columns={5}
+        cards={[
+          {
+            title: 'Average Daily Active Users',
+            value: summary ? formatDecimal(summary.average_dau, 2) : '—',
+            subtitle: summary
               ? `Min ${formatInteger(summary.min_dau)} · Max ${formatInteger(summary.max_dau)}`
-              : undefined
-          }
-          badge={
-            summary
+              : undefined,
+            badge: summary
               ? `${formatInteger(summary.total_active_user_days)} user-days`
-              : undefined
-          }
-          icon={Users}
-          accent="emerald"
-          loading={cpau.loading}
-        />
-
-        <KpiCard
-          title="Total Shared Billing Cost"
-          value={summary ? formatUnspecifiedCost(summary.total_cost) : '—'}
-          subtitle="Gross shared cost (unspecified unit)"
-          badge={
-            summary
+              : undefined,
+            icon: Users,
+            accent: 'emerald',
+            loading: cpau.loading,
+          },
+          {
+            title: 'Total Shared Billing Cost',
+            value: summary ? formatUnspecifiedCost(summary.total_cost) : '—',
+            subtitle: 'Gross shared cost (unspecified unit)',
+            badge: summary
               ? `${formatInteger(summary.overlap_days)} overlap days`
-              : undefined
-          }
-          icon={Coins}
-          accent="sky"
-          loading={cpau.loading}
-        />
-
-        <KpiCard
-          title="Weighted CPAU"
-          value={summary ? formatCpau(summary.weighted_cpau) : '—'}
-          subtitle="Total cost / total active user-days"
-          badge="Unspecified unit"
-          icon={Scale}
-          accent="amber"
-          loading={cpau.loading}
-        />
-
-        <KpiCard
-          title="Average Daily CPAU"
-          value={summary ? formatCpau(summary.average_daily_cpau) : '—'}
-          subtitle="Mean of daily cost / DAU"
-          badge="Unspecified unit"
-          icon={Activity}
-          accent="indigo"
-          loading={cpau.loading}
-        />
-
-        <KpiCard
-          title="Credits (Retained Separately)"
-          value={summary ? formatUnspecifiedCost(summary.total_credits) : '—'}
-          subtitle={
-            summary
+              : undefined,
+            icon: Coins,
+            accent: 'sky',
+            loading: cpau.loading,
+          },
+          {
+            title: 'Weighted CPAU',
+            value: summary ? formatCpau(summary.weighted_cpau) : '—',
+            subtitle: 'Total cost / total active user-days',
+            badge: 'Unspecified unit',
+            icon: Scale,
+            accent: 'amber',
+            loading: cpau.loading,
+          },
+          {
+            title: 'Average Daily CPAU',
+            value: summary ? formatCpau(summary.average_daily_cpau) : '—',
+            subtitle: 'Mean of daily cost / DAU',
+            badge: 'Unspecified unit',
+            icon: Activity,
+            accent: 'indigo',
+            loading: cpau.loading,
+          },
+          {
+            title: 'Credits (Retained Separately)',
+            value: summary ? formatUnspecifiedCost(summary.total_credits) : '—',
+            subtitle: summary
               ? `${formatInteger(summary.billing_record_count)} billing records`
-              : undefined
-          }
-          badge="Not netted"
-          icon={Database}
-          accent="slate"
-          loading={cpau.loading}
-        />
-      </div>
+              : undefined,
+            badge: 'Not netted',
+            icon: Database,
+            accent: 'slate',
+            loading: cpau.loading,
+          },
+        ]}
+      />
 
       {cpau.loading ? (
         <LoadingState label="Loading unit economics models..." />
