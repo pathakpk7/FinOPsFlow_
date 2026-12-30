@@ -21,7 +21,6 @@ Large dataset files are not stored in Git (see `.gitignore`). Download them from
 | `clickhouse_benchmark.py` | Load the synthetic 10M-row Parquet file into ClickHouse (run inside WSL) and time the monthly SUM(EffectiveCost) query; writes a report with schema, runs and configuration. |
 | `duckdb_synthetic_benchmark.py` | Same query and file in DuckDB, from a loaded table and straight from the Parquet file. |
 | `load_sample_data.py` | Load one CSV, CSV.GZ or Parquet file into a DuckDB table and print a validation report (row count, key FOCUS columns, total cost, date range, providers). |
-| `load_all.py` | Load every AWS, Azure and FOCUS-sample file found under `datasets/` into its own table (files over 100 MB are skipped unless `--include-large`). |
 | `load_cross_cloud.py` | Load the cleaned AWS and Azure FOCUS Parquet files from `datasets/processed/cleaned/` into DuckDB and compare them (rows, cost totals, date ranges, column match). |
 | `demo.py` | One-command demo for the review: data overview, provider comparison, monthly, service, region and resource views, data checks, live timing, and the saved benchmark and optimization results (`--pause` waits for Enter between sections). |
 | `check_resource_case.py` | Find resources whose `ResourceId` appears with different letter case, and how much cost sits on them. |
@@ -51,7 +50,6 @@ In the SQL files the table name is written as `target_table`; `run_queries.py` r
 python finopsflow\olap\create_sample_table.py
 
 :: 2. Load the data
-python finopsflow\olap\load_all.py
 python finopsflow\olap\load_sample_data.py --csv datasets\FOCUS-1.0\focus_data_table.csv.gz --table focus_full
 python finopsflow\olap\load_sample_data.py --csv datasets\processed\reports\aws_focus_transformed.parquet --table aws_focus
 python finopsflow\olap\load_cross_cloud.py
