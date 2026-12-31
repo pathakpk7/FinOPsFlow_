@@ -187,12 +187,16 @@ The latest dbt build completed successfully:
 
 All staging, intermediate, and mart models were created successfully.
 
-Billing reconciliation confirmed that the Azure standardized billing totals match the source data:
+Billing reconciliation confirmed that the Azure source files match their corresponding DuckDB tables:
 
-- Billed cost: approximately 35,445.86 USD
-- Effective cost: approximately 36,040.60 USD
+- **Azure actual (`azure_cross_cloud`):** 135,253 rows; BilledCost = 35,445.86; EffectiveCost = 35,445.86.
+- **Azure amortized (`azure_amortized_aligned`):** 135,271 rows; BilledCost = 36,040.60; EffectiveCost = 36,040.60.
 
-The AWS sample contains 163 records with very small positive and negative cost values, resulting in a near-zero net total. It should not be treated as representative cloud spending.
+The actual and amortized datasets represent different cost treatments and are kept separate. Only the actual Azure dataset is included in `focus_unified`.
+
+The AWS cross-cloud sample contains 163 records with very small net cost values, resulting in an approximately zero total. It should not be treated as representative cloud spending.
+
+See `finopsflow/olap/results/reconciliation.md` for the detailed source-to-table validation results.
 
 
 ## 6. Important Data Limitations

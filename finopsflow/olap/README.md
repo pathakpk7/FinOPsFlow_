@@ -21,7 +21,6 @@ Large dataset files are not stored in Git (see `.gitignore`). Download them from
 | `clickhouse_benchmark.py` | Load the synthetic 10M-row Parquet file into ClickHouse (run inside WSL) and time the monthly SUM(EffectiveCost) query; writes a report with schema, runs and configuration. |
 | `duckdb_synthetic_benchmark.py` | Same query and file in DuckDB, from a loaded table and straight from the Parquet file. |
 | `load_sample_data.py` | Load one CSV, CSV.GZ or Parquet file into a DuckDB table and print a validation report (row count, key FOCUS columns, total cost, date range, providers). |
-| `load_all.py` | Load every AWS, Azure and FOCUS-sample file found under `datasets/` into its own table (files over 100 MB are skipped unless `--include-large`). |
 | `load_cross_cloud.py` | Load the cleaned AWS and Azure FOCUS Parquet files from `datasets/processed/cleaned/` into DuckDB and compare them (rows, cost totals, date ranges, column match). |
 | `demo.py` | One-command demo for the review: data overview, provider comparison, monthly, service, region and resource views, data checks, live timing, and the saved benchmark and optimization results (`--pause` waits for Enter between sections). |
 | `check_resource_case.py` | Find resources whose `ResourceId` appears with different letter case, and how much cost sits on them. |
@@ -51,7 +50,6 @@ In the SQL files the table name is written as `target_table`; `run_queries.py` r
 python finopsflow\olap\create_sample_table.py
 
 :: 2. Load the data
-python finopsflow\olap\load_all.py
 python finopsflow\olap\load_sample_data.py --csv datasets\FOCUS-1.0\focus_data_table.csv.gz --table focus_full
 python finopsflow\olap\load_sample_data.py --csv datasets\processed\reports\aws_focus_transformed.parquet --table aws_focus
 python finopsflow\olap\load_cross_cloud.py
@@ -105,8 +103,6 @@ Azure actual and amortized describe the same usage costed two ways, so only one 
 ### How to read the provider comparison
 
 The AWS and Azure data come from different periods and different sources: AWS is a single account in December 2026 (mostly zero-cost lines, total about 0), Azure is June 2024 (35,445.86). The two never overlap in time, so the provider comparison and the monthly view are not a like-for-like month and must not be read as Azure being the whole spend or as a trend between providers.
-
-### Source-to-output reconciliation
 
 ### Source-to-output reconciliation
 
@@ -217,4 +213,4 @@ General:
 - AWS billed cost (31,145) is far above its effective cost (1,992) in `focus_full`; how `EffectiveCost` is derived for those rows should be confirmed with Member 1 or 2.
 - The data covers 2024 and December 2026 with nothing in between, so "monthly" analysis has little time depth.
 - `focus_unified` mixes the public FOCUS sample with the team's own AWS account; use the `SourceTable` column to separate them.
-- Azure billing data and the final FOCUS mappings from the other members are still to be added.
+- The reconciled Azure cross-cloud dataset is loaded and validated. Any additional Azure billing extracts or final FOCUS mapping revisions should be incorporated and re-reconciled when they are delivered.
