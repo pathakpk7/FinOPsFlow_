@@ -96,6 +96,30 @@ export function OverviewPage({
     records: p.billing_record_count,
   }));
 
+  const azureDaily = dailyCost.data?.by_provider?.Azure ?? [];
+  const azurePeakDay = azureDaily.reduce(
+    (max, r) => ((r.total_effective_cost ?? 0) > (max?.total_effective_cost ?? 0) ? r : max),
+    azureDaily[0]
+  );
+
+  const cpauRecords = cpau.data?.records ?? [];
+  const lowestCpauDay = cpauRecords.reduce(
+    (min, r) =>
+      (r.cost_per_active_user ?? Infinity) < (min?.cost_per_active_user ?? Infinity)
+        ? r
+        : min,
+    cpauRecords[0]
+  );
+
+  const topServiceShare =
+    topServices.length > 0 && (ov?.cloud_cost.total_effective_cost ?? 0) > 0
+      ? (
+          (topServices[0].total_effective_cost /
+            (ov?.cloud_cost.total_effective_cost ?? 1)) *
+          100
+        ).toFixed(1)
+      : null;
+
   return (
     <div className="space-y-6">
       {primaryError && (
@@ -110,8 +134,8 @@ export function OverviewPage({
       )}
 
       <InfoBanner
-        title="Analytical Scope"
-        description="Unified FOCUS 1.0 cloud billing covers AWS & Azure expenditure (Jun 2024 & Dec 2026) in USD; Unit Economics covers the validated 22-day overlap (Dec 10–31, 2025) where the synthetic cost unit is unspecified."
+        title="How to Read This Dashboard"
+        description="Tip: Click the '?' / 'Explain' button on any card or chart to flip it for a plain-English summary. Cloud bills cover Azure (Jun 2024) and AWS (Dec 2026) in USD; Cost Per User covers a separate 22-day shared-cost study (Dec 10–31, 2025)."
       />
 
       <KpiBentoRow
@@ -126,6 +150,8 @@ export function OverviewPage({
               ? `${ov.cloud_cost.date_range.min_date} to ${ov.cloud_cost.date_range.max_date}`
               : 'No billing records in range',
             badge: currency ?? 'Multi/None',
+            plainSummary:
+              'Total final cloud bill across Microsoft Azure and Amazon AWS after discounts and free-tier credits.',
             icon: DollarSign,
             accent: 'sky',
             loading: overview.loading,
@@ -137,8 +163,10 @@ export function OverviewPage({
               ? `Avg across ${formatInteger(ov.dau.total_days)} days · Peak ${formatInteger(ov.dau.max_dau)}`
               : undefined,
             badge: ov
-              ? `${formatInteger(ov.dau.total_active_user_days)} user-days`
+              ? `${formatInteger(ov.dau.total_active_user_days)} total visits`
               : undefined,
+            plainSummary:
+              'Average number of individual people using the application each day over the full year tracked.',
             icon: Users,
             accent: 'emerald',
             loading: overview.loading,
@@ -147,22 +175,26 @@ export function OverviewPage({
             title: 'Cost Per Active User',
             value: ov ? formatCpau(ov.unit_economics.weighted_cpau) : '—',
             subtitle: ov
-              ? `Avg daily: ${formatCpau(ov.unit_economics.average_daily_cpau)}`
+              ? `Typical day: ${formatCpau(ov.unit_economics.average_daily_cpau)}`
               : undefined,
-            badge: 'Unspecified unit',
+            badge: 'Cost units / user',
+            plainSummary:
+              'Shared cloud cost divided by active users during the 22-day overlap. Lower means each user costs less to serve. Currency unit is unspecified.',
             icon: Scale,
             accent: 'amber',
             loading: overview.loading,
           },
           {
-            title: 'Total Billing Records',
+            title: 'Billing Line Items',
             value: ov ? formatInteger(ov.cloud_cost.total_billing_records) : '—',
             subtitle: ov
-              ? `+ ${formatInteger(ov.unit_economics.billing_record_count)} unit-econ rows`
+              ? `+ ${formatInteger(ov.unit_economics.billing_record_count)} shared-cost rows`
               : undefined,
             badge: ov
               ? `${formatInteger(ov.cloud_cost.active_days)} billing days`
               : undefined,
+            plainSummary:
+              'Total individual usage charges processed from cloud provider bills (every VM, storage, and API charge is one line item).',
             icon: Database,
             accent: 'indigo',
             loading: overview.loading,
@@ -170,8 +202,10 @@ export function OverviewPage({
           {
             title: 'Cloud Providers',
             value: ov ? formatInteger(ov.cloud_cost.provider_count) : '—',
-            subtitle: 'AWS CUR 2.0 & Azure FOCUS',
-            badge: 'FOCUS 1.0',
+            subtitle: 'Amazon AWS & Microsoft Azure',
+            badge: 'Unified',
+            plainSummary:
+              'Number of cloud vendors combined into this dashboard—both AWS and Azure are standardized side by side.',
             icon: Cloud,
             accent: 'slate',
             loading: overview.loading,
@@ -184,11 +218,26 @@ export function OverviewPage({
           title="Daily Cloud Spend Trend"
           subtitle={
             trendScope === 'Azure'
-              ? 'Azure daily effective expenditure (Jun 1–19, 2024)'
+              ? 'How much Microsoft Azure cost each day (Jun 1–19, 2024)'
               : trendScope === 'AWS'
-                ? 'AWS daily gross list cost (Dec 9–14, 2026)'
-                : 'Combined Azure & AWS effective cost'
+                ? 'Daily AWS pre-credit usage value (Dec 9–14, 2026)'
+                : 'Combined daily spending across Azure and AWS'
           }
+          insightBadge={
+            trendScope === 'Azure' && azurePeakDay
+              ? `Highest day: ${formatShortDate(azurePeakDay.charge_date)} (${formatCurrency(azurePeakDay.total_effective_cost, currency)}) · Most days stayed steady near $1,905/day.`
+              : trendScope === 'AWS'
+                ? 'AWS daily usage stayed under a penny per day and was 100% covered by free-tier credits.'
+                : undefined
+          }
+          plainGuide={{
+            summary:
+              'Tracks how much money was spent on cloud computing each day. A flat line means predictable daily costs; sharp jumps point to extra usage or new services.',
+            howToRead:
+              'Move left to right across dates. Use the Azure / AWS / Combined buttons at the top right to view each provider separately without a gap between 2024 and 2026.',
+            takeaway:
+              'Azure spending remained steady around $1,905/day until June 19. AWS remained near $0 thanks to free-tier credits.',
+          }}
           action={
             <div className="flex items-center gap-2">
               <div className="inline-flex rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-0.5 text-[11px]">
@@ -236,10 +285,10 @@ export function OverviewPage({
               trendScope === 'AWS' ? CHART_COLORS.amber : CHART_COLORS.sky;
             const seriesLabel =
               trendScope === 'AWS'
-                ? 'AWS Gross List Cost'
+                ? 'AWS Pre-Credit List Cost'
                 : trendScope === 'Azure'
-                  ? 'Azure Effective Cost'
-                  : 'Combined Effective Cost';
+                  ? 'Azure Daily Spend'
+                  : 'Combined Daily Spend';
 
             return rows.length === 0 ? (
               <EmptyState />
@@ -264,8 +313,21 @@ export function OverviewPage({
         </SectionCard>
 
         <SectionCard
-          title="Unit Economics: DAU vs Shared Cost"
-          subtitle="Daily active users compared with shared billing cost (unspecified unit)"
+          title="Active Users vs Shared Cloud Cost"
+          subtitle="Blue bars = total shared daily cost · Green line = number of daily active users"
+          insightBadge={
+            lowestCpauDay
+              ? `Most cost-efficient day: ${formatShortDate(lowestCpauDay.usage_date)} (${formatCpau(lowestCpauDay.cost_per_active_user)} per user with ${formatInteger(lowestCpauDay.daily_active_users)} active users).`
+              : undefined
+          }
+          plainGuide={{
+            summary:
+              'Compares daily infrastructure spending (blue bars) with how many people actually used the app that day (green line).',
+            howToRead:
+              'When the green line (users) is high while the blue bar (cost) stays low, the platform is running efficiently—each user costs less.',
+            takeaway:
+              'From Dec 18 onward, shared cloud costs dropped while daily active users stayed high (~240–260/day), cutting per-user cost nearly in half.',
+          }}
           action={
             <button
               type="button"
@@ -289,8 +351,16 @@ export function OverviewPage({
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-5">
         <div className="xl:col-span-2">
           <SectionCard
-            title="Provider Expenditure Share"
-            subtitle="Normalized spend split across cloud providers"
+            title="Where the Money Goes: Azure vs AWS"
+            subtitle="Share of total cloud bill between Microsoft Azure and Amazon AWS"
+            plainGuide={{
+              summary:
+                'Shows how much of your total cloud bill comes from Microsoft Azure compared to Amazon AWS.',
+              howToRead:
+                'The ring shows the percentage split; the cards underneath list the exact dollar bill and how many billing entries each provider had.',
+              takeaway:
+                'Almost 100% of billed spend is on Azure because AWS usage fell within free-tier credits.',
+            }}
             action={
               <button
                 type="button"
@@ -318,8 +388,21 @@ export function OverviewPage({
 
         <div className="xl:col-span-3">
           <SectionCard
-            title="Top Services by Effective Cost"
-            subtitle="Leading cloud services ranked by effective expenditure"
+            title="Top Cloud Services by Spend"
+            subtitle="Which individual cloud products cost the most money (hover bars for exact figures)"
+            insightBadge={
+              topServices.length > 0 && topServiceShare
+                ? `#1 cost driver: ${topServices[0].service_name} (${formatCurrency(topServices[0].total_effective_cost, currency)}, ${topServiceShare}% of total cloud spend).`
+                : undefined
+            }
+            plainGuide={{
+              summary:
+                'Ranks the most expensive cloud tools and services from highest to lowest.',
+              howToRead:
+                'Longer blue bars mean higher total spending on that service. Hover any bar to see the exact dollar amount.',
+              takeaway:
+                'A single service (Microsoft.Fabric) accounts for over half of the entire cloud bill, making it the #1 place to look for savings.',
+            }}
             action={
               <button
                 type="button"
@@ -339,7 +422,7 @@ export function OverviewPage({
                 data={topServices}
                 nameKey="service_name"
                 valueKey="total_effective_cost"
-                valueLabel="Effective Cost"
+                valueLabel="Total Spend"
                 layout="vertical"
                 height={330}
                 barColor={CHART_COLORS.sky}

@@ -39,6 +39,8 @@ export function AccountsPage({ refreshTrigger }: AccountsPageProps) {
     full_account_label: `${r.source_provider} · Account ${r.billing_account_id} · ${r.sub_account_id}`,
   }));
 
+  const topAccount = records[0];
+
   return (
     <div className="space-y-6">
       {accounts.error && (
@@ -49,35 +51,43 @@ export function AccountsPage({ refreshTrigger }: AccountsPageProps) {
         columns={4}
         cards={[
           {
-            title: 'Sub-Accounts Tracked',
+            title: 'Cloud Accounts Tracked',
             value: accounts.loading ? '—' : formatInteger(records.length),
-            subtitle: 'Active billing accounts & subscriptions',
+            subtitle: 'Active AWS accounts & Azure subscriptions',
+            plainSummary:
+              'Number of separate cloud billing accounts and department subscriptions monitored across your organization.',
             icon: Building2,
             accent: 'sky',
             loading: accounts.loading,
           },
           {
-            title: 'Account Effective Cost',
+            title: 'Total Account Spend',
             value: accounts.loading
               ? '—'
               : formatCurrency(totalEffective, currency),
             badge: currency ?? 'Unspecified',
+            plainSummary:
+              'Combined net cloud bill across all filtered accounts and subscriptions after credits and discounts.',
             icon: DollarSign,
             accent: 'emerald',
             loading: accounts.loading,
           },
           {
-            title: 'Total Resources',
+            title: 'Cloud Resources',
             value: accounts.loading ? '—' : formatInteger(totalResources),
-            subtitle: 'Distinct resources across accounts',
+            subtitle: 'Individual servers, disks & endpoints',
+            plainSummary:
+              'Total count of distinct servers, databases, storage buckets, and endpoints running inside these accounts.',
             icon: Server,
             accent: 'amber',
             loading: accounts.loading,
           },
           {
-            title: 'Billing Line Items',
+            title: 'Bill Line Items',
             value: accounts.loading ? '—' : formatInteger(totalRecords),
-            subtitle: 'Matched account billing rows',
+            subtitle: 'Individual charge entries matched',
+            plainSummary:
+              'Total billing entries tied back to an identifiable billing account and sub-account.',
             icon: Database,
             accent: 'indigo',
             loading: accounts.loading,
@@ -86,8 +96,21 @@ export function AccountsPage({ refreshTrigger }: AccountsPageProps) {
       />
 
       <SectionCard
-        title="Account-Level Expenditure"
-        subtitle="Effective spend across cloud billing accounts and subscriptions"
+        title="Spend by Cloud Account & Subscription"
+        subtitle="Compare how much each AWS account or Azure subscription spent"
+        insightBadge={
+          topAccount
+            ? `Highest-spend account: ${formatAccountShortLabel(topAccount.source_provider, topAccount.sub_account_id)} at ${formatCurrency(topAccount.total_effective_cost, topAccount.billing_currency)}.`
+            : undefined
+        }
+        plainGuide={{
+          summary:
+            'Ranks your cloud accounts and team subscriptions from highest spend to lowest spend.',
+          takeaway:
+            'Helps budget owners see which account or department generates the largest share of the cloud bill.',
+          howToRead:
+            'Use the provider dropdown on the top right to isolate AWS or Azure accounts. Hover over a bar to see the full account ID.',
+        }}
         action={
           <select
             aria-label="Filter accounts by provider"
@@ -102,7 +125,7 @@ export function AccountsPage({ refreshTrigger }: AccountsPageProps) {
         }
       >
         {accounts.loading ? (
-          <LoadingState label="Loading account expenditure..." />
+          <LoadingState label="Loading account spending..." />
         ) : records.length === 0 ? (
           <EmptyState />
         ) : (
@@ -111,7 +134,7 @@ export function AccountsPage({ refreshTrigger }: AccountsPageProps) {
             nameKey="short_account"
             tooltipNameKey="full_account_label"
             valueKey="total_effective_cost"
-            valueLabel="Effective Cost"
+            valueLabel="Net Spend"
             layout="vertical"
             height={340}
             barColor={CHART_COLORS.indigo}
@@ -123,8 +146,14 @@ export function AccountsPage({ refreshTrigger }: AccountsPageProps) {
 
       {!accounts.loading && records.length > 0 && (
         <SectionCard
-          title="Account Expenditure Table"
-          subtitle="Detailed breakdown by provider, billing account, and subscription"
+          title="Account-by-Account Breakdown"
+          subtitle="Net cost, invoice cost, tool count, and resource inventory per account"
+          plainGuide={{
+            summary:
+              'Provides the exact billing figures for each cloud billing account and sub-account so teams can reconcile invoices.',
+            takeaway:
+              'Even zero-spend accounts remain listed here so you can verify free-tier usage and active resource counts.',
+          }}
         >
           <div className="overflow-x-auto">
             <table className="w-full min-w-[780px] text-left text-xs">

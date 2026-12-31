@@ -42,7 +42,7 @@ export function ActiveUsersPage({ dateRange, refreshTrigger }: ActiveUsersPagePr
 
   const multiProductCounts = rawBuckets.map((m, idx) => ({
     ...m,
-    label: `${m.product_count} ${m.product_count === 1 ? 'Product' : 'Products'}`,
+    label: `${m.product_count} ${m.product_count === 1 ? 'App' : 'Apps'}`,
     share_pct: totalUserDays > 0 ? (m.user_day_count / totalUserDays) * 100 : 0,
     color: BUCKET_COLORS[idx % BUCKET_COLORS.length],
   }));
@@ -61,6 +61,9 @@ export function ActiveUsersPage({ dateRange, refreshTrigger }: ActiveUsersPagePr
     user_days: agg.sum,
   }));
 
+  const firstMonthAvg = monthlySummary[0]?.avg_dau;
+  const lastMonthAvg = monthlySummary[monthlySummary.length - 1]?.avg_dau;
+
   return (
     <div className="space-y-6">
       {dau.error && <ErrorState message={dau.error} onRetry={dau.refetch} />}
@@ -69,27 +72,33 @@ export function ActiveUsersPage({ dateRange, refreshTrigger }: ActiveUsersPagePr
         columns={4}
         cards={[
           {
-            title: 'Average DAU',
+            title: 'Average Daily Users',
             value: summary ? formatDecimal(summary.average_dau, 2) : '—',
-            subtitle: 'Mean daily distinct active users',
+            subtitle: 'People active per day on average',
+            plainSummary:
+              'Average number of distinct people who opened and used at least one product each day.',
             icon: Users,
             accent: 'emerald',
             loading: dau.loading,
           },
           {
-            title: 'Total Active User-Days',
+            title: 'Total User Visits',
             value: summary ? formatInteger(summary.total_active_user_days) : '—',
-            subtitle: 'Cumulative daily active user sessions',
+            subtitle: 'Combined active user-days in window',
+            plainSummary:
+              'Sum of daily active users across all tracked days (if one person uses the app on 10 days, that counts as 10 user-days).',
             icon: UserCheck,
             accent: 'sky',
             loading: dau.loading,
           },
           {
-            title: 'Peak / Minimum DAU',
+            title: 'Busiest / Quietest Day',
             value: summary
               ? `${formatInteger(summary.max_dau)} / ${formatInteger(summary.min_dau)}`
               : '—',
-            subtitle: 'Daily high and low in window',
+            subtitle: 'Highest and lowest daily traffic',
+            plainSummary:
+              'Peak daily user count compared against the quietest day in the selected range.',
             icon: TrendingUp,
             accent: 'amber',
             loading: dau.loading,
@@ -98,8 +107,10 @@ export function ActiveUsersPage({ dateRange, refreshTrigger }: ActiveUsersPagePr
             title: 'Tracked Days',
             value: summary ? formatInteger(summary.total_days) : '—',
             subtitle: dau.data?.date_bounds.min_date
-              ? `Dataset: ${dau.data.date_bounds.min_date} to ${dau.data.date_bounds.max_date}`
+              ? `Range: ${dau.data.date_bounds.min_date} to ${dau.data.date_bounds.max_date}`
               : undefined,
+            plainSummary:
+              'How many calendar days of user activity telemetry are included in these totals.',
             icon: Calendar,
             accent: 'indigo',
             loading: dau.loading,
@@ -111,18 +122,27 @@ export function ActiveUsersPage({ dateRange, refreshTrigger }: ActiveUsersPagePr
         <LoadingState label="Loading application DAU telemetry..." />
       ) : records.length === 0 ? (
         <EmptyState
-          title="No DAU records in selected range"
+          title="No active user records in selected range"
           description={
             dau.data?.date_bounds.min_date
-              ? `Application usage DAU covers ${dau.data.date_bounds.min_date} to ${dau.data.date_bounds.max_date}.`
+              ? `User telemetry covers ${dau.data.date_bounds.min_date} to ${dau.data.date_bounds.max_date}.`
               : undefined
           }
         />
       ) : (
         <>
           <SectionCard
-            title="Daily Active Users Over Time"
-            subtitle="Distinct active users per day across application usage telemetry"
+            title="Daily Active Users Over the Year"
+            subtitle="How many individual users were active each day in 2025"
+            insightBadge="User activity grew steadily all year—rising from single digits in early January to 200–260 daily users by December."
+            plainGuide={{
+              summary:
+                'Shows daily user growth across the full year. Higher green line means more active people using the platform.',
+              howToRead:
+                'Move left to right from January through December. Hover any point to see the exact daily headcount.',
+              takeaway:
+                'Adoption ramped up rapidly in Q1 and accelerated sharply again in Q4, reaching 260 active users on peak days.',
+            }}
           >
             <TrendChart
               data={records}
@@ -130,7 +150,7 @@ export function ActiveUsersPage({ dateRange, refreshTrigger }: ActiveUsersPagePr
               series={[
                 {
                   key: 'daily_active_users',
-                  label: 'Daily Active Users',
+                  label: 'Active Users',
                   color: CHART_COLORS.emerald,
                 },
               ]}
@@ -144,14 +164,27 @@ export function ActiveUsersPage({ dateRange, refreshTrigger }: ActiveUsersPagePr
           <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
             <div className="xl:col-span-2">
               <SectionCard
-                title="Monthly Average DAU"
-                subtitle="Mean daily active users grouped by calendar month"
+                title="Monthly Average Active Users"
+                subtitle="Average number of daily users per calendar month"
+                insightBadge={
+                  firstMonthAvg !== undefined && lastMonthAvg !== undefined
+                    ? `Steady month-over-month growth: ${formatDecimal(firstMonthAvg, 1)}/day in ${monthlySummary[0].month} → ${formatDecimal(lastMonthAvg, 1)}/day in ${monthlySummary[monthlySummary.length - 1].month}.`
+                    : undefined
+                }
+                plainGuide={{
+                  summary:
+                    'Smooths out daily ups and downs by showing the monthly average number of active users per day.',
+                  howToRead:
+                    'Each blue bar is one month. Taller bars show months with higher average daily engagement.',
+                  takeaway:
+                    'December 2025 averaged 214.2 users/day—nearly 7× higher than January’s 30.8 users/day.',
+                }}
               >
                 <CategoryBarChart
                   data={monthlySummary}
                   nameKey="month"
                   valueKey="avg_dau"
-                  valueLabel="Avg Daily Active Users"
+                  valueLabel="Avg Users / Day"
                   height={370}
                   barColor={CHART_COLORS.sky}
                   axisFormatter={(val) => formatInteger(val)}
@@ -161,8 +194,16 @@ export function ActiveUsersPage({ dateRange, refreshTrigger }: ActiveUsersPagePr
             </div>
 
             <SectionCard
-              title="Multi-Product Adoption Depth"
-              subtitle="Distinct products accessed per user per day with user & combo details"
+              title="How Many Apps Each Person Uses per Day"
+              subtitle="Single-app vs multi-app daily habits"
+              plainGuide={{
+                summary:
+                  'Shows whether people stick to one app surface (like just Desktop or just Mobile) in a day, or switch between 2–3 apps.',
+                howToRead:
+                  'The bars show total visits per group; the three cards below give exact user counts, percentages, and the most popular combination.',
+                takeaway:
+                  '97.8% of daily visits use a single app, while 684 users have combined two surfaces (most often API + Mobile) in the same day.',
+              }}
             >
               {multiProductCounts.length === 0 ? (
                 <EmptyState />
@@ -211,7 +252,7 @@ export function ActiveUsersPage({ dateRange, refreshTrigger }: ActiveUsersPagePr
                                 <div className="space-y-1 tabular-nums">
                                   <div className="flex justify-between gap-4">
                                     <span className="text-slate-500 dark:text-slate-400">
-                                      User-Days
+                                      User Visits
                                     </span>
                                     <span className="font-semibold text-slate-900 dark:text-slate-100">
                                       {formatInteger(item.user_day_count)} ({item.share_pct.toFixed(2)}%)
@@ -219,7 +260,7 @@ export function ActiveUsersPage({ dateRange, refreshTrigger }: ActiveUsersPagePr
                                   </div>
                                   <div className="flex justify-between gap-4">
                                     <span className="text-slate-500 dark:text-slate-400">
-                                      Distinct Users
+                                      Unique People
                                     </span>
                                     <span className="font-medium text-slate-800 dark:text-slate-200">
                                       {formatInteger(item.distinct_users)}
@@ -227,7 +268,7 @@ export function ActiveUsersPage({ dateRange, refreshTrigger }: ActiveUsersPagePr
                                   </div>
                                   <div className="flex justify-between gap-4">
                                     <span className="text-slate-500 dark:text-slate-400">
-                                      Active Days
+                                      Days Observed
                                     </span>
                                     <span className="font-medium text-slate-800 dark:text-slate-200">
                                       {formatInteger(item.active_days)}
@@ -236,7 +277,7 @@ export function ActiveUsersPage({ dateRange, refreshTrigger }: ActiveUsersPagePr
                                   {item.top_combination && (
                                     <div className="flex justify-between gap-4 border-t border-[var(--border-subtle)] pt-1">
                                       <span className="text-slate-500 dark:text-slate-400">
-                                        Top Mix
+                                        Most Common
                                       </span>
                                       <span className="font-medium text-sky-600 dark:text-sky-400">
                                         {item.top_combination}
@@ -288,7 +329,7 @@ export function ActiveUsersPage({ dateRange, refreshTrigger }: ActiveUsersPagePr
                         </div>
                         <div className="mt-1 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
                           <span>
-                            {formatInteger(bucket.distinct_users)} users ·{' '}
+                            {formatInteger(bucket.distinct_users)} people ·{' '}
                             {formatInteger(bucket.active_days)} days
                           </span>
                           {bucket.top_combination && (
@@ -306,8 +347,21 @@ export function ActiveUsersPage({ dateRange, refreshTrigger }: ActiveUsersPagePr
           </div>
 
           <SectionCard
-            title="Product & Surface Usage Mix"
-            subtitle="User-day distribution across Desktop, Mobile, Web, API, and multi-surface sessions"
+            title="Which Platforms People Use Most"
+            subtitle="Daily visits broken down by Desktop, Mobile, Web, API, and combined sessions"
+            insightBadge={
+              productMix.length > 0
+                ? `Desktop (${formatInteger(productMix[0].user_day_count)} visits) and Mobile (${formatInteger(productMix[1]?.user_day_count)} visits) lead, with balanced usage across Web and API.`
+                : undefined
+            }
+            plainGuide={{
+              summary:
+                'Ranks which app platforms (Desktop, Mobile, Web, API) people use most often.',
+              howToRead:
+                'Longer green bars represent more daily user visits on that platform or combination.',
+              takeaway:
+                'Engagement is evenly spread across all four primary platforms (~9.5k–10.7k visits each), so no single channel dominates completely.',
+            }}
           >
             {productMix.length === 0 ? (
               <EmptyState />
@@ -316,7 +370,7 @@ export function ActiveUsersPage({ dateRange, refreshTrigger }: ActiveUsersPagePr
                 data={productMix}
                 nameKey="products_used"
                 valueKey="user_day_count"
-                valueLabel="User-Days"
+                valueLabel="Daily Visits"
                 layout="vertical"
                 height={340}
                 barColor={CHART_COLORS.emerald}

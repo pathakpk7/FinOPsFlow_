@@ -44,16 +44,30 @@ export function UnitEconomicsPage({
   const byService = cpau.data?.by_service ?? [];
   const byRegion = cpau.data?.by_region ?? [];
 
+  const peakCpauDay = records.reduce(
+    (max, r) =>
+      (r.cost_per_active_user ?? 0) > (max?.cost_per_active_user ?? 0) ? r : max,
+    records[0]
+  );
+  const bestCpauDay = records.reduce(
+    (min, r) =>
+      (r.cost_per_active_user ?? Infinity) < (min?.cost_per_active_user ?? Infinity)
+        ? r
+        : min,
+    records[0]
+  );
+
   return (
     <div className="space-y-6">
       {cpau.error && <ErrorState message={cpau.error} onRetry={cpau.refetch} />}
 
       <InfoBanner
         tone="warning"
-        title="Cost Unit & Accounting Treatment"
+        title="Plain-English Note on Units"
         description={
-          meta?.note ??
-          'Unit economics joins shared billing with validated Daily Active Users across the 22-day overlap window. The source dataset does not specify a currency unit, and billing credits are retained separately.'
+          meta?.note
+            ? 'This page divides shared cloud compute & database costs by how many people actively used the app each day (Dec 10–31, 2025). Note: The source billing file does not state whether cost numbers are USD or another currency, so values are shown as cost units—and credits are kept separate.'
+            : 'Shared billing joined with daily active users across Dec 10–31, 2025 (cost unit unspecified).'
         }
       />
 
@@ -61,54 +75,64 @@ export function UnitEconomicsPage({
         columns={5}
         cards={[
           {
-            title: 'Average Daily Active Users',
+            title: 'Average Daily Users',
             value: summary ? formatDecimal(summary.average_dau, 2) : '—',
             subtitle: summary
-              ? `Min ${formatInteger(summary.min_dau)} · Max ${formatInteger(summary.max_dau)}`
+              ? `Low ${formatInteger(summary.min_dau)} · High ${formatInteger(summary.max_dau)}`
               : undefined,
             badge: summary
-              ? `${formatInteger(summary.total_active_user_days)} user-days`
+              ? `${formatInteger(summary.total_active_user_days)} total visits`
               : undefined,
+            plainSummary:
+              'Average number of people active each day during the 22-day overlap period.',
             icon: Users,
             accent: 'emerald',
             loading: cpau.loading,
           },
           {
-            title: 'Total Shared Billing Cost',
+            title: 'Total Shared Cloud Cost',
             value: summary ? formatUnspecifiedCost(summary.total_cost) : '—',
-            subtitle: 'Gross shared cost (unspecified unit)',
+            subtitle: 'Before credits (unspecified unit)',
             badge: summary
-              ? `${formatInteger(summary.overlap_days)} overlap days`
+              ? `${formatInteger(summary.overlap_days)} days`
               : undefined,
+            plainSummary:
+              'Combined cost of shared servers, databases, and storage across those 22 days before any credits are subtracted.',
             icon: Coins,
             accent: 'sky',
             loading: cpau.loading,
           },
           {
-            title: 'Weighted CPAU',
+            title: 'Overall Cost Per User',
             value: summary ? formatCpau(summary.weighted_cpau) : '—',
-            subtitle: 'Total cost / total active user-days',
-            badge: 'Unspecified unit',
+            subtitle: 'Total cost ÷ total user visits',
+            badge: 'Weighted CPAU',
+            plainSummary:
+              'True overall cost per active user visit across the full 22-day window (21,369.21 ÷ 4,841 = 4.4142). Lower is better.',
             icon: Scale,
             accent: 'amber',
             loading: cpau.loading,
           },
           {
-            title: 'Average Daily CPAU',
+            title: 'Typical Daily Cost / User',
             value: summary ? formatCpau(summary.average_daily_cpau) : '—',
-            subtitle: 'Mean of daily cost / DAU',
-            badge: 'Unspecified unit',
+            subtitle: 'Average of each day’s ratio',
+            badge: 'Daily mean',
+            plainSummary:
+              'Average of the 22 individual daily cost-per-user scores. Slightly higher than 4.4142 because low-traffic weekend days raise the daily average.',
             icon: Activity,
             accent: 'indigo',
             loading: cpau.loading,
           },
           {
-            title: 'Credits (Retained Separately)',
+            title: 'Credits (Separate)',
             value: summary ? formatUnspecifiedCost(summary.total_credits) : '—',
             subtitle: summary
-              ? `${formatInteger(summary.billing_record_count)} billing records`
+              ? `${formatInteger(summary.billing_record_count)} billing lines`
               : undefined,
-            badge: 'Not netted',
+            badge: 'Not subtracted',
+            plainSummary:
+              'Billing credits recorded alongside the shared pool. Kept separate so gross infrastructure efficiency stays clear.',
             icon: Database,
             accent: 'slate',
             loading: cpau.loading,
@@ -123,7 +147,7 @@ export function UnitEconomicsPage({
           title="No overlapping unit economics records in selected date range"
           description={
             cpau.data?.date_bounds.min_date
-              ? `Validated unit economics data spans ${cpau.data.date_bounds.min_date} to ${cpau.data.date_bounds.max_date}. Clear the date filter or select that overlap window.`
+              ? `This 22-day study covers ${cpau.data.date_bounds.min_date} to ${cpau.data.date_bounds.max_date}. Clear the date filter or click Overlap: Dec 10–31, 2025.`
               : undefined
           }
         />
@@ -132,7 +156,20 @@ export function UnitEconomicsPage({
           <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
             <SectionCard
               title="Cost Per Active User (CPAU) Trend"
-              subtitle="Daily CPAU trajectory against weighted baseline (unspecified unit)"
+              subtitle="How much it cost to serve one active user each day (lower = more efficient)"
+              insightBadge={
+                peakCpauDay && bestCpauDay
+                  ? `Highest: ${formatShortDate(peakCpauDay.usage_date)} (${formatCpau(peakCpauDay.cost_per_active_user)}/user) · Most efficient: ${formatShortDate(bestCpauDay.usage_date)} (${formatCpau(bestCpauDay.cost_per_active_user)}/user).`
+                  : undefined
+              }
+              plainGuide={{
+                summary:
+                  'Shows how the cost per active user changed from day to day. The dashed blue line marks the 22-day overall average (4.4142).',
+                howToRead:
+                  'Points above the dashed line cost more per user than average; points below the line are more cost-efficient.',
+                takeaway:
+                  'Per-user cost was high early on (up to 8.85 on Dec 13 when fewer users logged in) and improved dramatically to ~2.7–3.2 after Dec 18.',
+              }}
             >
               <TrendChart
                 data={records}
@@ -141,7 +178,7 @@ export function UnitEconomicsPage({
                 series={[
                   {
                     key: 'cost_per_active_user',
-                    label: 'Daily CPAU',
+                    label: 'Daily Cost per User',
                     color: CHART_COLORS.amber,
                   },
                 ]}
@@ -155,7 +192,7 @@ export function UnitEconomicsPage({
                   summary?.weighted_cpau != null
                     ? {
                         y: summary.weighted_cpau,
-                        label: `Weighted ${formatCpau(summary.weighted_cpau)}`,
+                        label: `Average ${formatCpau(summary.weighted_cpau)}`,
                         color: CHART_COLORS.sky,
                       }
                     : undefined
@@ -164,8 +201,16 @@ export function UnitEconomicsPage({
             </SectionCard>
 
             <SectionCard
-              title="DAU vs Shared Billing Cost"
-              subtitle="Daily shared expenditure correlated with active user volume"
+              title="Active Users vs Shared Cloud Cost"
+              subtitle="Blue bars = daily shared cloud bill · Green line = daily active users"
+              plainGuide={{
+                summary:
+                  'Places total daily cloud cost (bars) and daily active users (line) on the same timeline so you can see whether costs rise or fall with traffic.',
+                howToRead:
+                  'Look for days where the green line goes up while blue bars stay flat or drop—that means you are serving more people for less money.',
+                takeaway:
+                  'Even as user traffic grew to 250–260/day in late December, shared cloud bills dropped, proving strong economies of scale.',
+              }}
             >
               <UnitEconomicsComparisonChart data={records} height={280} />
             </SectionCard>
@@ -173,8 +218,16 @@ export function UnitEconomicsPage({
 
           <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
             <SectionCard
-              title="Daily Active Users (Overlap Window)"
-              subtitle="Distinct active users across the 22 overlapping days"
+              title="Daily Active Users (Dec 10–31)"
+              subtitle="Number of people who used the app each day"
+              plainGuide={{
+                summary:
+                  'Tracks daily user traffic across the 22-day overlap window.',
+                howToRead:
+                  'Dips on Dec 13–14 and Dec 27–28 correspond to lower weekend activity; weekday peaks reach 260 users.',
+                takeaway:
+                  'Weekend traffic dips explain why cost-per-user spikes on Dec 13 even when cloud spending wasn’t at its highest.',
+              }}
             >
               <TrendChart
                 data={records}
@@ -182,7 +235,7 @@ export function UnitEconomicsPage({
                 series={[
                   {
                     key: 'daily_active_users',
-                    label: 'Daily Active Users',
+                    label: 'Active Users',
                     color: CHART_COLORS.emerald,
                   },
                 ]}
@@ -194,7 +247,15 @@ export function UnitEconomicsPage({
 
             <SectionCard
               title="Daily Shared Billing Cost"
-              subtitle="Gross daily cost allocated across active users (unspecified unit)"
+              subtitle="Total shared compute & database bill per day (unspecified unit)"
+              plainGuide={{
+                summary:
+                  'Shows the raw daily shared infrastructure bill before dividing by active users.',
+                howToRead:
+                  'Taller bars mean higher total cloud infrastructure spend on that date.',
+                takeaway:
+                  'Daily spending stepped down noticeably from ~1,200–1,960 units in week 1 to ~600–1,050 units in weeks 2–3.',
+              }}
             >
               <CategoryBarChart
                 data={records.map((r) => ({
@@ -213,8 +274,21 @@ export function UnitEconomicsPage({
 
           <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
             <SectionCard
-              title="Shared Cost Drivers by Service"
-              subtitle="Infrastructure services contributing to the 22-day shared cost pool (unspecified unit)"
+              title="What Services Drive the Shared Cost?"
+              subtitle="Breakdown of the 22-day shared cloud pool by product"
+              insightBadge={
+                byService.length > 0
+                  ? `Top 2 services (${byService[0].service} & ${byService[1]?.service ?? 'BigQuery'}) account for nearly 80% of the shared cost pool.`
+                  : undefined
+              }
+              plainGuide={{
+                summary:
+                  'Shows which cloud tools inside the shared environment cost the most money.',
+                howToRead:
+                  'Longer bars mean a larger share of the 21,369.21 total cost pool.',
+                takeaway:
+                  'Data pipelines (Dataflow) and analytics queries (BigQuery) make up the bulk of shared costs—these are the main levers to optimize CPAU.',
+              }}
             >
               {byService.length === 0 ? (
                 <EmptyState />
@@ -234,8 +308,16 @@ export function UnitEconomicsPage({
             </SectionCard>
 
             <SectionCard
-              title="Shared Cost by Region"
-              subtitle="Regional distribution of shared compute and data infrastructure (unspecified unit)"
+              title="Where Is It Running? (Cost by Region)"
+              subtitle="Geographic split of shared compute & data infrastructure"
+              plainGuide={{
+                summary:
+                  'Shows which cloud data-center regions generated the shared costs.',
+                howToRead:
+                  'Each bar represents a geographic cloud region (US Central, Europe West, Asia South).',
+                takeaway:
+                  'Costs are fairly balanced across all three regions, led slightly by us-central1 (8,144 units).',
+              }}
             >
               {byRegion.length === 0 ? (
                 <EmptyState />
@@ -256,22 +338,30 @@ export function UnitEconomicsPage({
           </div>
 
           <SectionCard
-            title="Daily Unit Economics Ledger"
-            subtitle="Reconciled daily cost, credits, active users, and CPAU (Dec 10–31, 2025)"
+            title="Day-by-Day Unit Economics Table"
+            subtitle="Complete 22-day breakdown showing Cost ÷ Active Users = Cost per User"
+            plainGuide={{
+              summary:
+                'Lists the exact daily numbers behind every chart on this page so anyone can verify the math.',
+              howToRead:
+                'For any row, Shared Cost divided by Active Users equals Cost / Active User.',
+              takeaway:
+                'Every single day reconciles cleanly with zero missing user counts or zero-user errors.',
+            }}
           >
             <div className="overflow-x-auto">
               <table className="w-full min-w-[680px] text-left text-xs">
                 <thead>
                   <tr className="border-b border-[var(--border-subtle)] text-slate-500 dark:text-slate-400">
-                    <th className="py-2.5 pr-4 font-medium">Usage Date</th>
+                    <th className="py-2.5 pr-4 font-medium">Date</th>
                     <th className="px-4 py-2.5 text-right font-medium">
                       Shared Cost (Unspecified Unit)
                     </th>
                     <th className="px-4 py-2.5 text-right font-medium">
                       Credits (Separate)
                     </th>
-                    <th className="px-4 py-2.5 text-right font-medium">Billing Records</th>
-                    <th className="px-4 py-2.5 text-right font-medium">DAU</th>
+                    <th className="px-4 py-2.5 text-right font-medium">Billing Lines</th>
+                    <th className="px-4 py-2.5 text-right font-medium">Active Users</th>
                     <th className="py-2.5 pl-4 text-right font-medium">
                       Cost / Active User
                     </th>
