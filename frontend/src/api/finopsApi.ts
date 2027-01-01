@@ -1,9 +1,13 @@
 import { apiGet } from './client';
 import type {
   AccountsResponse,
+  AllocationResponse,
   AnomaliesResponse,
   ApiHealthResponse,
   ChargeBreakdownResponse,
+  CostFlowMetric,
+  CostFlowResponse,
+  CostFlowView,
   CpauResponse,
   DailyCostResponse,
   DateRangeFilter,
@@ -62,6 +66,27 @@ export const finopsApi = {
 
   getChargeBreakdown: (signal?: AbortSignal) =>
     apiGet<ChargeBreakdownResponse>('/api/dashboard/charge-breakdown', undefined, signal),
+
+  getCostFlow: (
+    options?: {
+      dateRange?: DateRangeFilter;
+      metric?: CostFlowMetric;
+      view?: CostFlowView;
+    },
+    signal?: AbortSignal
+  ) =>
+    apiGet<CostFlowResponse>(
+      '/api/dashboard/cost-flow',
+      {
+        ...toDateParams(options?.dateRange),
+        metric: options?.metric || 'effective_cost',
+        view: options?.view || 'hierarchy',
+      },
+      signal
+    ),
+
+  getAllocation: (dateRange?: DateRangeFilter, signal?: AbortSignal) =>
+    apiGet<AllocationResponse>('/api/dashboard/allocation', toDateParams(dateRange), signal),
 
   getAnomalies: (signal?: AbortSignal) =>
     apiGet<AnomaliesResponse>('/api/dashboard/anomalies', undefined, signal),

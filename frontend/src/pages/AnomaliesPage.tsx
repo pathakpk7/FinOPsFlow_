@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { AlertTriangle, FolderKanban, ShieldAlert, Tag, TrendingUp } from 'lucide-react';
 import { CategoryBarChart } from '../components/charts/CategoryBarChart';
 import { CHART_COLORS } from '../components/charts/ChartConfig';
@@ -12,6 +13,7 @@ import {
 } from '../components/shared/StateNotice';
 import { finopsApi } from '../api/finopsApi';
 import { useApiQuery } from '../hooks/useApiQuery';
+import type { AnomalySeverity } from '../types/finops';
 import {
   formatCompactCurrency,
   formatCpau,
@@ -26,7 +28,18 @@ interface AnomaliesPageProps {
   refreshTrigger: number;
 }
 
+const SEVERITY_BADGE_CLASSES: Record<AnomalySeverity, string> = {
+  critical: 'bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-500/30',
+  high: 'bg-orange-500/15 text-orange-600 dark:text-orange-300 border border-orange-500/30',
+  medium: 'bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/30',
+  low: 'bg-sky-500/15 text-sky-600 dark:text-sky-300 border border-sky-500/30',
+  normal: 'bg-slate-500/15 text-slate-600 dark:text-slate-300 border border-slate-500/20',
+};
+
 export function AnomaliesPage({ refreshTrigger }: AnomaliesPageProps) {
+  const [metricFilter, setMetricFilter] = useState<'all' | 'cloud' | 'cpau'>('all');
+  const [severityFilter, setSeverityFilter] = useState<'all' | AnomalySeverity>('all');
+
   const anomalies = useApiQuery(
     (signal) => finopsApi.getAnomalies(signal),
     [],
@@ -39,10 +52,24 @@ export function AnomaliesPage({ refreshTrigger }: AnomaliesPageProps) {
   );
 
   const error = anomalies.error || chargeBreakdown.error;
+  const anomalySummary = anomalies.data?.summary;
   const cloudDays = anomalies.data?.cloud_cost_anomalies ?? [];
   const cpauDays = anomalies.data?.cpau_anomalies ?? [];
   const cloudOutliers = cloudDays.filter((d) => d.is_outlier);
   const cpauOutliers = cpauDays.filter((d) => d.is_outlier);
+
+  const filteredCloudOutliers = cloudOutliers.filter(
+    (row) =>
+      (metricFilter === 'all' || metricFilter === 'cloud') &&
+      (severityFilter === 'all' || (row.severity ?? 'medium') === severityFilter)
+  );
+  const filteredCpauOutliers = cpauOutliers.filter(
+    (row) =>
+      (metricFilter === 'all' || metricFilter === 'cpau') &&
+      (severityFilter === 'all' || (row.severity ?? 'medium') === severityFilter)
+  );
+  const totalFiltered = filteredCloudOutliers.length + filteredCpauOutliers.length;
+
   const currency = cloudDays[0]?.billing_currency ?? 'USD';
 
   const cloudMean = cloudDays[0]?.baseline_mean ?? null;
@@ -235,95 +262,175 @@ export function AnomaliesPage({ refreshTrigger }: AnomaliesPageProps) {
       {/* Detected Outliers Table */}
       <SectionCard
         title="Flagged Unusual Days"
-        subtitle="Specific dates where daily spend or per-user cost stood well above or below normal"
+        subtitle={`Specific dates classified by severity (${anomalySummary?.detection_method ?? 'Population Z-Score |z| ≥ 1.5'})`}
+        action={
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-0.5 text-[11px]">
+              {(
+                [
+                  { id: 'all', label: 'All' },
+                  { id: 'cloud', label: 'Cloud Cost' },
+                  { id: 'cpau', label: 'CPAU' },
+                ] as const
+              ).map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setMetricFilter(opt.id)}
+                  className={`rounded-md px-2 py-1 font-medium transition ${
+                    metricFilter === opt.id
+                      ? 'bg-sky-500/15 text-sky-600 dark:text-sky-300'
+                      : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+
+            <select
+              aria-label="Filter by severity"
+              value={severityFilter}
+              onChange={(e) => setSeverityFilter(e.target.value as 'all' | AnomalySeverity)}
+              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2 py-1 text-[11px] font-medium text-slate-700 outline-none dark:text-slate-200"
+            >
+              <option value="all">All Severities</option>
+              <option value="critical">Critical (|z| ≥ 3.0)</option>
+              <option value="high">High (|z| ≥ 2.2)</option>
+              <option value="medium">Medium (|z| ≥ 1.5)</option>
+            </select>
+          </div>
+        }
         plainGuide={{
           summary:
-            'Lists the exact calendar dates that triggered an unusual spike or dip alert, along with how far they moved from average.',
+            'Lists the exact calendar dates that triggered an unusual spike or dip alert, along with severity, affected scope, and deviation from average.',
           takeaway:
-            'Use the Percentage Change column to quickly see whether a flagged day was a cost surge (+%) or a sharp drop (-%).',
+            'Webhook notification status is marked pending until member-1-Aasrita merges the external alerting integration into main.',
           howToRead:
-            'Observed = actual value that day; Normal Avg = period baseline; Deviation = % above or below average; Distance (σ) = statistical spread score.',
+            'Observed = actual value that day; Normal Avg = period baseline; Deviation = % above or below average; Z-Score (σ) = statistical distance from the mean.',
         }}
       >
-        {cloudOutliers.length === 0 && cpauOutliers.length === 0 ? (
+        {totalFiltered === 0 ? (
           <EmptyState
-            title="No statistical outliers detected"
-            description="All tracked days fall within 1.5 standard deviations of the period mean."
+            title="No anomalies match the selected filters"
+            description="Adjust the metric or severity filter to inspect all tracked days."
           />
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[680px] text-left text-xs">
+            <table className="w-full min-w-[880px] text-left text-xs">
               <thead>
                 <tr className="border-b border-[var(--border-subtle)] text-slate-500 dark:text-slate-400">
-                  <th className="py-2.5 pr-4 font-medium">Metric</th>
-                  <th className="px-4 py-2.5 font-medium">Date</th>
-                  <th className="px-4 py-2.5 text-right font-medium">Observed Value</th>
-                  <th className="px-4 py-2.5 text-right font-medium">Baseline Mean</th>
-                  <th className="px-4 py-2.5 text-right font-medium">Deviation</th>
-                  <th className="py-2.5 pl-4 text-right font-medium">Z-Score</th>
+                  <th className="py-2.5 pr-3 font-medium">Severity</th>
+                  <th className="px-3 py-2.5 font-medium">Metric &amp; Scope</th>
+                  <th className="px-3 py-2.5 font-medium">Date</th>
+                  <th className="px-3 py-2.5 text-right font-medium">Observed Value</th>
+                  <th className="px-3 py-2.5 text-right font-medium">Baseline Mean</th>
+                  <th className="px-3 py-2.5 text-right font-medium">Deviation</th>
+                  <th className="px-3 py-2.5 text-right font-medium">Z-Score</th>
+                  <th className="py-2.5 pl-3 text-right font-medium">Webhook</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--border-subtle)] tabular-nums">
-                {cloudOutliers.map((row) => (
-                  <tr
-                    key={`cloud-${row.date}`}
-                    className="hover:bg-slate-100/70 dark:hover:bg-slate-800/40"
-                  >
-                    <td className="py-2.5 pr-4 font-semibold text-sky-600 dark:text-sky-400">
-                      <span className="inline-flex items-center gap-1.5">
-                        <ShieldAlert className="h-3.5 w-3.5" />
-                        Daily Cloud Cost
-                      </span>
-                    </td>
-                    <td className="px-4 py-2.5 font-medium text-slate-800 dark:text-slate-200">
-                      {formatFullDate(row.date)}
-                    </td>
-                    <td className="px-4 py-2.5 text-right font-semibold text-slate-900 dark:text-slate-100">
-                      {formatCurrency(row.actual_value, row.billing_currency)}
-                    </td>
-                    <td className="px-4 py-2.5 text-right text-slate-500 dark:text-slate-400">
-                      {formatCurrency(row.baseline_mean, row.billing_currency)}
-                    </td>
-                    <td className="px-4 py-2.5 text-right text-amber-600 dark:text-amber-400">
-                      {(row.pct_deviation ?? 0) >= 0 ? '+' : ''}
-                      {formatDecimal(row.pct_deviation, 2)}%
-                    </td>
-                    <td className="py-2.5 pl-4 text-right font-semibold text-amber-600 dark:text-amber-400">
-                      {(row.z_score ?? 0) >= 0 ? '+' : ''}
-                      {formatDecimal(row.z_score, 2)}σ
-                    </td>
-                  </tr>
-                ))}
-                {cpauOutliers.map((row) => (
-                  <tr
-                    key={`cpau-${row.date}`}
-                    className="hover:bg-slate-100/70 dark:hover:bg-slate-800/40"
-                  >
-                    <td className="py-2.5 pr-4 font-semibold text-amber-600 dark:text-amber-400">
-                      <span className="inline-flex items-center gap-1.5">
-                        <ShieldAlert className="h-3.5 w-3.5" />
-                        Daily CPAU (DAU {formatInteger(row.daily_active_users)})
-                      </span>
-                    </td>
-                    <td className="px-4 py-2.5 font-medium text-slate-800 dark:text-slate-200">
-                      {formatFullDate(row.date)}
-                    </td>
-                    <td className="px-4 py-2.5 text-right font-semibold text-slate-900 dark:text-slate-100">
-                      {formatCpau(row.actual_value)} (unspecified)
-                    </td>
-                    <td className="px-4 py-2.5 text-right text-slate-500 dark:text-slate-400">
-                      {formatCpau(row.baseline_mean)}
-                    </td>
-                    <td className="px-4 py-2.5 text-right text-amber-600 dark:text-amber-400">
-                      {(row.pct_deviation ?? 0) >= 0 ? '+' : ''}
-                      {formatDecimal(row.pct_deviation, 2)}%
-                    </td>
-                    <td className="py-2.5 pl-4 text-right font-semibold text-amber-600 dark:text-amber-400">
-                      {(row.z_score ?? 0) >= 0 ? '+' : ''}
-                      {formatDecimal(row.z_score, 2)}σ
-                    </td>
-                  </tr>
-                ))}
+                {filteredCloudOutliers.map((row) => {
+                  const sev = row.severity ?? 'medium';
+                  return (
+                    <tr
+                      key={`cloud-${row.date}`}
+                      className="hover:bg-slate-100/70 dark:hover:bg-slate-800/40"
+                    >
+                      <td className="py-2.5 pr-3">
+                        <span
+                          className={`inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${SEVERITY_BADGE_CLASSES[sev]}`}
+                        >
+                          {sev}
+                        </span>
+                      </td>
+                      <td className="px-3 py-2.5 font-semibold text-sky-600 dark:text-sky-400">
+                        <span className="inline-flex items-center gap-1.5">
+                          <ShieldAlert className="h-3.5 w-3.5 shrink-0" />
+                          <span>
+                            Daily Cloud Cost
+                            <span className="block text-[10px] font-normal text-slate-500 dark:text-slate-400">
+                              {row.provider ?? 'Azure'} · {row.resource ?? 'All Daily Charges'}
+                            </span>
+                          </span>
+                        </span>
+                      </td>
+                      <td className="px-3 py-2.5 font-medium text-slate-800 dark:text-slate-200">
+                        {formatFullDate(row.date)}
+                      </td>
+                      <td className="px-3 py-2.5 text-right font-semibold text-slate-900 dark:text-slate-100">
+                        {formatCurrency(row.actual_value, row.billing_currency)}
+                      </td>
+                      <td className="px-3 py-2.5 text-right text-slate-500 dark:text-slate-400">
+                        {formatCurrency(row.baseline_mean, row.billing_currency)}
+                      </td>
+                      <td className="px-3 py-2.5 text-right text-amber-600 dark:text-amber-400">
+                        {(row.pct_deviation ?? 0) >= 0 ? '+' : ''}
+                        {formatDecimal(row.pct_deviation, 2)}%
+                      </td>
+                      <td className="px-3 py-2.5 text-right font-semibold text-amber-600 dark:text-amber-400">
+                        {(row.z_score ?? 0) >= 0 ? '+' : ''}
+                        {formatDecimal(row.z_score, 2)}σ
+                      </td>
+                      <td className="py-2.5 pl-3 text-right">
+                        <span className="inline-block rounded-md border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-1.5 py-0.5 text-[10px] text-slate-500 dark:text-slate-400">
+                          {row.notification_status ?? 'Pending'}
+                        </span>
+                      </td>
+                    </tr>
+                  );
+                })}
+                {filteredCpauOutliers.map((row) => {
+                  const sev = row.severity ?? 'medium';
+                  return (
+                    <tr
+                      key={`cpau-${row.date}`}
+                      className="hover:bg-slate-100/70 dark:hover:bg-slate-800/40"
+                    >
+                      <td className="py-2.5 pr-3">
+                        <span
+                          className={`inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${SEVERITY_BADGE_CLASSES[sev]}`}
+                        >
+                          {sev}
+                        </span>
+                      </td>
+                      <td className="px-3 py-2.5 font-semibold text-amber-600 dark:text-amber-400">
+                        <span className="inline-flex items-center gap-1.5">
+                          <ShieldAlert className="h-3.5 w-3.5 shrink-0" />
+                          <span>
+                            Daily CPAU (DAU {formatInteger(row.daily_active_users)})
+                            <span className="block text-[10px] font-normal text-slate-500 dark:text-slate-400">
+                              {row.provider ?? 'Shared Pool'} · {row.resource ?? 'Shared Billing / DAU'}
+                            </span>
+                          </span>
+                        </span>
+                      </td>
+                      <td className="px-3 py-2.5 font-medium text-slate-800 dark:text-slate-200">
+                        {formatFullDate(row.date)}
+                      </td>
+                      <td className="px-3 py-2.5 text-right font-semibold text-slate-900 dark:text-slate-100">
+                        {formatCpau(row.actual_value)} (unspecified)
+                      </td>
+                      <td className="px-3 py-2.5 text-right text-slate-500 dark:text-slate-400">
+                        {formatCpau(row.baseline_mean)}
+                      </td>
+                      <td className="px-3 py-2.5 text-right text-amber-600 dark:text-amber-400">
+                        {(row.pct_deviation ?? 0) >= 0 ? '+' : ''}
+                        {formatDecimal(row.pct_deviation, 2)}%
+                      </td>
+                      <td className="px-3 py-2.5 text-right font-semibold text-amber-600 dark:text-amber-400">
+                        {(row.z_score ?? 0) >= 0 ? '+' : ''}
+                        {formatDecimal(row.z_score, 2)}σ
+                      </td>
+                      <td className="py-2.5 pl-3 text-right">
+                        <span className="inline-block rounded-md border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-1.5 py-0.5 text-[10px] text-slate-500 dark:text-slate-400">
+                          {row.notification_status ?? 'Pending'}
+                        </span>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

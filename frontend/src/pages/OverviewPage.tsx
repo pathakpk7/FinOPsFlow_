@@ -362,13 +362,22 @@ export function OverviewPage({
                 'Almost 100% of billed spend is on Azure because AWS usage fell within free-tier credits.',
             }}
             action={
-              <button
-                type="button"
-                onClick={() => onNavigate('providers')}
-                className="text-xs font-medium text-sky-500 hover:text-sky-400"
-              >
-                Details →
-              </button>
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('cost-flow')}
+                  className="text-xs font-medium text-emerald-500 hover:text-emerald-400"
+                >
+                  Cost Flow →
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('providers')}
+                  className="text-xs font-medium text-sky-500 hover:text-sky-400"
+                >
+                  Details →
+                </button>
+              </div>
             }
           >
             {providers.loading ? (

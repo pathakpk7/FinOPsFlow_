@@ -2,6 +2,7 @@ export type NavSection =
   | 'home'
   | 'overview'
   | 'cloud-costs'
+  | 'cost-flow'
   | 'unit-economics'
   | 'active-users'
   | 'providers'
@@ -293,6 +294,9 @@ export interface ChargeBreakdownResponse {
   }>;
 }
 
+export type AnomalySeverity = 'critical' | 'high' | 'medium' | 'low' | 'normal';
+export type AnomalyDirection = 'spike' | 'drop' | 'normal';
+
 export interface CloudCostAnomalyRecord {
   date: string;
   billing_currency: string;
@@ -303,6 +307,12 @@ export interface CloudCostAnomalyRecord {
   z_score: number | null;
   pct_deviation: number | null;
   is_outlier: boolean;
+  severity?: AnomalySeverity;
+  direction?: AnomalyDirection;
+  detection_method?: string;
+  provider?: string;
+  resource?: string;
+  notification_status?: 'sent' | 'failed' | 'skipped' | null;
 }
 
 export interface CpauAnomalyRecord {
@@ -315,9 +325,138 @@ export interface CpauAnomalyRecord {
   z_score: number | null;
   pct_deviation: number | null;
   is_outlier: boolean;
+  severity?: AnomalySeverity;
+  direction?: AnomalyDirection;
+  detection_method?: string;
+  provider?: string;
+  resource?: string;
+  notification_status?: 'sent' | 'failed' | 'skipped' | null;
+}
+
+export interface AnomaliesSummary {
+  total_anomalies: number;
+  cloud_cost_anomalies_count: number;
+  cpau_anomalies_count: number;
+  critical_count: number;
+  high_count: number;
+  medium_count: number;
+  detection_method: string;
+  threshold_z_score: number;
+  webhook_status: string;
 }
 
 export interface AnomaliesResponse {
+  summary?: AnomaliesSummary;
   cloud_cost_anomalies: CloudCostAnomalyRecord[];
   cpau_anomalies: CpauAnomalyRecord[];
+}
+
+export type CostFlowMetric = 'effective_cost' | 'billed_cost' | 'list_cost';
+export type CostFlowView = 'hierarchy' | 'resource';
+
+export interface CostFlowNode {
+  id: string;
+  label: string;
+  full_name: string;
+  layer: 'provider' | 'account' | 'category' | 'service' | 'resource';
+  column: number;
+  provider: string | null;
+  value: number;
+  record_count: number;
+  percentage: number;
+}
+
+export interface CostFlowLink {
+  source: string;
+  target: string;
+  value: number;
+  record_count: number;
+  percentage: number;
+}
+
+export interface CostFlowResponse {
+  metadata: {
+    metric: CostFlowMetric;
+    view: CostFlowView;
+    columns: string[];
+    currency: string | null;
+    currencies: string[];
+    date_range: {
+      min_date: string | null;
+      max_date: string | null;
+    };
+    note: string;
+  };
+  summary: {
+    net_total_cost: number;
+    positive_flow_total: number;
+    negative_credits_excluded: number;
+    total_records: number;
+    positive_records: number;
+    negative_records: number;
+    reconciliation_delta: number;
+    node_count: number;
+    link_count: number;
+  };
+  nodes: CostFlowNode[];
+  links: CostFlowLink[];
+}
+
+export interface BusinessUnitAllocationRecord {
+  business_unit: string;
+  allocated_cost: number;
+  share_pct: number;
+  methodology: 'source_tag_raw' | 'case_normalized_tag' | 'derived_allocation';
+  source_provider?: string | null;
+  record_count?: number;
+}
+
+export interface RawCostCenterAllocationRecord {
+  cost_center: string;
+  source_provider: string;
+  billing_currency: string;
+  record_count: number;
+  resource_count: number;
+  total_effective_cost: number;
+  total_billed_cost: number;
+  share_pct: number;
+  methodology: 'source_tag_raw';
+}
+
+export interface NormalizedAllocationRecord {
+  normalized_key: string;
+  label: string;
+  source_variants: string[];
+  has_case_fragmentation: boolean;
+  providers: string[];
+  record_count: number;
+  resource_count: number;
+  total_effective_cost: number;
+  total_billed_cost: number;
+  share_pct: number;
+  methodology: 'source_tag_raw' | 'case_normalized_tag';
+}
+
+export interface AllocationResponse {
+  metadata: {
+    currency: string | null;
+    business_unit_status: 'pending_upstream_model' | 'available';
+    business_unit_note: string;
+  };
+  summary: {
+    total_effective_cost: number;
+    total_billed_cost: number;
+    tagged_effective_cost: number;
+    tag_coverage_pct: number;
+    total_records: number;
+    tagged_records: number;
+    total_resources: number;
+    raw_cost_center_count: number;
+    normalized_cost_center_count: number;
+    fragmented_cost_center_groups: number;
+  };
+  business_units: BusinessUnitAllocationRecord[];
+  raw_cost_centers: RawCostCenterAllocationRecord[];
+  normalized_cost_centers: NormalizedAllocationRecord[];
+  resource_groups: NormalizedAllocationRecord[];
 }
