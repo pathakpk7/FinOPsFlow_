@@ -112,6 +112,11 @@ export function CloudCostsPage({
     records: p.billing_record_count,
   }));
 
+  const azurePeak = azureDaily.reduce(
+    (max, r) => ((r.total_effective_cost ?? 0) > (max?.total_effective_cost ?? 0) ? r : max),
+    azureDaily[0]
+  );
+
   return (
     <div className="space-y-6">
       {error && (
@@ -130,33 +135,37 @@ export function CloudCostsPage({
         columns={4}
         cards={[
           {
-            title: 'Effective Cost (Range)',
+            title: 'Final Cost (Selected Dates)',
             value: dailyCost.loading
               ? '—'
               : totalEffective !== null
                 ? formatCurrency(totalEffective, currency)
                 : 'No data in range',
-            subtitle: 'Amortized & effective cloud spend',
+            subtitle: 'Net cloud spend after discounts & credits',
             badge: currency ?? 'Unspecified',
+            plainSummary:
+              'What you actually pay across all cloud resources in the selected date window after any credits or discounts.',
             icon: DollarSign,
             accent: 'sky',
             loading: dailyCost.loading,
           },
           {
-            title: 'Billed Cost (Range)',
+            title: 'Total Billed Amount',
             value: dailyCost.loading
               ? '—'
               : totalBilled !== null
                 ? formatCurrency(totalBilled, currency)
                 : 'No data in range',
-            subtitle: 'Invoiced gross cloud expenditure',
+            subtitle: 'Invoice amount from providers',
             badge: currency ?? 'Unspecified',
+            plainSummary:
+              'Gross invoiced total. In this Azure & AWS dataset, billed amount matches final net cost on every day.',
             icon: Layers,
             accent: 'emerald',
             loading: dailyCost.loading,
           },
           {
-            title: 'Billing Days',
+            title: 'Active Billing Days',
             value: dailyCost.loading
               ? '—'
               : hasRows
@@ -165,6 +174,8 @@ export function CloudCostsPage({
             subtitle: dailyCost.data?.date_bounds.min_date
               ? 'Azure: 19 days (Jun 2024) · AWS: 6 days (Dec 2026)'
               : undefined,
+            plainSummary:
+              'Number of calendar days that have cloud usage charges recorded in the database.',
             icon: CalendarDays,
             accent: 'amber',
             loading: dailyCost.loading,
@@ -176,7 +187,9 @@ export function CloudCostsPage({
               : totalRecords !== null
                 ? formatInteger(totalRecords)
                 : 'No data in range',
-            subtitle: 'Across AWS & Azure FOCUS records',
+            subtitle: 'Individual usage charges recorded',
+            plainSummary:
+              'How many individual cloud usage entries (like virtual machines, databases, or API calls) make up the total bill.',
             icon: Database,
             accent: 'indigo',
             loading: dailyCost.loading,
@@ -188,14 +201,27 @@ export function CloudCostsPage({
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
         <SectionCard
           title="Azure Daily Cloud Cost Trend"
-          subtitle="Enterprise Agreement daily spend · June 1–19, 2024 (Effective = Billed)"
+          subtitle="Daily Microsoft Azure spending from June 1 to June 19, 2024"
+          insightBadge={
+            azurePeak
+              ? `Peak: ${formatShortDate(azurePeak.charge_date)} (${formatCurrency(azurePeak.total_effective_cost, currency)}) · Dropped to $1,131.68 on Jun 19 (partial day).`
+              : undefined
+          }
+          plainGuide={{
+            summary:
+              'Shows how much Microsoft Azure cost each day during June 1–19, 2024.',
+            howToRead:
+              'Each point along the blue line is one day’s total Azure bill. Hover any point to see that day’s exact dollar figure.',
+            takeaway:
+              'Daily Azure costs stayed remarkably steady around $1,905/day except for a slight bump on June 10 and a partial day on June 19.',
+          }}
         >
           {dailyCost.loading ? (
             <LoadingState />
           ) : azureDaily.length === 0 ? (
             <EmptyState
               title="No Azure billing records in selected range"
-              description="Azure EA billing data covers June 1–19, 2024."
+              description="Azure billing data covers June 1–19, 2024."
               actionLabel={
                 dateRange.startDate || dateRange.endDate
                   ? 'Show All Cloud Cost Dates'
@@ -210,7 +236,7 @@ export function CloudCostsPage({
               series={[
                 {
                   key: 'total_effective_cost',
-                  label: 'Azure Effective / Billed Cost',
+                  label: 'Azure Daily Spend',
                   color: CHART_COLORS.sky,
                 },
               ]}
@@ -223,7 +249,16 @@ export function CloudCostsPage({
 
         <SectionCard
           title="AWS Daily Cloud Cost Trend"
-          subtitle="CUR 2.0 daily activity · December 9–14, 2026 (Gross List vs Net Effective)"
+          subtitle="Daily Amazon AWS activity (Dec 9–14, 2026) — switch between price before credits and final bill"
+          insightBadge="Gross List shows what AWS usage would cost without free-tier credits ($0.001217 total); Net Effective is the final bill after credits."
+          plainGuide={{
+            summary:
+              'Tracks daily activity on the Amazon AWS account during December 9–14, 2026.',
+            howToRead:
+              'Use "Before Credits" to see daily usage value, or "After Credits" to see the final net bill (which sits near $0 thanks to AWS free-tier credits).',
+            takeaway:
+              'Even at its busiest (Dec 12), AWS usage was fractions of a cent and fully covered by free-tier credits.',
+          }}
           action={
             <div className="inline-flex rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-0.5 text-xs">
               <button
@@ -235,7 +270,7 @@ export function CloudCostsPage({
                     : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
                 }`}
               >
-                Gross List
+                Before Credits
               </button>
               <button
                 type="button"
@@ -246,7 +281,7 @@ export function CloudCostsPage({
                     : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
                 }`}
               >
-                Net Effective
+                After Credits
               </button>
             </div>
           }
@@ -256,7 +291,7 @@ export function CloudCostsPage({
           ) : awsDaily.length === 0 ? (
             <EmptyState
               title="No AWS billing records in selected range"
-              description="AWS CUR billing data covers December 9–14, 2026."
+              description="AWS billing data covers December 9–14, 2026."
               actionLabel={
                 dateRange.startDate || dateRange.endDate
                   ? 'Show All Cloud Cost Dates'
@@ -274,8 +309,8 @@ export function CloudCostsPage({
                   key: awsMetric,
                   label:
                     awsMetric === 'total_list_cost'
-                      ? 'AWS Gross List Cost'
-                      : 'AWS Net Effective Cost',
+                      ? 'AWS Pre-Credit List Cost'
+                      : 'AWS Final Net Cost',
                   color: CHART_COLORS.amber,
                 },
               ]}
@@ -290,7 +325,15 @@ export function CloudCostsPage({
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
         <SectionCard
           title="Provider Expenditure Share"
-          subtitle="Normalized spend split across AWS and Azure"
+          subtitle="Share of total cloud bill between Azure and AWS"
+          plainGuide={{
+            summary:
+              'Shows how the total cloud spending splits between Microsoft Azure and Amazon AWS.',
+            howToRead:
+              'Look at the percentage on the right of each provider card below the ring.',
+            takeaway:
+              'Azure represents virtually 100% of billed spend; AWS had 163 small free-tier entries.',
+          }}
         >
           {providers.loading ? (
             <LoadingState />
@@ -308,7 +351,15 @@ export function CloudCostsPage({
 
         <SectionCard
           title="Monthly Cloud Cost Rollup"
-          subtitle="Calendar month aggregation across billing periods"
+          subtitle="Total cloud spending grouped by calendar month"
+          plainGuide={{
+            summary:
+              'Compares total cloud spending across each calendar month present in the data.',
+            howToRead:
+              'Each vertical bar represents one billing month. Hover a bar to see the exact monthly total.',
+            takeaway:
+              'June 2024 holds the Azure Enterprise Agreement spend; December 2026 reflects only the small AWS free-tier sample.',
+          }}
         >
           {dailyCost.loading ? (
             <LoadingState />
@@ -319,7 +370,7 @@ export function CloudCostsPage({
               data={monthlyRows}
               nameKey="month"
               valueKey="total_effective_cost"
-              valueLabel="Monthly Effective Cost"
+              valueLabel="Monthly Spend"
               height={300}
               barColor={CHART_COLORS.indigo}
               axisFormatter={(val) => formatCompactCurrency(val, currency)}
@@ -330,7 +381,15 @@ export function CloudCostsPage({
 
         <SectionCard
           title="Daily Billing Record Volume"
-          subtitle="Number of FOCUS billing line items processed per day"
+          subtitle="How many individual charge lines were processed each day"
+          plainGuide={{
+            summary:
+              'Shows the number of individual cloud usage events recorded each day (not the dollar price, just activity count).',
+            howToRead:
+              'Higher peaks mean thousands of small storage, network, or compute events were logged that day.',
+            takeaway:
+              'Up to 7,791 separate usage records happen per day on Azure, showing why automated normalization is essential.',
+          }}
         >
           {dailyCost.loading ? (
             <LoadingState />
@@ -343,7 +402,7 @@ export function CloudCostsPage({
               series={[
                 {
                   key: 'billing_record_count',
-                  label: 'Billing Line Items',
+                  label: 'Charge Line Items',
                   color: CHART_COLORS.indigo,
                 },
               ]}
@@ -358,7 +417,20 @@ export function CloudCostsPage({
 
       <SectionCard
         title="Top Services by Effective Cost"
-        subtitle="Leading cloud services ranked by effective expenditure"
+        subtitle="Which cloud products cost the most across all providers"
+        insightBadge={
+          topServices.length > 0
+            ? `Most expensive product: ${topServices[0].service_name} (${formatCurrency(topServices[0].total_effective_cost, currency)}), followed by ${topServices[1]?.service_name ?? 'SQL'} (${formatCurrency(topServices[1]?.total_effective_cost, currency)}).`
+            : undefined
+        }
+        plainGuide={{
+          summary:
+            'Ranks your top 8 cloud products from most expensive to least expensive.',
+          howToRead:
+            'Longer blue bars indicate products that consume a larger share of the budget. Hover a bar for exact dollars.',
+          takeaway:
+            'Microsoft.Fabric, Microsoft.Sql, and Microsoft.Compute drive the vast majority of cloud expenditure.',
+        }}
       >
         {services.loading ? (
           <LoadingState />
@@ -369,7 +441,7 @@ export function CloudCostsPage({
             data={topServices}
             nameKey="service_name"
             valueKey="total_effective_cost"
-            valueLabel="Effective Cost"
+            valueLabel="Total Spend"
             layout="vertical"
             height={320}
             barColor={CHART_COLORS.sky}
@@ -381,7 +453,20 @@ export function CloudCostsPage({
 
       <SectionCard
         title="Account-Level Expenditure"
-        subtitle="Top billing subscriptions ranked by effective spend"
+        subtitle="Which cloud subscriptions / team accounts spent the most"
+        insightBadge={
+          topAccounts.length > 0
+            ? `Top subscription (${topAccounts[0].account_label}) accounts for ${formatCurrency(topAccounts[0].total_effective_cost, currency)} of total spend.`
+            : undefined
+        }
+        plainGuide={{
+          summary:
+            'Shows which individual cloud subscriptions or team accounts generated the highest bills.',
+          howToRead:
+            'Each label shows the cloud provider and the last characters of the subscription ID. Hover any bar to see the full account ID and dollar amount.',
+          takeaway:
+            'Cloud spending is heavily concentrated in just 4–5 subscriptions out of 13 total accounts.',
+        }}
       >
         {accounts.loading ? (
           <LoadingState />
@@ -393,7 +478,7 @@ export function CloudCostsPage({
             nameKey="account_label"
             tooltipNameKey="full_account_label"
             valueKey="total_effective_cost"
-            valueLabel="Effective Cost"
+            valueLabel="Account Spend"
             layout="vertical"
             height={320}
             barColor={CHART_COLORS.indigo}

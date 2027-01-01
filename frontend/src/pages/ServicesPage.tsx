@@ -79,6 +79,9 @@ export function ServicesPage({ refreshTrigger }: ServicesPageProps) {
       .slice(0, 10);
   }, [filteredRecords]);
 
+  const topCategory = categoryRollup[0];
+  const topService = topServices[0];
+
   return (
     <div className="space-y-6">
       {services.error && (
@@ -86,8 +89,14 @@ export function ServicesPage({ refreshTrigger }: ServicesPageProps) {
       )}
 
       <SectionCard
-        title="Filter Cloud Services"
-        subtitle="Narrow expenditure by cloud provider, service category, or service name"
+        title="Search & Filter Cloud Tools"
+        subtitle="Narrow the list by cloud provider, service type, or tool name"
+        plainGuide={{
+          summary:
+            'Filter down all cloud tools in your billing data by typing a name or choosing a provider and product category.',
+          takeaway:
+            'Changing any filter updates both charts and the complete list below right away.',
+        }}
       >
         <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
           <div className="relative">
@@ -139,14 +148,27 @@ export function ServicesPage({ refreshTrigger }: ServicesPageProps) {
         <>
           <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
             <SectionCard
-              title="Top Spend by Service Category"
-              subtitle="Leading FOCUS service categories ranked by effective expenditure"
+              title="Spending by Product Category"
+              subtitle="Cloud services grouped into high-level buckets (Compute, Storage, Databases, Networking)"
+              insightBadge={
+                topCategory
+                  ? `Largest spending bucket: ${topCategory.service_category} (${formatCurrency(topCategory.total_effective_cost, currency)}).`
+                  : undefined
+              }
+              plainGuide={{
+                summary:
+                  'Groups dozens of individual cloud tools into plain business buckets like Compute, Storage, and Databases.',
+                takeaway:
+                  'Shows which type of infrastructure drives the biggest portion of your cloud budget.',
+                howToRead:
+                  'Bars run from biggest bucket at the top to smallest at the bottom. Hover over any bar for the exact dollar amount.',
+              }}
             >
               <CategoryBarChart
                 data={categoryRollup}
                 nameKey="service_category"
                 valueKey="total_effective_cost"
-                valueLabel="Effective Cost"
+                valueLabel="Net Spend"
                 layout="vertical"
                 height={340}
                 barColor={CHART_COLORS.indigo}
@@ -156,14 +178,27 @@ export function ServicesPage({ refreshTrigger }: ServicesPageProps) {
             </SectionCard>
 
             <SectionCard
-              title="Top Services by Effective Cost"
-              subtitle="Highest-spend cloud services ranked by effective expenditure"
+              title="Top 10 Individual Cloud Services"
+              subtitle="Specific cloud products costing the most money"
+              insightBadge={
+                topService
+                  ? `#1 costliest service: ${topService.service_name} (${formatCurrency(topService.total_effective_cost, currency)}).`
+                  : undefined
+              }
+              plainGuide={{
+                summary:
+                  'Ranks the single most expensive cloud products (for example Virtual Machines or Managed Databases) across the filtered view.',
+                takeaway:
+                  'A great starting point for cost reviews: optimizing just the top 3 services usually yields the biggest savings.',
+                howToRead:
+                  'Longer bars mean higher net cost after discounts.',
+              }}
             >
               <CategoryBarChart
                 data={topServices}
                 nameKey="service_name"
                 valueKey="total_effective_cost"
-                valueLabel="Effective Cost"
+                valueLabel="Net Spend"
                 layout="vertical"
                 height={340}
                 barColor={CHART_COLORS.sky}
@@ -174,8 +209,16 @@ export function ServicesPage({ refreshTrigger }: ServicesPageProps) {
           </div>
 
           <SectionCard
-            title={`Service Expenditure Ledger (${filteredRecords.length} services)`}
-            subtitle="Detailed effective and billed cost breakdown by service"
+            title={`All Cloud Services (${filteredRecords.length} shown)`}
+            subtitle="Complete item-by-item cost list — net spend, invoice total, billing lines, and tracked resources"
+            plainGuide={{
+              summary:
+                'A full ledger of every cloud tool matching your filters, showing both net effective cost and raw invoice cost.',
+              takeaway:
+                'Scroll up and down inside the table to inspect smaller services without widening the page.',
+              howToRead:
+                '"Effective" is net cost after discounts; "Billed" is the invoiced charge; "Rows" are billing entries; "Res." counts distinct cloud resources.',
+            }}
           >
             <div className="max-h-[460px] overflow-y-auto overflow-x-hidden pr-4">
               <table className="w-full table-fixed text-left text-xs">

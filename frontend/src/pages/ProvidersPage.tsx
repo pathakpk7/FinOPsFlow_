@@ -107,6 +107,9 @@ export function ProvidersPage({ refreshTrigger }: ProvidersPageProps) {
     }, {})
   ).sort((a, b) => b.total_list_cost - a.total_list_cost);
 
+  const topAzureService = azureTopServices[0];
+  const topAwsListService = awsListByService[0];
+
   return (
     <div className="space-y-6">
       {providers.error && (
@@ -117,41 +120,49 @@ export function ProvidersPage({ refreshTrigger }: ProvidersPageProps) {
         columns={4}
         cards={[
           {
-            title: 'Providers Tracked',
+            title: 'Cloud Vendors Used',
             value: providers.loading ? '—' : formatInteger(records.length),
-            subtitle: 'Unified FOCUS 1.0 schema',
+            subtitle: 'Microsoft Azure & Amazon Web Services',
+            plainSummary:
+              'Your company currently stores cloud billing data from two major providers: Microsoft Azure and AWS, combined into one comparable view.',
             icon: Cloud,
             accent: 'sky',
             loading: providers.loading,
           },
           {
-            title: 'Combined Effective Cost',
+            title: 'Combined Net Spend',
             value: providers.loading
               ? '—'
               : formatCurrency(totalEffective, currency),
             badge: currency ?? 'Unspecified',
+            plainSummary:
+              'Total real-world amount owed across both cloud providers after discounts and free-tier credits are subtracted.',
             icon: Server,
             accent: 'emerald',
             loading: providers.loading,
           },
           {
-            title: 'Total Billing Line Items',
+            title: 'Total Bill Line Items',
             value: providers.loading ? '—' : formatInteger(totalRecords),
             subtitle:
               azureSummary && awsSummary
-                ? `${formatInteger(azureSummary.billing_record_count)} Azure + ${formatInteger(awsSummary.billing_record_count)} AWS CUR rows`
+                ? `${formatInteger(azureSummary.billing_record_count)} Azure + ${formatInteger(awsSummary.billing_record_count)} AWS rows`
                 : undefined,
+            plainSummary:
+              'Every individual charge recorded on your cloud bills. Even tiny sub-cent AWS requests are counted here.',
             icon: Database,
             accent: 'indigo',
             loading: providers.loading,
           },
           {
-            title: 'Distinct Services',
+            title: 'Cloud Tools Used',
             value: providers.loading ? '—' : formatInteger(totalServices),
             subtitle:
               azureSummary && awsSummary
-                ? `${formatInteger(azureSummary.service_count)} Azure + ${formatInteger(awsSummary.service_count)} AWS services`
+                ? `${formatInteger(azureSummary.service_count)} Azure + ${formatInteger(awsSummary.service_count)} AWS tools`
                 : undefined,
+            plainSummary:
+              'Count of distinct cloud products (such as storage, databases, and virtual servers) billed across Azure and AWS.',
             icon: Layers,
             accent: 'amber',
             loading: providers.loading,
@@ -160,7 +171,7 @@ export function ProvidersPage({ refreshTrigger }: ProvidersPageProps) {
       />
 
       {providers.loading ? (
-        <LoadingState label="Loading separate Azure & AWS analytical breakdowns..." />
+        <LoadingState label="Loading separate Azure & AWS spending breakdowns..." />
       ) : records.length === 0 ? (
         <EmptyState />
       ) : (
@@ -168,8 +179,21 @@ export function ProvidersPage({ refreshTrigger }: ProvidersPageProps) {
           {/* Cross-Provider Overview Row */}
           <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
             <SectionCard
-              title="Provider Expenditure Share"
-              subtitle="Combined effective cost split across Azure and AWS"
+              title="Where the Money Goes (Azure vs AWS)"
+              subtitle="Share of net cloud spending between Microsoft Azure and Amazon Web Services"
+              insightBadge={
+                azureSummary && awsSummary
+                  ? `Azure accounts for nearly 100% of net spend (${formatCurrency(azureSummary.total_effective_cost, currency)}), while AWS credits cancel out AWS usage (${formatCurrency(awsSummary.total_effective_cost, currency)}).`
+                  : undefined
+              }
+              plainGuide={{
+                summary:
+                  'This pie chart compares how much of your total cloud bill comes from Microsoft Azure versus Amazon Web Services after credits.',
+                takeaway:
+                  'Almost all actual cash spent goes to Azure production workloads, whereas AWS sits on a free-tier development account.',
+                howToRead:
+                  'Hover over a slice to inspect exact dollar totals and the number of billing rows recorded for that provider.',
+              }}
             >
               <ProviderSharePie
                 data={pieData}
@@ -180,14 +204,27 @@ export function ProvidersPage({ refreshTrigger }: ProvidersPageProps) {
             </SectionCard>
 
             <SectionCard
-              title="Provider Expenditure Comparison"
-              subtitle="Total effective cost across unified cloud providers"
+              title="Side-by-Side Provider Spend"
+              subtitle="Net dollar total across Azure and AWS after discounts and credits"
+              insightBadge={
+                azureSummary && awsSummary
+                  ? `Azure net spend is ${formatCurrency(azureSummary.total_effective_cost, currency)} vs AWS ${formatCurrency(awsSummary.total_effective_cost, currency)} net effective.`
+                  : undefined
+              }
+              plainGuide={{
+                summary:
+                  'Compares total net cloud spending between Microsoft Azure and AWS on the same dollar scale.',
+                takeaway:
+                  'The AWS bar looks flat not because data is missing, but because AWS free-tier credits cover every fraction of a cent used.',
+                howToRead:
+                  'Taller bars mean higher net charges. Scroll down to the dedicated AWS card to see pre-credit AWS activity.',
+              }}
             >
               <CategoryBarChart
                 data={barData}
                 nameKey="provider_label"
                 valueKey="normalized_effective_cost"
-                valueLabel="Effective Cost"
+                valueLabel="Net Spend"
                 colorByProvider
                 height={310}
                 axisFormatter={(val) => formatCompactCurrency(val, currency)}
@@ -204,41 +241,41 @@ export function ProvidersPage({ refreshTrigger }: ProvidersPageProps) {
                   <span className="h-3 w-3 rounded-full bg-sky-400" />
                   <div>
                     <h2 className="text-base font-semibold text-slate-900 dark:text-slate-50">
-                      Azure (Microsoft) — Enterprise Agreement Breakdown
+                      Microsoft Azure — Production Bill Summary
                     </h2>
                     <p className="text-xs text-slate-500 dark:text-slate-400">
-                      June 1–19, 2024 · {formatInteger(azureSummary.billing_record_count)} billing records · {formatInteger(azureSummary.service_count)} distinct services
+                      June 1–19, 2024 · {formatInteger(azureSummary.billing_record_count)} billing line items · {formatInteger(azureSummary.service_count)} cloud services
                     </p>
                   </div>
                 </div>
                 <span className="rounded-lg border border-sky-500/25 bg-sky-500/10 px-3 py-1 text-xs font-semibold text-sky-600 tabular-nums dark:text-sky-300">
-                  Net Effective: {formatCurrency(azureSummary.total_effective_cost, azureSummary.billing_currency)}
+                  Net Spend: {formatCurrency(azureSummary.total_effective_cost, azureSummary.billing_currency)}
                 </span>
               </div>
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-3.5 text-xs tabular-nums">
-                  <p className="text-slate-500 dark:text-slate-400">Azure Effective Cost</p>
+                  <p className="text-slate-500 dark:text-slate-400">Azure Net Spend</p>
                   <p className="mt-1 text-lg font-semibold text-sky-600 dark:text-sky-400">
                     {formatCurrency(azureSummary.total_effective_cost, 'USD')}
                   </p>
                 </div>
                 <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-3.5 text-xs tabular-nums">
-                  <p className="text-slate-500 dark:text-slate-400">Azure Billed Cost</p>
+                  <p className="text-slate-500 dark:text-slate-400">Azure Invoice Total</p>
                   <p className="mt-1 text-lg font-semibold text-slate-900 dark:text-slate-100">
                     {formatCurrency(azureSummary.total_billed_cost, 'USD')}
                   </p>
                 </div>
                 <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-3.5 text-xs tabular-nums">
-                  <p className="text-slate-500 dark:text-slate-400">Billing Records</p>
+                  <p className="text-slate-500 dark:text-slate-400">Bill Line Items</p>
                   <p className="mt-1 text-lg font-semibold text-slate-900 dark:text-slate-100">
                     {formatInteger(azureSummary.billing_record_count)}
                   </p>
                 </div>
                 <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-3.5 text-xs tabular-nums">
-                  <p className="text-slate-500 dark:text-slate-400">Services / Billing Acct</p>
+                  <p className="text-slate-500 dark:text-slate-400">Tools & Billing Account</p>
                   <p className="mt-1 text-lg font-semibold text-slate-900 dark:text-slate-100">
-                    {formatInteger(azureSummary.service_count)} services · {formatInteger(azureSummary.billing_account_count)} acct
+                    {formatInteger(azureSummary.service_count)} tools · {formatInteger(azureSummary.billing_account_count)} acct
                   </p>
                 </div>
               </div>
@@ -246,14 +283,27 @@ export function ProvidersPage({ refreshTrigger }: ProvidersPageProps) {
               <div className="grid grid-cols-1 gap-6 xl:grid-cols-5">
                 <div className="xl:col-span-3">
                   <SectionCard
-                    title="Azure Top Services by Effective Cost"
-                    subtitle="Leading Microsoft Azure services ranked by effective spend"
+                    title="Biggest Cost Drivers on Azure"
+                    subtitle="Top 8 Microsoft Azure tools ranked from highest to lowest spend"
+                    insightBadge={
+                      topAzureService
+                        ? `Top Azure tool: ${topAzureService.service_name} at ${formatCurrency(topAzureService.total_effective_cost, 'USD')}.`
+                        : undefined
+                    }
+                    plainGuide={{
+                      summary:
+                        'Shows which Microsoft Azure products consumed the largest share of your Azure budget.',
+                      takeaway:
+                        'Focusing optimization or reserved capacity on the top two or three bars delivers the fastest savings.',
+                      howToRead:
+                        'Longer bars mean higher spending. Hover over any bar to read its exact dollar cost.',
+                    }}
                   >
                     <CategoryBarChart
                       data={azureTopServices}
                       nameKey="service_name"
                       valueKey="total_effective_cost"
-                      valueLabel="Azure Effective Cost"
+                      valueLabel="Azure Net Spend"
                       layout="vertical"
                       height={310}
                       barColor={CHART_COLORS.sky}
@@ -265,16 +315,22 @@ export function ProvidersPage({ refreshTrigger }: ProvidersPageProps) {
 
                 <div className="xl:col-span-2">
                   <SectionCard
-                    title="Azure Charge Categories"
-                    subtitle="Usage and Purchase totals in Azure EA billing"
+                    title="Azure Charge Types"
+                    subtitle="Pay-as-you-go usage vs upfront software or plan purchases"
+                    plainGuide={{
+                      summary:
+                        'Splits your Azure bill into ongoing resource usage ("Usage") and one-time or recurring plan fees ("Purchase").',
+                      takeaway:
+                        'Helps finance distinguish day-to-day infrastructure running costs from flat software purchases.',
+                    }}
                   >
                     <div className="overflow-x-auto">
                       <table className="w-full text-left text-xs">
                         <thead>
                           <tr className="border-b border-[var(--border-subtle)] text-slate-500 dark:text-slate-400">
-                            <th className="py-2 pr-3 font-medium">Category</th>
-                            <th className="px-3 py-2 text-right font-medium">Rows</th>
-                            <th className="py-2 pl-3 text-right font-medium">Effective Cost</th>
+                            <th className="py-2 pr-3 font-medium">Charge Type</th>
+                            <th className="px-3 py-2 text-right font-medium">Line Items</th>
+                            <th className="py-2 pl-3 text-right font-medium">Net Cost</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-[var(--border-subtle)] tabular-nums">
@@ -308,15 +364,15 @@ export function ProvidersPage({ refreshTrigger }: ProvidersPageProps) {
                   <span className="h-3 w-3 rounded-full bg-amber-400" />
                   <div>
                     <h2 className="text-base font-semibold text-slate-900 dark:text-slate-50">
-                      AWS (Amazon Web Services) — CUR 2.0 Breakdown
+                      Amazon Web Services (AWS) — Free-Tier & Micro-Usage Breakdown
                     </h2>
                     <p className="text-xs text-slate-500 dark:text-slate-400">
-                      Dec 9–14, 2026 · Account 704502241911 · {formatInteger(awsSummary.billing_record_count)} billing records · {formatInteger(awsSummary.service_count)} services
+                      Dec 9–14, 2026 · Account 704502241911 · {formatInteger(awsSummary.billing_record_count)} billing line items · {formatInteger(awsSummary.service_count)} cloud services
                     </p>
                   </div>
                 </div>
                 <span className="rounded-lg border border-amber-500/25 bg-amber-500/10 px-3 py-1 text-xs font-semibold text-amber-600 tabular-nums dark:text-amber-300">
-                  Net Effective: {formatCurrency(awsSummary.total_effective_cost, awsSummary.billing_currency)}
+                  Net Spend: {formatCurrency(awsSummary.total_effective_cost, awsSummary.billing_currency)}
                 </span>
               </div>
 
@@ -324,19 +380,19 @@ export function ProvidersPage({ refreshTrigger }: ProvidersPageProps) {
                 <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
                 <p className="leading-relaxed text-amber-800/90 dark:text-amber-100/85">
                   <strong>Why AWS Net Cost Is {formatCurrency(awsSummary.total_effective_cost, 'USD')}:</strong>{' '}
-                  The 163 AWS CUR rows represent free-tier / micro-API activity on a development account. Gross List Cost is{' '}
-                  <span className="font-semibold tabular-nums">
-                    {formatCurrency(awsSummary.total_list_cost, 'USD')}
-                  </span>{' '}
-                  and Gross Usage is{' '}
+                  These 163 AWS billing lines come from tiny sandbox test calls covered by AWS Free Tier. Before credits, usage came to{' '}
                   <span className="font-semibold tabular-nums">
                     {formatCurrency(awsUsage?.total_effective_cost, 'USD')}
+                  </span>{' '}
+                  (standard list price:{' '}
+                  <span className="font-semibold tabular-nums">
+                    {formatCurrency(awsSummary.total_list_cost, 'USD')}
                   </span>
-                  , which is fully offset by{' '}
+                  ), which was canceled out by{' '}
                   <span className="font-semibold tabular-nums">
                     {formatCurrency(awsCredit?.total_effective_cost, 'USD')}
                   </span>{' '}
-                  in free-tier credits ({formatInteger(awsCredit?.record_count)} rows) plus{' '}
+                  in promotional credits ({formatInteger(awsCredit?.record_count)} credit rows) and{' '}
                   {formatInteger(awsTax?.record_count)} zero-tax rows.
                 </p>
               </div>
@@ -344,7 +400,7 @@ export function ProvidersPage({ refreshTrigger }: ProvidersPageProps) {
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-3.5 text-xs tabular-nums">
                   <p className="text-slate-500 dark:text-slate-400">
-                    AWS Gross Usage ({formatInteger(awsUsage?.record_count)} rows)
+                    Usage Before Credits ({formatInteger(awsUsage?.record_count)} rows)
                   </p>
                   <p className="mt-1 text-lg font-semibold text-slate-900 dark:text-slate-100">
                     {formatCurrency(awsUsage?.total_effective_cost, 'USD')}
@@ -352,20 +408,20 @@ export function ProvidersPage({ refreshTrigger }: ProvidersPageProps) {
                 </div>
                 <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-3.5 text-xs tabular-nums">
                   <p className="text-slate-500 dark:text-slate-400">
-                    Free-Tier / Credits ({formatInteger(awsCredit?.record_count)} rows)
+                    Credits Applied ({formatInteger(awsCredit?.record_count)} rows)
                   </p>
                   <p className="mt-1 text-lg font-semibold text-emerald-600 dark:text-emerald-400">
                     {formatCurrency(awsCredit?.total_effective_cost, 'USD')}
                   </p>
                 </div>
                 <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-3.5 text-xs tabular-nums">
-                  <p className="text-slate-500 dark:text-slate-400">AWS Gross List Cost</p>
+                  <p className="text-slate-500 dark:text-slate-400">Standard Sticker Price</p>
                   <p className="mt-1 text-lg font-semibold text-amber-600 dark:text-amber-400">
                     {formatCurrency(awsSummary.total_list_cost, 'USD')}
                   </p>
                 </div>
                 <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-3.5 text-xs tabular-nums">
-                  <p className="text-slate-500 dark:text-slate-400">Exact Net AWS Total</p>
+                  <p className="text-slate-500 dark:text-slate-400">Final Net AWS Total</p>
                   <p className="mt-1 text-lg font-semibold text-amber-600 dark:text-amber-400">
                     {formatCurrency(awsSummary.total_effective_cost, 'USD')}
                   </p>
@@ -375,8 +431,21 @@ export function ProvidersPage({ refreshTrigger }: ProvidersPageProps) {
               <div className="grid grid-cols-1 gap-6 xl:grid-cols-5">
                 <div className="xl:col-span-3">
                   <SectionCard
-                    title="AWS Gross List Cost by Service"
-                    subtitle="Pre-credit list expenditure across non-zero AWS services (USD)"
+                    title="AWS Usage Before Credits (By Service)"
+                    subtitle="Standard sticker-price cost of active AWS services prior to Free Tier credits"
+                    insightBadge={
+                      topAwsListService
+                        ? `Top pre-credit AWS service: ${topAwsListService.service_name} (${formatCurrency(topAwsListService.total_list_cost, 'USD')} list price).`
+                        : undefined
+                    }
+                    plainGuide={{
+                      summary:
+                        'Shows what AWS services were actually turned on and what they would cost at standard rates without free-tier credits.',
+                      takeaway:
+                        'Even though the final bill is near zero, this chart reveals which AWS tools the engineering team is testing.',
+                      howToRead:
+                        'Amounts are exact sub-cent USD values so tiny free-tier charges stay visible instead of rounding to zero.',
+                    }}
                   >
                     {awsListByService.length === 0 ? (
                       <EmptyState />
@@ -385,7 +454,7 @@ export function ProvidersPage({ refreshTrigger }: ProvidersPageProps) {
                         data={awsListByService}
                         nameKey="service_name"
                         valueKey="total_list_cost"
-                        valueLabel="Gross List Cost"
+                        valueLabel="Cost Before Credits"
                         layout="vertical"
                         height={310}
                         barColor={CHART_COLORS.amber}
@@ -398,17 +467,23 @@ export function ProvidersPage({ refreshTrigger }: ProvidersPageProps) {
 
                 <div className="xl:col-span-2">
                   <SectionCard
-                    title="AWS Charge Categories"
-                    subtitle="Usage, Credit, and Tax totals from AWS CUR 2.0"
+                    title="AWS Charge Breakdown"
+                    subtitle="Usage charges, free-tier credits, and tax lines from AWS billing"
+                    plainGuide={{
+                      summary:
+                        'Shows the three parts of the AWS bill: raw Usage charges, negative Credit offsets, and Tax rows.',
+                      takeaway:
+                        'When Usage plus Credit equals roughly zero, the account stayed comfortably within AWS Free Tier.',
+                    }}
                   >
                     <div className="overflow-x-auto">
                       <table className="w-full text-left text-xs">
                         <thead>
                           <tr className="border-b border-[var(--border-subtle)] text-slate-500 dark:text-slate-400">
-                            <th className="py-2 pr-3 font-medium">Category</th>
+                            <th className="py-2 pr-3 font-medium">Charge Type</th>
                             <th className="px-3 py-2 text-right font-medium">Rows</th>
-                            <th className="px-3 py-2 text-right font-medium">Effective</th>
-                            <th className="py-2 pl-3 text-right font-medium">List</th>
+                            <th className="px-3 py-2 text-right font-medium">After Credits</th>
+                            <th className="py-2 pl-3 text-right font-medium">Before Credits</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-[var(--border-subtle)] tabular-nums">

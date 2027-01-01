@@ -6,6 +6,7 @@ import { AccountsPage } from './pages/AccountsPage';
 import { ActiveUsersPage } from './pages/ActiveUsersPage';
 import { AnomaliesPage } from './pages/AnomaliesPage';
 import { CloudCostsPage } from './pages/CloudCostsPage';
+import { CostFlowPage } from './pages/CostFlowPage';
 import { HomePage } from './pages/HomePage';
 import { OverviewPage } from './pages/OverviewPage';
 import { ProvidersPage } from './pages/ProvidersPage';
@@ -93,6 +94,9 @@ export function App() {
           refreshTrigger={refreshTrigger}
           onResetDateRange={() => setDateRange(EMPTY_DATE_RANGE)}
         />
+      )}
+      {activeSection === 'cost-flow' && (
+        <CostFlowPage dateRange={dateRange} refreshTrigger={refreshTrigger} />
       )}
       {activeSection === 'unit-economics' && (
         <UnitEconomicsPage dateRange={dateRange} refreshTrigger={refreshTrigger} />

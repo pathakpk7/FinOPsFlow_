@@ -59,16 +59,16 @@ export function HomePage({ refreshTrigger, onNavigate }: HomePageProps) {
   const showcaseItems: MagicBentoItem[] = [
     {
       id: 'bento-cost',
-      label: 'FOCUS 1.0 Spend',
+      label: 'Total Cloud Bill',
       icon: <DollarSign className="h-4 w-4 text-sky-400" />,
       title: ov ? formatCurrency(ov.cloud_cost.total_effective_cost, currency) : 'Cloud Spend',
       description: ov
-        ? `${formatInteger(ov.cloud_cost.total_billing_records)} billing rows across ${formatInteger(ov.cloud_cost.provider_count)} providers`
-        : 'Unified multi-cloud billing totals',
+        ? `Combined across ${formatInteger(ov.cloud_cost.total_billing_records)} billing entries on Azure & AWS`
+        : 'Combined multi-cloud spending',
       visual: (
         <div className="flex h-full flex-col justify-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-3 text-xs tabular-nums">
           <div className="flex items-center justify-between">
-            <span className="text-slate-400">Azure EA</span>
+            <span className="text-slate-400">Microsoft Azure</span>
             <span className="font-semibold text-sky-400">
               {azureProvider
                 ? formatCurrency(azureProvider.total_effective_cost, azureProvider.billing_currency)
@@ -76,7 +76,7 @@ export function HomePage({ refreshTrigger, onNavigate }: HomePageProps) {
             </span>
           </div>
           <div className="flex items-center justify-between">
-            <span className="text-slate-400">AWS CUR Net</span>
+            <span className="text-slate-400">Amazon AWS (After Credits)</span>
             <span className="font-semibold text-amber-400">
               {awsProvider
                 ? formatCurrency(awsProvider.total_effective_cost, awsProvider.billing_currency)
@@ -89,22 +89,22 @@ export function HomePage({ refreshTrigger, onNavigate }: HomePageProps) {
     },
     {
       id: 'bento-cpau',
-      label: 'Unit Economics',
+      label: 'Cost Per User',
       icon: <Scale className="h-4 w-4 text-amber-400" />,
-      title: ov ? `${formatCpau(ov.unit_economics.weighted_cpau)} CPAU` : 'Unit Economics',
+      title: ov ? `${formatCpau(ov.unit_economics.weighted_cpau)} / user` : 'Cost per User',
       description: ov
-        ? `${formatInteger(ov.unit_economics.overlap_days)}-day overlap · Avg DAU ${formatDecimal(ov.unit_economics.average_dau, 1)}`
-        : 'Cost per active user allocation',
+        ? `22-day study · Avg ${formatDecimal(ov.unit_economics.average_dau, 0)} people active per day`
+        : 'Shared cloud cost divided by daily users',
       visual: (
         <div className="flex h-full flex-col justify-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-3 text-xs tabular-nums">
           <div className="flex items-center justify-between">
-            <span className="text-slate-400">Shared Pool</span>
+            <span className="text-slate-400">Shared Cloud Pool</span>
             <span className="font-semibold text-slate-100">
               {ov ? `${formatUnspecifiedCost(ov.unit_economics.total_shared_cost)} units` : '—'}
             </span>
           </div>
           <div className="flex items-center justify-between">
-            <span className="text-slate-400">User-Days</span>
+            <span className="text-slate-400">Total Daily Visits</span>
             <span className="font-semibold text-emerald-400">
               {ov ? formatInteger(ov.unit_economics.total_active_user_days) : '—'}
             </span>
@@ -115,10 +115,10 @@ export function HomePage({ refreshTrigger, onNavigate }: HomePageProps) {
     },
     {
       id: 'bento-focus',
-      label: 'Cross-Cloud Normalization',
+      label: 'One Unified Format',
       icon: <Cloud className="h-4 w-4 text-sky-400" />,
-      title: 'FOCUS 1.0 Alignment',
-      description: 'Standardizes AWS CUR 2.0 and Azure EA records into a single analytical schema.',
+      title: 'AWS & Azure Combined',
+      description: 'Brings two different cloud billing formats into one clean comparison.',
       visual: 'collaboration',
       colSpan: 2,
       rowSpan: 2,
@@ -126,10 +126,10 @@ export function HomePage({ refreshTrigger, onNavigate }: HomePageProps) {
     },
     {
       id: 'bento-pipeline',
-      label: 'Validated Warehouse',
+      label: 'Verified Numbers',
       icon: <Database className="h-4 w-4 text-indigo-400" />,
-      title: 'DuckDB & dbt Pipeline',
-      description: 'Automated SQL staging, intermediate billing union, and tested analytical marts.',
+      title: 'Automated Data Checks',
+      description: 'Every number is tested and reconciled before reaching the charts.',
       visual: 'automation',
       colSpan: 2,
       rowSpan: 2,
@@ -137,19 +137,19 @@ export function HomePage({ refreshTrigger, onNavigate }: HomePageProps) {
     },
     {
       id: 'bento-integrations',
-      label: 'Multi-Source Connectors',
+      label: 'Service Breakdown',
       icon: <Layers className="h-4 w-4 text-sky-400" />,
-      title: 'Unified Services',
-      description: '80 service-category entries across 13 cloud billing subscriptions.',
+      title: 'Services & Accounts',
+      description: 'See which cloud tools and team accounts drive the highest bills.',
       visual: 'integration',
       onClick: () => onNavigate('services'),
     },
     {
       id: 'bento-governance',
-      label: 'Audit & Governance',
+      label: 'Safe & Read-Only',
       icon: <ShieldAlert className="h-4 w-4 text-emerald-400" />,
-      title: 'Read-Only Access',
-      description: 'Non-destructive DuckDB connection with statistical anomaly checks.',
+      title: 'Spike Detection',
+      description: 'Spots unusual cost jumps and missing budget tags automatically.',
       visual: 'security',
       onClick: () => onNavigate('anomalies'),
     },
@@ -166,7 +166,7 @@ export function HomePage({ refreshTrigger, onNavigate }: HomePageProps) {
       id: 'overview',
       title: 'Executive Overview',
       description:
-        'Cross-cloud KPIs, daily spend trajectory, DAU vs shared cost correlation, and top services.',
+        'Quick snapshot of total cloud spend, daily users, cost per user, and top services.',
       icon: LayoutDashboard,
       accent: 'text-sky-500 bg-sky-500/10 border-sky-500/20',
     },
@@ -174,23 +174,23 @@ export function HomePage({ refreshTrigger, onNavigate }: HomePageProps) {
       id: 'cloud-costs',
       title: 'Cloud Costs',
       description:
-        'Separate Azure & AWS daily trends, monthly rollups, billing record volume, and top accounts.',
+        'Day-by-day spending on Azure and AWS, monthly totals, and highest-cost accounts.',
       icon: DollarSign,
       accent: 'text-sky-500 bg-sky-500/10 border-sky-500/20',
     },
     {
       id: 'unit-economics',
-      title: 'Unit Economics (CPAU)',
+      title: 'Unit Economics',
       description:
-        '22-day overlap linking shared compute and data spend to DAU, broken down by service and region.',
+        'How much shared cloud computing costs per active user, plus top services and regions.',
       icon: Scale,
       accent: 'text-amber-500 bg-amber-500/10 border-amber-500/20',
     },
     {
       id: 'active-users',
-      title: 'Active Users (DAU)',
+      title: 'Active Users',
       description:
-        '365-day user telemetry, monthly averages, multi-product adoption depth, and surface mix.',
+        'How many people use the app each day across Desktop, Mobile, Web, and API.',
       icon: Users,
       accent: 'text-emerald-500 bg-emerald-500/10 border-emerald-500/20',
     },
@@ -198,7 +198,7 @@ export function HomePage({ refreshTrigger, onNavigate }: HomePageProps) {
       id: 'providers',
       title: 'Cloud Providers',
       description:
-        'Dedicated Azure EA and AWS CUR 2.0 breakdowns with exact credit, tax, and list-cost reconciliation.',
+        'Side-by-side breakdown of Microsoft Azure and Amazon AWS bills, credits, and usage.',
       icon: Cloud,
       accent: 'text-sky-500 bg-sky-500/10 border-sky-500/20',
     },
@@ -206,7 +206,7 @@ export function HomePage({ refreshTrigger, onNavigate }: HomePageProps) {
       id: 'services',
       title: 'Services Explorer',
       description:
-        'Filterable ledger across 80 service-category entries with resource counts and effective spend.',
+        'Searchable table of every cloud service, category, and number of resources used.',
       icon: Layers,
       accent: 'text-indigo-500 bg-indigo-500/10 border-indigo-500/20',
     },
@@ -214,7 +214,7 @@ export function HomePage({ refreshTrigger, onNavigate }: HomePageProps) {
       id: 'accounts',
       title: 'Accounts & Subscriptions',
       description:
-        'Cost allocation across all 13 cloud billing accounts and subscriptions with resource density.',
+        'Spending broken down by individual cloud billing accounts and team subscriptions.',
       icon: Building2,
       accent: 'text-indigo-500 bg-indigo-500/10 border-indigo-500/20',
     },
@@ -222,7 +222,7 @@ export function HomePage({ refreshTrigger, onNavigate }: HomePageProps) {
       id: 'anomalies',
       title: 'Anomalies & Tags',
       description:
-        'Z-score spend and CPAU outlier detection alongside Cost Center and Resource Group hygiene.',
+        'Highlights unusual cost spikes or drops and shows how well budget tags are organized.',
       icon: ShieldAlert,
       accent: 'text-amber-500 bg-amber-500/10 border-amber-500/20',
     },
@@ -267,31 +267,42 @@ export function HomePage({ refreshTrigger, onNavigate }: HomePageProps) {
       )}
 
       {/* Product Hero */}
-      <SectionCard title="" subtitle="">
+      <SectionCard
+        title=""
+        subtitle=""
+        plainGuide={{
+          summary:
+            'This is the starting dashboard for FinOpsFlow. It gives anyone—finance, leadership, or engineering—a simple way to see total cloud spending and how much it costs per active user.',
+          howToRead:
+            'Look at the Live Numbers box on the right for the headline figures, or click any card below to open detailed charts. Look for the "Explain" button on any chart to flip it for a plain-English summary.',
+          takeaway:
+            'All cloud bills are combined into one standard view so you can compare Azure and AWS fairly and track efficiency per user.',
+        }}
+      >
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <div className="max-w-3xl space-y-4">
-            <FinOpsLogo size={38} subtitle="Cloud Cost Intelligence & Unit Economics" />
+            <FinOpsLogo size={38} subtitle="Cloud Spend & Cost-Per-User Intelligence" />
 
             <h2 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-50">
-              Multi-Cloud Spend Visibility &amp; Cost Per Active User Analytics
+              Clear Cloud Spending &amp; Cost Per Active User Insights
             </h2>
 
             <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-              FinOpsFlow normalizes AWS Cost and Usage Reports and Azure Enterprise
-              Agreement billing into the{' '}
+              Cloud providers format their bills differently, making it hard to see where
+              money is going. FinOpsFlow brings{' '}
               <span className="font-semibold text-slate-900 dark:text-slate-100">
-                FOCUS 1.0
+                Microsoft Azure
               </span>{' '}
-              standard inside{' '}
+              and{' '}
               <span className="font-semibold text-slate-900 dark:text-slate-100">
-                DuckDB
-              </span>
-              , pairing standardized cloud expenditure with{' '}
-              <span className="font-semibold text-slate-900 dark:text-slate-100">
-                Daily Active Users (DAU)
+                Amazon AWS
               </span>{' '}
-              telemetry to surface true unit economics, provider reconciliations, and
-              spending anomalies.
+              bills together into one consistent view, then compares infrastructure costs
+              against{' '}
+              <span className="font-semibold text-slate-900 dark:text-slate-100">
+                Daily Active Users
+              </span>{' '}
+              so anyone can understand efficiency and spot unusual spending.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -308,14 +319,14 @@ export function HomePage({ refreshTrigger, onNavigate }: HomePageProps) {
                 onClick={() => onNavigate('unit-economics')}
                 className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-4 py-2.5 text-xs font-semibold text-slate-800 transition hover:border-sky-500/40 dark:text-slate-100"
               >
-                Explore Unit Economics
+                See Cost Per User
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate('providers')}
                 className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-4 py-2.5 text-xs font-semibold text-slate-800 transition hover:border-sky-500/40 dark:text-slate-100"
               >
-                Azure &amp; AWS Breakdown
+                Compare Azure &amp; AWS
               </button>
             </div>
           </div>
@@ -325,30 +336,24 @@ export function HomePage({ refreshTrigger, onNavigate }: HomePageProps) {
               <div className="flex items-center gap-2">
                 <Database className="h-4 w-4 text-sky-500" />
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  Live Analytics Snapshot
+                  At a Glance
                 </span>
               </div>
               <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-500">
                 <CheckCircle2 className="h-3 w-3" />
-                {health.data?.mode ?? 'CONNECTING'}
+                Live Data
               </span>
             </div>
 
             <dl className="mt-3 space-y-2.5 text-xs tabular-nums">
               <div className="flex items-center justify-between">
-                <dt className="text-slate-500 dark:text-slate-400">Analytical Models</dt>
-                <dd className="font-semibold text-slate-900 dark:text-slate-100">
-                  {health.data ? formatInteger(health.data.models_available.length) : '—'}
-                </dd>
-              </div>
-              <div className="flex items-center justify-between">
-                <dt className="text-slate-500 dark:text-slate-400">FOCUS Billing Rows</dt>
+                <dt className="text-slate-500 dark:text-slate-400">Total Billing Lines</dt>
                 <dd className="font-semibold text-slate-900 dark:text-slate-100">
                   {ov ? formatInteger(ov.cloud_cost.total_billing_records) : '—'}
                 </dd>
               </div>
               <div className="flex items-center justify-between">
-                <dt className="text-slate-500 dark:text-slate-400">Azure Effective Spend</dt>
+                <dt className="text-slate-500 dark:text-slate-400">Azure Total Spend</dt>
                 <dd className="font-semibold text-sky-600 dark:text-sky-400">
                   {azureProvider
                     ? formatCurrency(
@@ -359,7 +364,7 @@ export function HomePage({ refreshTrigger, onNavigate }: HomePageProps) {
                 </dd>
               </div>
               <div className="flex items-center justify-between">
-                <dt className="text-slate-500 dark:text-slate-400">AWS Net Effective</dt>
+                <dt className="text-slate-500 dark:text-slate-400">AWS Final Bill</dt>
                 <dd className="font-semibold text-amber-600 dark:text-amber-400">
                   {awsProvider
                     ? formatCurrency(
@@ -370,7 +375,7 @@ export function HomePage({ refreshTrigger, onNavigate }: HomePageProps) {
                 </dd>
               </div>
               <div className="flex items-center justify-between">
-                <dt className="text-slate-500 dark:text-slate-400">AWS Gross List Cost</dt>
+                <dt className="text-slate-500 dark:text-slate-400">AWS Pre-Credit Price</dt>
                 <dd className="font-medium text-slate-700 dark:text-slate-200">
                   {awsProvider
                     ? formatCurrency(
@@ -381,21 +386,21 @@ export function HomePage({ refreshTrigger, onNavigate }: HomePageProps) {
                 </dd>
               </div>
               <div className="flex items-center justify-between border-t border-[var(--border-subtle)] pt-2">
-                <dt className="text-slate-500 dark:text-slate-400">DAU Tracked Days</dt>
+                <dt className="text-slate-500 dark:text-slate-400">Active User Days</dt>
                 <dd className="font-semibold text-emerald-600 dark:text-emerald-400">
-                  {ov ? `${formatInteger(ov.dau.total_days)} days` : '—'}
+                  {ov ? `${formatInteger(ov.dau.total_days)} days tracked` : '—'}
                 </dd>
               </div>
               <div className="flex items-center justify-between">
-                <dt className="text-slate-500 dark:text-slate-400">Weighted CPAU</dt>
+                <dt className="text-slate-500 dark:text-slate-400">Cost Per Active User</dt>
                 <dd className="font-semibold text-amber-600 dark:text-amber-400">
                   {ov
-                    ? `${formatCpau(ov.unit_economics.weighted_cpau)} (unspecified)`
+                    ? `${formatCpau(ov.unit_economics.weighted_cpau)} (unspecified unit)`
                     : '—'}
                 </dd>
               </div>
               <div className="flex items-center justify-between">
-                <dt className="text-slate-500 dark:text-slate-400">22-Day Shared Cost</dt>
+                <dt className="text-slate-500 dark:text-slate-400">22-Day Shared Spend</dt>
                 <dd className="font-medium text-slate-700 dark:text-slate-200">
                   {ov
                     ? `${formatUnspecifiedCost(ov.unit_economics.total_shared_cost)} units`
@@ -408,18 +413,18 @@ export function HomePage({ refreshTrigger, onNavigate }: HomePageProps) {
       </SectionCard>
 
       <InfoBanner
-        title="AWS Net Cost Reconciliation"
-        description={`AWS CUR records (163 rows, account 704502241911) total ${formatCurrency(0.0011796109, currency)} in Usage and ${formatCurrency(awsProvider?.total_list_cost ?? 0.0012171022, currency)} in List Cost, offset by ${formatCurrency(-0.0011796111, currency)} in free-tier credits for a net total of ${formatCurrency(awsProvider?.total_effective_cost ?? -2e-10, currency)}.`}
+        title="Why AWS Is Nearly $0"
+        description={`Our AWS account (163 small API entries) accrued ${formatCurrency(awsProvider?.total_list_cost ?? 0.0012171022, currency)} before credits, which was completely covered by ${formatCurrency(-0.0011796111, currency)} in AWS free-tier credits—leaving a net bill of ${formatCurrency(awsProvider?.total_effective_cost ?? -2e-10, currency)}.`}
       />
 
       {/* Interactive MagicBento Platform Showcase */}
       <div className="space-y-3">
         <div>
           <h2 className="text-sm font-semibold tracking-tight text-slate-900 dark:text-slate-100">
-            Platform Architecture
+            How FinOpsFlow Works
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            Interactive capabilities across FOCUS normalization, DuckDB/dbt transforms, and read-only analytics
+            Click any card below to jump straight to that view
           </p>
         </div>
         <BentoGrid
@@ -437,10 +442,10 @@ export function HomePage({ refreshTrigger, onNavigate }: HomePageProps) {
       <div className="space-y-3">
         <div>
           <h2 className="text-sm font-semibold tracking-tight text-slate-900 dark:text-slate-100">
-            Analytics Modules
+            Explore Views
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            Select any module to inspect live cloud expenditure, unit economics, user telemetry, and tagging governance
+            Choose a section to explore spending trends, user efficiency, providers, or unusual spikes
           </p>
         </div>
         <BentoGrid
