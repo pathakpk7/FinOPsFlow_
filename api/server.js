@@ -746,6 +746,147 @@ app.get('/api/dashboard/services', async (req, res, next) => {
   }
 });
 
+app.get('/api/dashboard/resources', async (req, res, next) => {
+  try {
+    const startDate = parseDateParam(req.query.start_date, 'start_date');
+    const endDate = parseDateParam(req.query.end_date, 'end_date');
+
+    if (startDate && endDate && startDate > endDate) {
+      const err = new Error('start_date cannot be after end_date.');
+      err.status = 400;
+      throw err;
+    }
+
+    const provider = req.query.provider
+      ? String(req.query.provider).trim()
+      : null;
+    const category = req.query.category
+      ? String(req.query.category).trim()
+      : null;
+    const billingAccount = req.query.billing_account_id
+      ? String(req.query.billing_account_id).trim()
+      : null;
+    const subAccount = req.query.sub_account_id
+      ? String(req.query.sub_account_id).trim()
+      : null;
+    const serviceName = req.query.service_name
+      ? String(req.query.service_name).trim()
+      : null;
+    const resourceId = req.query.resource_id
+      ? String(req.query.resource_id).trim()
+      : null;
+
+    const params = {};
+    const clauses = [];
+
+    const dateClause = buildDateFilter(
+      'charge_date',
+      startDate,
+      endDate,
+      params
+    );
+
+    if (dateClause) {
+      clauses.push(dateClause.replace(/^WHERE\s+/i, ''));
+    }
+
+    if (provider) {
+      params.provider = provider;
+      clauses.push('source_provider = $provider');
+    }
+
+    if (category) {
+      params.category = category;
+      clauses.push(
+        "COALESCE(NULLIF(TRIM(service_category), ''), 'Uncategorized') = $category"
+      );
+    }
+
+    if (billingAccount) {
+      params.billing_account = billingAccount;
+      clauses.push('billing_account_id = $billing_account');
+    }
+
+    if (subAccount) {
+      params.sub_account = subAccount;
+      clauses.push('sub_account_id = $sub_account');
+    }
+
+    if (serviceName) {
+      params.service_name = serviceName;
+      clauses.push('service_name = $service_name');
+    }
+
+    if (resourceId) {
+      params.resource_id = resourceId;
+      clauses.push('resource_id = $resource_id');
+    }
+
+    const whereClause = clauses.length
+      ? `WHERE ${clauses.join(' AND ')}`
+      : '';
+
+    const [rows, filterRows] = await Promise.all([
+      queryAll(
+        `SELECT
+           charge_date,
+           source_provider,
+           provider_name,
+           billing_account_id,
+           sub_account_id,
+           resource_id,
+           COALESCE(NULLIF(TRIM(service_category), ''), 'Uncategorized') AS service_category,
+           service_name,
+           billing_currency,
+           total_billed_cost,
+           total_effective_cost,
+           total_list_cost,
+           billing_record_count
+         FROM fct_resource_cost
+         ${whereClause}
+         ORDER BY total_effective_cost DESC, charge_date DESC`,
+        params
+      ),
+      queryAll(
+        `SELECT DISTINCT
+           source_provider,
+           COALESCE(NULLIF(TRIM(service_category), ''), 'Uncategorized') AS service_category,
+           billing_account_id,
+           sub_account_id
+         FROM fct_resource_cost
+         ORDER BY source_provider, service_category`
+      ),
+    ]);
+
+    res.json({
+      filters: {
+        providers: [...new Set(filterRows.map((r) => r.source_provider).filter(Boolean))],
+        categories: [...new Set(filterRows.map((r) => r.service_category).filter(Boolean))],
+        billing_accounts: [...new Set(filterRows.map((r) => r.billing_account_id).filter(Boolean))],
+        sub_accounts: [...new Set(filterRows.map((r) => r.sub_account_id).filter(Boolean))],
+      },
+      total_records: rows.length,
+      records: rows.map((row) => ({
+        charge_date: row.charge_date,
+        source_provider: row.source_provider,
+        provider_name: row.provider_name,
+        billing_account_id: row.billing_account_id,
+        sub_account_id: row.sub_account_id,
+        resource_id: row.resource_id,
+        service_category: row.service_category || 'Uncategorized',
+        service_name: row.service_name,
+        billing_currency: row.billing_currency,
+        total_billed_cost: toNumber(row.total_billed_cost),
+        total_effective_cost: toNumber(row.total_effective_cost),
+        total_list_cost: toNumber(row.total_list_cost),
+        billing_record_count: toNumber(row.billing_record_count) ?? 0,
+      })),
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
 app.get('/api/dashboard/accounts', async (req, res, next) => {
   try {
     const provider = req.query.provider ? String(req.query.provider).trim() : null;
