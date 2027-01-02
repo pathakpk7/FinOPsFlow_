@@ -133,3 +133,114 @@ def calculate_historical_features(rows, window=7):
         history[key].append(daily_cost)
 
     return results
+
+def detect_anomalies(rows):
+    """
+    Detect unusual daily resource costs using historical features
+    and configurable statistical and financial materiality thresholds.
+    """
+
+    from finopsflow.anomaly.anomaly_config import (
+        HISTORY_WINDOW,
+        LOW_Z_SCORE,
+        MEDIUM_Z_SCORE,
+        HIGH_Z_SCORE,
+        ZERO_VARIANCE_MIN_PERCENT,
+        MIN_PERCENT_DEVIATION,
+        MIN_ABSOLUTE_DEVIATION,
+        DETECTION_METHOD
+    )
+
+    features = calculate_historical_features(
+        rows,
+        window=HISTORY_WINDOW
+    )
+
+    detected = []
+
+    for row in features:
+        if not row["eligible_for_detection"]:
+            continue
+
+        actual = row["actual_cost"]
+        baseline = row["baseline_mean"]
+        stddev = row["baseline_stddev"]
+        z_score = row["z_score"]
+
+        absolute_deviation = abs(actual - baseline)
+
+        pct_deviation = None
+
+        if baseline != 0:
+            pct_deviation = (
+                (actual - baseline) / abs(baseline)
+            ) * 100
+
+        if actual > baseline:
+            direction = "spike"
+        elif actual < baseline:
+            direction = "drop"
+        else:
+            direction = "normal"
+
+        score = abs(z_score) if z_score is not None else 0.0
+
+        if stddev == 0:
+            if baseline == 0:
+                statistical_candidate = actual != 0
+            else:
+                statistical_candidate = (
+                    pct_deviation is not None
+                    and abs(pct_deviation) >= ZERO_VARIANCE_MIN_PERCENT
+                )
+            severity = "high" if statistical_candidate else "normal"
+
+        else:
+            statistical_candidate = score >= LOW_Z_SCORE
+
+            if score >= HIGH_Z_SCORE:
+                severity = "high"
+            elif score >= MEDIUM_Z_SCORE:
+                severity = "medium"
+            elif score >= LOW_Z_SCORE:
+                severity = "low"
+            else:
+                severity = "normal"
+
+        percentage_candidate = (
+            pct_deviation is None
+            or abs(pct_deviation) >= MIN_PERCENT_DEVIATION
+        )
+
+        material_cost_candidate = (
+            absolute_deviation >= MIN_ABSOLUTE_DEVIATION
+        )
+
+        is_outlier = (
+            statistical_candidate
+            and percentage_candidate
+            and material_cost_candidate
+        )
+
+        if not is_outlier:
+            severity = "normal"
+
+        detected.append({
+            "date": row["date"].isoformat(),
+            "billing_currency": row["currency"],
+            "actual_value": actual,
+            "billing_record_count": row["billing_record_count"],
+            "baseline_mean": baseline,
+            "baseline_stddev": stddev,
+            "z_score": z_score,
+            "pct_deviation": pct_deviation,
+            "is_outlier": is_outlier,
+            "severity": severity,
+            "direction": direction,
+            "detection_method": DETECTION_METHOD,
+            "provider": row["provider"],
+            "resource": row["resource_id"],
+            "notification_status": None
+        })
+
+    return detected
