@@ -25,6 +25,10 @@ datasets/processed/reports/aws_focus_transformed_step45.parquet
 finopsflow/dbt/target/
 finopsflow/dbt/logs/
 
+# Python generated files
+__pycache__/
+*.py[cod]
+
 # Node.js dependencies and build output
 node_modules/
 dist/
