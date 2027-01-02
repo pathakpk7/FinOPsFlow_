@@ -21,8 +21,8 @@ The project uses:
 - Used for provider, service, account, and daily cost analysis.
 
 ### 2.2 Azure Billing Data
-- Source: `azure_focus_actual_schema_aligned.parquet`
-- Records: 135,253
+- Source: `azure_focus_1_0_schema_aligned.parquet`
+- Records: 135,272
 - Contains Azure billing information aligned with the common FOCUS schema.
 - Used for provider, service, account, and daily cost analysis.
 
@@ -67,7 +67,7 @@ The AWS and Azure staging models produce a common set of 20 analytical columns.
 - Derives `charge_date` using the charge period start, falling back to the billing period start when necessary.
 - Preserves the original billing records for downstream analysis.
 
-Total combined records: 135,416.
+Total combined records: 135,435.
 
 ### 3.3 Marts Layer
 
@@ -153,9 +153,10 @@ Tests include:
 - Unique date checks for daily DAU and cost-per-user models.
 - Required values in analytical models.
 
+
 ### 5.2 Custom SQL Tests
 
-Three custom tests were created:
+Four custom SQL tests were implemented:
 
 1. `assert_cost_per_user_calculation`
    - Validates the cost-per-active-user formula.
@@ -168,17 +169,35 @@ Three custom tests were created:
 3. `assert_daily_cloud_cost_unique_grain`
    - Checks that daily cloud cost has no duplicate date-and-currency combinations.
 
+4. `assert_focus_semantic_compliance`
+   - Validates the required FOCUS billing semantics.
+
+
+
 ### 5.3 Validation Results
 
-The latest dbt test execution completed successfully:
+The latest dbt build completed successfully:
 
-- Total tests: 36
-- Passed: 36
+- Total models: 12
+- Data tests: 48 passed
 - Warnings: 0
 - Errors: 0
 - Skipped: 0
+- Total successful build operations: 60
 
-The billing and DAU datasets were also checked for matching dates and consistent daily records.
+All staging, intermediate, and mart models were created successfully.
+
+Billing reconciliation confirmed that the Azure source files match their corresponding DuckDB tables:
+
+- **Azure actual (`azure_cross_cloud`):** 135,253 rows; BilledCost = 35,445.86; EffectiveCost = 35,445.86.
+- **Azure amortized (`azure_amortized_aligned`):** 135,271 rows; BilledCost = 36,040.60; EffectiveCost = 36,040.60.
+
+The actual and amortized datasets represent different cost treatments and are kept separate. Only the actual Azure dataset is included in `focus_unified`.
+
+The AWS cross-cloud sample contains 163 records with very small net cost values, resulting in an approximately zero total. It should not be treated as representative cloud spending.
+
+See `finopsflow/olap/results/reconciliation.md` for the detailed source-to-table validation results.
+
 
 ## 6. Important Data Limitations
 

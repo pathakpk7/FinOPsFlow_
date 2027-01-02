@@ -1,0 +1,35 @@
+# Dependencies and build artifacts
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+
+# Local environment files (prevent localhost API URL from leaking into production builds)
+.env
+**/.env
+.env.*
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Large local datasets, notebooks, docs, and intermediate files
+datasets/
+analysis/
+reports/
+*.parquet
+*.csv
+*.csv.gz
+*.sql.gz
+*.pptx
+
+# dbt artifacts and local view-dependent DuckDB (Vercel uses finopsflow.vercel.duckdb)
+finopsflow/dbt/target/
+finopsflow/dbt/logs/
+finopsflow/olap/finopsflow.duckdb
+*.duckdb.wal
+
+# Repo metadata
+.git/
+.github/
+.vscode/
+.vercel/
