@@ -24,3 +24,7 @@ datasets/processed/reports/aws_focus_transformed_step45.parquet
 # dbt generated files
 finopsflow/dbt/target/
 finopsflow/dbt/logs/
+
+# Python generated files
+__pycache__/
+*.py[cod]
