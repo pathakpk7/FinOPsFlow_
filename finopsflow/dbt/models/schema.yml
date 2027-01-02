@@ -185,3 +185,40 @@ models:
       - name: total_billed_cost
         data_tests:
           - not_null
+
+  - name: fct_resource_cost
+    description: "Resource-level cloud cost aggregated by date, provider, account, resource, service and billing currency."
+    columns:
+      - name: charge_date
+        data_tests:
+          - not_null
+      - name: source_provider
+        data_tests:
+          - not_null
+      - name: billing_account_id
+        data_tests:
+          - not_null
+      - name: sub_account_id
+        data_tests:
+          - not_null
+      - name: service_category
+        data_tests:
+          - not_null
+      - name: service_name
+        data_tests:
+          - not_null
+      - name: billing_currency
+        data_tests:
+          - not_null
+      - name: total_billed_cost
+        data_tests:
+          - not_null
+      - name: total_effective_cost
+        data_tests:
+          - not_null
+      - name: total_list_cost
+        data_tests:
+          - not_null
+      - name: billing_record_count
+        data_tests:
+          - not_null
